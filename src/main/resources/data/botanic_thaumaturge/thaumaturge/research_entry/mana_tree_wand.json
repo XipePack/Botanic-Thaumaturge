@@ -1,0 +1,20 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.mana_tree_wand",
+  "parents": [],
+  "column": -3,
+  "row": 7,
+  "icons": [
+    "botanic_thaumaturge:mana_tree_branch"
+  ],
+  "stages": [
+    {
+      "text": "bt.grove.mana_tree_wand",
+      "recipes": [
+        "botanic_thaumaturge:mana_tree_branch",
+        "botanic_thaumaturge:mana_tree_wand"
+      ]
+    }
+  ],
+  "complexity": 1
+}

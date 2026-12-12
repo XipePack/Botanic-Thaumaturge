@@ -1,0 +1,1 @@
+{"display":{"title":{"translate":"bt.adv.terra_rod"},"description":{"translate":"bt.adv.terra_rod.desc"},"icon":{"id":"thaumaturge:wand_rod_silverwood","count":1},"frame":"goal","show_toast":true,"announce_to_chat":true,"hidden":false},"criteria":{"crafted":{"trigger":"minecraft:impossible"}},"parent":"botanic_thaumaturge:craft/mana_cap"}

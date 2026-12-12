@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#thaumaturge:is_tainted",
+  "features": "botanic_thaumaturge:void_oak",
+  "step": "vegetal_decoration"
+}

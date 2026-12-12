@@ -1,0 +1,16 @@
+{
+  "pages": [
+    {
+      "item": "botanic_thaumaturge:astral_guardian_spawn_egg",
+      "type": "patchouli:spotlight",
+      "text": "bt.fauna.astral_guardian"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.fauna.astral_guardian.loot"
+    }
+  ],
+  "category": "botania:bt_fauna",
+  "icon": "botanic_thaumaturge:astral_guardian_spawn_egg",
+  "name": "entity.botanic_thaumaturge.astral_guardian"
+}

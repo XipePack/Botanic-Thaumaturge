@@ -1,0 +1,16 @@
+{
+  "name": "block.botanic_thaumaturge.void_oak_sapling",
+  "category": "botania:bt_grove",
+  "icon": "botanic_thaumaturge:void_oak_sapling",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:void_oak_sapling",
+      "text": "bt.grove.void_oak_sapling"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:void_oak_branch"
+    }
+  ]
+}

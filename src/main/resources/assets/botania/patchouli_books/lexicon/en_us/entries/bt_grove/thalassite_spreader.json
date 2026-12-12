@@ -1,0 +1,16 @@
+{
+  "name": "block.botanic_thaumaturge.thalassite_spreader",
+  "category": "botania:bt_grove",
+  "icon": "botanic_thaumaturge:thalassite_spreader",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:thalassite_spreader",
+      "text": "bt.grove.thalassite_spreader"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:thalassite_spreader"
+    }
+  ]
+}

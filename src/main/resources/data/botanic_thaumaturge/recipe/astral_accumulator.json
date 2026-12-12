@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AIA",
+    "BNB",
+    "IAI"
+  ],
+  "key": {
+    "A": {
+      "item": "botanic_thaumaturge:aurite_ingot"
+    },
+    "I": {
+      "item": "botanic_thaumaturge:thalassite_ingot"
+    },
+    "B": {
+      "item": "botania:mana_pool"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:astral_accumulator",
+    "count": 1
+  }
+}

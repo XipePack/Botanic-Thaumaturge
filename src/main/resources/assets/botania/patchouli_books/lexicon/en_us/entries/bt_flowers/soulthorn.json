@@ -1,0 +1,16 @@
+{
+  "name": "block.botanic_thaumaturge.soulthorn",
+  "category": "botania:bt_hybrids",
+  "icon": "botanic_thaumaturge:soulthorn",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:soulthorn",
+      "text": "bt.flowers.soulthorn"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.hybrid"
+    }
+  ]
+}

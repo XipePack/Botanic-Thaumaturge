@@ -1,0 +1,12 @@
+{
+  "feature": "botanic_thaumaturge:blaze_star",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 20
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

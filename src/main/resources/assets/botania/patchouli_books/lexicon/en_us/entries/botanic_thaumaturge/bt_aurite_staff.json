@@ -1,0 +1,16 @@
+{
+  "name": "item.botanic_thaumaturge.aurite_staff",
+  "category": "botania:botanic_thaumaturge",
+  "icon": "botanic_thaumaturge:aurite_ingot",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "thaumaturge:wand[thaumaturge:wand_parts={cap:\"botanic_thaumaturge:aurite\",rod:\"botanic_thaumaturge:aurite_staff\"},minecraft:item_name='{\"translate\":\"item.botanic_thaumaturge.aurite_staff\"}']",
+      "text": "botanic_thaumaturge.guide.aurite_staff"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:aurite_staff"
+    }
+  ]
+}

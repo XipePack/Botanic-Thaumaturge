@@ -1,0 +1,16 @@
+{
+  "name": "block.botanic_thaumaturge.aurite_spreader",
+  "category": "botania:bt_grove",
+  "icon": "botanic_thaumaturge:aurite_spreader",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:aurite_spreader",
+      "text": "bt.grove.aurite_spreader"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:aurite_spreader"
+    }
+  ]
+}

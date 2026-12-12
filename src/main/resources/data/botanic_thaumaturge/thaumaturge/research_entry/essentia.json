@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.essentia",
+  "parents": [],
+  "column": -3,
+  "row": 1,
+  "icons": [
+    "botanic_thaumaturge:essentia"
+  ],
+  "stages": [
+    {
+      "text": "botanic_thaumaturge.guide.essentia",
+      "recipes": [
+        "botanic_thaumaturge:essentia"
+      ]
+    }
+  ],
+  "complexity": 1
+}

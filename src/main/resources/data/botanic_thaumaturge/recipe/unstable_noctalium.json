@@ -1,0 +1,6 @@
+{
+  "type":"minecraft:crafting_shaped",
+  "pattern":["FFF","FFF","FFF"],
+  "key":{"F":{"item":"botanic_thaumaturge:noctalium_fragment"}},
+  "result":{"id":"botanic_thaumaturge:unstable_noctalium","count":1}
+}

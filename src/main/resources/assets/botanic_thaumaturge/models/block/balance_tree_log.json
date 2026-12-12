@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "botanic_thaumaturge:block/balance_tree_log_top",
+    "side": "botanic_thaumaturge:block/balance_tree_log"
+  }
+}

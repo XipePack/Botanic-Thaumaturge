@@ -1,0 +1,16 @@
+{
+  "name": "item.botanic_thaumaturge.confluence_staff",
+  "category": "botania:botanic_thaumaturge",
+  "icon": "thaumaturge:staff_rod_primal",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "thaumaturge:wand[thaumaturge:wand_parts={cap:\"botanic_thaumaturge:confluence\",rod:\"botanic_thaumaturge:confluence_staff\"},minecraft:item_name='{\"translate\":\"item.botanic_thaumaturge.confluence_staff\"}']",
+      "text": "botanic_thaumaturge.guide.confluence_staff"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:confluence_staff"
+    }
+  ]
+}

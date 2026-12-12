@@ -1,0 +1,16 @@
+{
+  "name": "item.botanic_thaumaturge.noctalium_boots",
+  "category": "botania:botanic_thaumaturge",
+  "icon": "botanic_thaumaturge:noctalium_boots",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:noctalium_boots",
+      "text": "bt.grove.noctalium_boots"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:noctalium_boots"
+    }
+  ]
+}

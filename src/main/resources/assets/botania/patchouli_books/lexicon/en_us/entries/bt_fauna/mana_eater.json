@@ -1,0 +1,16 @@
+{
+  "pages": [
+    {
+      "item": "botanic_thaumaturge:mana_eater_spawn_egg",
+      "type": "patchouli:spotlight",
+      "text": "bt.fauna.mana_eater"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.fauna.mana_eater.loot"
+    }
+  ],
+  "category": "botania:bt_fauna",
+  "icon": "botanic_thaumaturge:mana_eater_spawn_egg",
+  "name": "entity.botanic_thaumaturge.mana_eater"
+}

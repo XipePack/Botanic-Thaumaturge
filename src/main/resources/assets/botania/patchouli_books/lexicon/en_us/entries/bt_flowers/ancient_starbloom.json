@@ -1,0 +1,17 @@
+{
+  "name": "block.botanic_thaumaturge.ancient_starbloom",
+  "category": "botania:bt_hybrids",
+  "icon": "botanic_thaumaturge:ancient_starbloom",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:ancient_starbloom",
+      "text": "bt.flowers.ancient_starbloom"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.store"
+    }
+  ]
+}
+

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "botanic_thaumaturge:mana_tree_log",
+    "botanic_thaumaturge:astral_willow_log",
+    "botanic_thaumaturge:balance_tree_log",
+    "botanic_thaumaturge:void_oak_log"
+  ]
+}

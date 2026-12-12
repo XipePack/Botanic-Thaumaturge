@@ -1,0 +1,20 @@
+{
+  "name": "block.botanic_thaumaturge.greater_bloodthorn",
+  "category": "botania:bt_flowers",
+  "icon": "botanic_thaumaturge:greater_bloodthorn",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:greater_bloodthorn",
+      "text": "bt.flowers.greater_bloodthorn"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.care"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:greater_bloodthorn"
+    }
+  ]
+}

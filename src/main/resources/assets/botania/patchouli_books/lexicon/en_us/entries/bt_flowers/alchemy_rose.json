@@ -1,0 +1,17 @@
+{
+  "name": "block.botanic_thaumaturge.alchemy_rose",
+  "category": "botania:bt_hybrids",
+  "icon": "botanic_thaumaturge:alchemy_rose",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:alchemy_rose",
+      "text": "bt.flowers.alchemy_rose"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.store"
+    }
+  ]
+}
+

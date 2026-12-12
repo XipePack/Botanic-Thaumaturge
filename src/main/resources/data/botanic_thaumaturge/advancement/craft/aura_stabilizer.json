@@ -1,0 +1,32 @@
+{
+  "parent": "botanic_thaumaturge:craft/root",
+  "display": {
+    "icon": {
+      "id": "botanic_thaumaturge:aura_stabilizer",
+      "count": 1
+    },
+    "title": {
+      "translate": "block.botanic_thaumaturge.aura_stabilizer"
+    },
+    "description": {
+      "translate": "bt.adv.aura_stabilizer.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "botanic_thaumaturge:aura_stabilizer"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "crafted"
+    ]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "block.botanic_thaumaturge.life_heart",
+  "category": "botania:bt_hybrids",
+  "icon": "botanic_thaumaturge:life_heart",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:life_heart",
+      "text": "bt.flowers.life_heart"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.store"
+    }
+  ]
+}
+

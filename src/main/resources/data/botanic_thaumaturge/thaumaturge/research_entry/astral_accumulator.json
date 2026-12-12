@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "block.botanic_thaumaturge.astral_accumulator",
+  "parents": [],
+  "column": 4,
+  "row": 5,
+  "icons": [
+    "botanic_thaumaturge:astral_accumulator"
+  ],
+  "stages": [
+    {
+      "text": "botanic_thaumaturge.guide.astral_accumulator.research",
+      "recipes": [
+        "botanic_thaumaturge:astral_accumulator"
+      ]
+    }
+  ],
+  "complexity": 1
+}

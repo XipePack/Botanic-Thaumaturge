@@ -1,0 +1,17 @@
+{
+  "name": "block.botanic_thaumaturge.moonfrost",
+  "category": "botania:bt_hybrids",
+  "icon": "botanic_thaumaturge:moonfrost",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:moonfrost",
+      "text": "bt.flowers.moonfrost"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.store"
+    }
+  ]
+}
+

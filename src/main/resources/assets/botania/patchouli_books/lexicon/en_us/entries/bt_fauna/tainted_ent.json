@@ -1,0 +1,16 @@
+{
+  "pages": [
+    {
+      "item": "botanic_thaumaturge:tainted_ent_spawn_egg",
+      "type": "patchouli:spotlight",
+      "text": "bt.fauna.tainted_ent"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.fauna.tainted_ent.loot"
+    }
+  ],
+  "category": "botania:bt_fauna",
+  "icon": "botanic_thaumaturge:tainted_ent_spawn_egg",
+  "name": "entity.botanic_thaumaturge.tainted_ent"
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LPL",
+    "TDT",
+    "LSL"
+  ],
+  "key": {
+    "L": {
+      "item": "botania:livingrock"
+    },
+    "P": {
+      "item": "botania:mana_pearl"
+    },
+    "T": {
+      "item": "thaumaturge:ingot_thaumium"
+    },
+    "D": {
+      "item": "botania:mana_diamond"
+    },
+    "S": {
+      "item": "thaumaturge:salis_mundus"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:aura_stabilizer",
+    "count": 1
+  }
+}

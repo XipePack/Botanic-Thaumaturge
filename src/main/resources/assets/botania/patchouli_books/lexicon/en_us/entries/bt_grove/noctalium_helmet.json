@@ -1,0 +1,16 @@
+{
+  "name": "item.botanic_thaumaturge.noctalium_helmet",
+  "category": "botania:botanic_thaumaturge",
+  "icon": "botanic_thaumaturge:noctalium_helmet",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:noctalium_helmet",
+      "text": "bt.grove.noctalium_helmet"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:noctalium_helmet"
+    }
+  ]
+}

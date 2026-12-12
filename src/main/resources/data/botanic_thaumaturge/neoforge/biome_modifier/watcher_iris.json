@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_end",
+  "features": "botanic_thaumaturge:watcher_iris",
+  "step": "vegetal_decoration"
+}

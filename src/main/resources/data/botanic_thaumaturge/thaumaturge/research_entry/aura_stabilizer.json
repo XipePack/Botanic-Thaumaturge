@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "block.botanic_thaumaturge.aura_stabilizer",
+  "parents": [],
+  "column": 2,
+  "row": 5,
+  "icons": [
+    "botanic_thaumaturge:aura_stabilizer"
+  ],
+  "stages": [
+    {
+      "text": "botanic_thaumaturge.guide.aura_stabilizer.research",
+      "recipes": [
+        "botanic_thaumaturge:aura_stabilizer"
+      ]
+    }
+  ],
+  "complexity": 1
+}

@@ -1,0 +1,12 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "botania:block/terrasteel_spreader_side",
+    "core": "botania:block/terrasteel_spreader_core",
+    "inside": "botania:block/terrasteel_spreader_inside",
+    "outside": "botania:block/terrasteel_spreader_outside",
+    "particle": "botania:block/terrasteel_spreader_side",
+    "back": "botania:block/terrasteel_spreader_back"
+  },
+  "parent": "botania:block/shapes/spreader_item"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "L",
+    "L"
+  ],
+  "key": {
+    "L": {
+      "item": "botanic_thaumaturge:balance_tree_log"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:balance_tree_branch",
+    "count": 4
+  }
+}

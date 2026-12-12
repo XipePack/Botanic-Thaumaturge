@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "botanic_thaumaturge:lorebloom"
+    },
+    {
+      "item": "botania:lime_petal"
+    },
+    {
+      "item": "botania:lime_petal"
+    },
+    {
+      "item": "botania:manasteel_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:greater_lorebloom",
+    "count": 1
+  }
+}

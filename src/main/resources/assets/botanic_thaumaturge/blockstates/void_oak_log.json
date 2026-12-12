@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "botanic_thaumaturge:block/void_oak_log"
+    },
+    "axis=x": {
+      "model": "botanic_thaumaturge:block/void_oak_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "botanic_thaumaturge:block/void_oak_log",
+      "x": 90
+    }
+  }
+}

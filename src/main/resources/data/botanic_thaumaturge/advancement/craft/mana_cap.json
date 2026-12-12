@@ -1,0 +1,1 @@
+{"display":{"title":{"translate":"bt.adv.mana_cap"},"description":{"translate":"bt.adv.mana_cap.desc"},"icon":{"id":"thaumaturge:wand_cap_thaumium","count":1},"frame":"task","show_toast":true,"announce_to_chat":true,"hidden":false},"criteria":{"crafted":{"trigger":"minecraft:impossible"}},"parent":"botanic_thaumaturge:craft/root"}

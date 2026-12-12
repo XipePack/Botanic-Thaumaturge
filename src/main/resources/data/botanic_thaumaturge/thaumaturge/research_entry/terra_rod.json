@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.terra_rod",
+  "parents": [],
+  "column": 3,
+  "row": 1,
+  "icons": [
+    "thaumaturge:wand_rod_silverwood"
+  ],
+  "stages": [
+    {
+      "text": "botanic_thaumaturge.guide.terra_rod",
+      "recipes": [
+        "botanic_thaumaturge:terra_rod"
+      ]
+    }
+  ],
+  "complexity": 1
+}

@@ -1,0 +1,20 @@
+{
+  "name": "block.botanic_thaumaturge.moon_orchid",
+  "category": "botania:bt_flowers",
+  "icon": "botanic_thaumaturge:moon_orchid",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:moon_orchid",
+      "text": "bt.flowers.moon_orchid"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.store"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:moon_orchid"
+    }
+  ]
+}

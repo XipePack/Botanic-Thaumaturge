@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "thaumaturge:staff_rod_primal"
+    },
+    {
+      "item": "thaumaturge:primal_charm"
+    },
+    {
+      "item": "botania:mana_diamond"
+    },
+    {
+      "item": "botanic_thaumaturge:thalassite_ingot"
+    },
+    {
+      "item": "botanic_thaumaturge:thalassite_ingot"
+    },
+    {
+      "item": "botanic_thaumaturge:thalassite_nugget"
+    },
+    {
+      "item": "botanic_thaumaturge:thalassite_nugget"
+    },
+    {
+      "item": "botanic_thaumaturge:thalassite_nugget"
+    },
+    {
+      "item": "botanic_thaumaturge:thalassite_nugget"
+    }
+  ],
+  "result": {
+    "id": "thaumaturge:wand",
+    "count": 1,
+    "components": {
+      "thaumaturge:wand_parts": {
+        "cap": "botanic_thaumaturge:thalassite",
+        "rod": "botanic_thaumaturge:thalassite_staff"
+      },
+      "minecraft:item_name": "{\"translate\":\"item.botanic_thaumaturge.thalassite_staff\"}"
+    }
+  }
+}

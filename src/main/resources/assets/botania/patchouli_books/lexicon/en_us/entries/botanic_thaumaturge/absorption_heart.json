@@ -1,0 +1,16 @@
+{
+  "name": "item.botanic_thaumaturge.absorption_heart",
+  "icon": "botanic_thaumaturge:absorption_heart",
+  "category": "botania:botanic_thaumaturge",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:absorption_heart",
+      "text": "bt.gear.absorption_heart"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:absorption_heart"
+    }
+  ]
+}

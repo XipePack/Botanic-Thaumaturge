@@ -1,0 +1,12 @@
+{
+  "feature": "botanic_thaumaturge:bullion_rose",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 20
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

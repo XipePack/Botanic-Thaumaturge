@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:golden_apple"
+    },
+    {
+      "item": "botania:mana_diamond"
+    },
+    {
+      "item": "botania:rune_spring"
+    },
+    {
+      "item": "minecraft:ghast_tear"
+    },
+    {
+      "item": "botania:pink_petal"
+    },
+    {
+      "item": "botania:pink_petal"
+    }
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:revival_bloom",
+    "count": 1
+  }
+}

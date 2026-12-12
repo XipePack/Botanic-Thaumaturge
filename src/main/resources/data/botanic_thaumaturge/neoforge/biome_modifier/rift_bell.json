@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_end",
+  "features": "botanic_thaumaturge:rift_bell",
+  "step": "vegetal_decoration"
+}

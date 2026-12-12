@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["LDL","MTM","LSL"],"key":{"L":{"item":"botania:livingrock"},"D":{"item":"botania:mana_diamond"},"M":{"item":"botania:manasteel_ingot"},"T":{"item":"thaumaturge:ingot_thaumium"},"S":{"item":"thaumaturge:stone_arcane"}},"result":{"id":"botanic_thaumaturge:confluence_altar","count":1}}

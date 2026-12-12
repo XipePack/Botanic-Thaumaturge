@@ -1,0 +1,16 @@
+{
+  "name": "item.botanic_thaumaturge.noctalium_chestplate",
+  "category": "botania:botanic_thaumaturge",
+  "icon": "botanic_thaumaturge:noctalium_chestplate",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:noctalium_chestplate",
+      "text": "bt.grove.noctalium_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:noctalium_chestplate"
+    }
+  ]
+}

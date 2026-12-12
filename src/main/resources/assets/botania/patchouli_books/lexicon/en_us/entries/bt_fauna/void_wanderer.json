@@ -1,0 +1,16 @@
+{
+  "pages": [
+    {
+      "item": "botanic_thaumaturge:void_wanderer_spawn_egg",
+      "type": "patchouli:spotlight",
+      "text": "bt.fauna.void_wanderer"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.fauna.void_wanderer.loot"
+    }
+  ],
+  "category": "botania:bt_fauna",
+  "icon": "botanic_thaumaturge:void_wanderer_spawn_egg",
+  "name": "entity.botanic_thaumaturge.void_wanderer"
+}

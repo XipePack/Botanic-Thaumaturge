@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.terrasteel_gauntlet",
+  "parents": [],
+  "column": 3,
+  "row": -1,
+  "icons": [
+    "botanic_thaumaturge:terrasteel_gauntlet"
+  ],
+  "stages": [
+    {
+      "text": "botanic_thaumaturge.guide.terrasteel_gauntlet",
+      "recipes": [
+        "botanic_thaumaturge:terrasteel_gauntlet"
+      ]
+    }
+  ],
+  "complexity": 1
+}

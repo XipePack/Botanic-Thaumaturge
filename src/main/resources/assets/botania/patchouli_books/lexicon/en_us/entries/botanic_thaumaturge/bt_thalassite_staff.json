@@ -1,0 +1,16 @@
+{
+  "name": "item.botanic_thaumaturge.thalassite_staff",
+  "category": "botania:botanic_thaumaturge",
+  "icon": "botanic_thaumaturge:thalassite_ingot",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "thaumaturge:wand[thaumaturge:wand_parts={cap:\"botanic_thaumaturge:thalassite\",rod:\"botanic_thaumaturge:thalassite_staff\"},minecraft:item_name='{\"translate\":\"item.botanic_thaumaturge.thalassite_staff\"}']",
+      "text": "botanic_thaumaturge.guide.thalassite_staff"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:thalassite_staff"
+    }
+  ]
+}

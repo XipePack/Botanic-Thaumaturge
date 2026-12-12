@@ -1,0 +1,12 @@
+{
+  "name": "block.botanic_thaumaturge.diamond_reed",
+  "category": "botania:bt_flowers",
+  "icon": "botanic_thaumaturge:diamond_reed",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:diamond_reed",
+      "text": "bt.flowers.diamond_reed"
+    }
+  ]
+}

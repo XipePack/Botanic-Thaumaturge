@@ -1,0 +1,20 @@
+{
+  "name": "block.botanic_thaumaturge.visbloom",
+  "category": "botania:bt_flowers",
+  "icon": "botanic_thaumaturge:visbloom",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:visbloom",
+      "text": "bt.flowers.visbloom"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.store"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:visbloom"
+    }
+  ]
+}

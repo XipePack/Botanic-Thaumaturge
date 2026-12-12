@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.noctalium_helmet",
+  "parents": [],
+  "column": -3,
+  "row": 9,
+  "icons": [
+    "botanic_thaumaturge:noctalium_helmet"
+  ],
+  "stages": [
+    {
+      "text": "bt.grove.noctalium_helmet",
+      "recipes": [
+        "botanic_thaumaturge:noctalium_helmet"
+      ]
+    }
+  ],
+  "complexity": 1
+}

@@ -1,0 +1,16 @@
+{
+  "name": "block.botanic_thaumaturge.balance_tree_sapling",
+  "category": "botania:bt_grove",
+  "icon": "botanic_thaumaturge:balance_tree_sapling",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:balance_tree_sapling",
+      "text": "bt.grove.balance_tree_sapling"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:balance_tree_branch"
+    }
+  ]
+}

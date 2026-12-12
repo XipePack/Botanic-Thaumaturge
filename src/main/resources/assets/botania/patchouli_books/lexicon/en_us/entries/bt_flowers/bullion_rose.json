@@ -1,0 +1,12 @@
+{
+  "name": "block.botanic_thaumaturge.bullion_rose",
+  "category": "botania:bt_flowers",
+  "icon": "botanic_thaumaturge:bullion_rose",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:bullion_rose",
+      "text": "bt.flowers.bullion_rose"
+    }
+  ]
+}

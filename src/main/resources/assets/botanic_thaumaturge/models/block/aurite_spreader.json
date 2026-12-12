@@ -1,0 +1,12 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "botania:block/elementium_spreader_side",
+    "core": "botania:block/elementium_spreader_core",
+    "inside": "botania:block/elementium_spreader_inside",
+    "outside": "botania:block/elementium_spreader_outside",
+    "particle": "botania:block/elementium_spreader_side",
+    "back": "botania:block/elementium_spreader_back"
+  },
+  "parent": "botania:block/shapes/spreader_item"
+}

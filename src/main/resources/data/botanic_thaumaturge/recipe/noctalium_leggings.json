@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "N N",
+    "N N"
+  ],
+  "key": {
+    "N": {
+      "item": "botanic_thaumaturge:noctalium_ingot"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:noctalium_leggings",
+    "count": 1
+  }
+}

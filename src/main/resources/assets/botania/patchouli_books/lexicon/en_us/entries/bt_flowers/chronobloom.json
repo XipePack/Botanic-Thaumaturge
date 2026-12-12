@@ -1,0 +1,20 @@
+{
+  "name": "block.botanic_thaumaturge.chronobloom",
+  "category": "botania:bt_flowers",
+  "icon": "botanic_thaumaturge:chronobloom",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:chronobloom",
+      "text": "bt.flowers.chronobloom"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.spend"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:chronobloom"
+    }
+  ]
+}

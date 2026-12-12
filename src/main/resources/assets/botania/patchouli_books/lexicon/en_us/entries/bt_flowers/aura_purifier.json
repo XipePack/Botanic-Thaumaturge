@@ -1,0 +1,17 @@
+{
+  "name": "block.botanic_thaumaturge.aura_purifier",
+  "category": "botania:bt_hybrids",
+  "icon": "botanic_thaumaturge:aura_purifier",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:aura_purifier",
+      "text": "bt.flowers.aura_purifier"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.store"
+    }
+  ]
+}
+

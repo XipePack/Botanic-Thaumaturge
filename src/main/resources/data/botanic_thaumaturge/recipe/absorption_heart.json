@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SES",
+    "TCT",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "botanic_thaumaturge:mana_shard"
+    },
+    "E": {
+      "item": "botanic_thaumaturge:ether_dust"
+    },
+    "C": {
+      "item": "botanic_thaumaturge:devourer_core"
+    },
+    "T": {
+      "item": "botanic_thaumaturge:thalassite_ingot"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:absorption_heart",
+    "count": 1
+  }
+}

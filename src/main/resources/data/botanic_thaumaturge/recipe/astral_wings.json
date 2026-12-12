@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FTF",
+    "FEF",
+    "M M"
+  ],
+  "key": {
+    "F": {
+      "item": "botanic_thaumaturge:astral_feather"
+    },
+    "E": {
+      "item": "botanic_thaumaturge:astral_essence"
+    },
+    "M": {
+      "item": "botania:manasteel_ingot"
+    },
+    "T": {
+      "item": "botanic_thaumaturge:thalassite_ingot"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:astral_wings",
+    "count": 1
+  }
+}

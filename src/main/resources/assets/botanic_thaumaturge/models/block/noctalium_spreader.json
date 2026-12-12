@@ -1,0 +1,12 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "botania:block/gaia_spreader_side",
+    "core": "botania:block/gaia_spreader_core",
+    "inside": "botania:block/gaia_spreader_inside",
+    "outside": "botania:block/gaia_spreader_outside",
+    "particle": "botania:block/gaia_spreader_side",
+    "back": "botania:block/gaia_spreader_back"
+  },
+  "parent": "botania:block/shapes/spreader_item"
+}

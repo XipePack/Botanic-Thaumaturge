@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "block.botanic_thaumaturge.noctalium_spreader",
+  "parents": [],
+  "column": 2,
+  "row": 11,
+  "icons": [
+    "botanic_thaumaturge:noctalium_spreader"
+  ],
+  "stages": [
+    {
+      "text": "bt.grove.noctalium_spreader",
+      "recipes": [
+        "botanic_thaumaturge:noctalium_spreader"
+      ]
+    }
+  ],
+  "complexity": 1
+}

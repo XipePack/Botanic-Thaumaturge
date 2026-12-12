@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "block.botanic_thaumaturge.mana_condenser",
+  "parents": [],
+  "column": -4,
+  "row": 5,
+  "icons": [
+    "botanic_thaumaturge:mana_condenser"
+  ],
+  "stages": [
+    {
+      "text": "botanic_thaumaturge.guide.mana_condenser.research",
+      "recipes": [
+        "botanic_thaumaturge:mana_condenser"
+      ]
+    }
+  ],
+  "complexity": 1
+}

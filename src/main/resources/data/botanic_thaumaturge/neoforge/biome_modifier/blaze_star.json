@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": "botanic_thaumaturge:blaze_star",
+  "step": "vegetal_decoration"
+}

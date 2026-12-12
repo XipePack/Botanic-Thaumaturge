@@ -1,0 +1,24 @@
+{
+  "name": "block.botanic_thaumaturge.aura_stabilizer",
+  "category": "botania:botanic_thaumaturge",
+  "icon": "botanic_thaumaturge:aura_stabilizer",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:aura_stabilizer",
+      "text": "botanic_thaumaturge.guide.aura_stabilizer"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:aura_stabilizer"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.device.input"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.device.base"
+    }
+  ]
+}

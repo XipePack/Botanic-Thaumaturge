@@ -1,0 +1,16 @@
+{
+  "name": "item.botanic_thaumaturge.balance_tree_wand",
+  "category": "botania:bt_grove",
+  "icon": "botanic_thaumaturge:balance_tree_branch",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:balance_tree_branch",
+      "text": "bt.grove.balance_tree_wand"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:balance_tree_wand"
+    }
+  ]
+}

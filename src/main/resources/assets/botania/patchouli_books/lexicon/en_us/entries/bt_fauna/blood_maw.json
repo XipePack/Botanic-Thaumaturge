@@ -1,0 +1,16 @@
+{
+  "pages": [
+    {
+      "item": "botanic_thaumaturge:blood_maw_spawn_egg",
+      "type": "patchouli:spotlight",
+      "text": "bt.fauna.blood_maw"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.fauna.blood_maw.loot"
+    }
+  ],
+  "category": "botania:bt_fauna",
+  "icon": "botanic_thaumaturge:blood_maw_spawn_egg",
+  "name": "entity.botanic_thaumaturge.blood_maw"
+}

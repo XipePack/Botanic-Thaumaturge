@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "block.botanic_thaumaturge.aspectbloom",
+  "parents": [],
+  "column": -3,
+  "row": -1,
+  "icons": [
+    "botanic_thaumaturge:aspectbloom"
+  ],
+  "stages": [
+    {
+      "text": "botanic_thaumaturge.guide.aspectbloom",
+      "recipes": [
+        "botanic_thaumaturge:aspectbloom"
+      ]
+    }
+  ],
+  "complexity": 1
+}

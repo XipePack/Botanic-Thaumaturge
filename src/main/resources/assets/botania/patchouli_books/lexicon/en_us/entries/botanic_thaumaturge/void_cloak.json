@@ -1,0 +1,16 @@
+{
+  "name": "item.botanic_thaumaturge.void_cloak",
+  "icon": "botanic_thaumaturge:void_cloak",
+  "category": "botania:botanic_thaumaturge",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:void_cloak",
+      "text": "bt.gear.void_cloak"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:void_cloak"
+    }
+  ]
+}

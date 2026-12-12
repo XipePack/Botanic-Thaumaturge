@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "block.botanic_thaumaturge.aurite_spreader",
+  "parents": [],
+  "column": -2,
+  "row": 11,
+  "icons": [
+    "botanic_thaumaturge:aurite_spreader"
+  ],
+  "stages": [
+    {
+      "text": "bt.grove.aurite_spreader",
+      "recipes": [
+        "botanic_thaumaturge:aurite_spreader"
+      ]
+    }
+  ],
+  "complexity": 1
+}

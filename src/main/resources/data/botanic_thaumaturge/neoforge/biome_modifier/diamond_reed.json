@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "botanic_thaumaturge:diamond_reed",
+  "step": "vegetal_decoration"
+}

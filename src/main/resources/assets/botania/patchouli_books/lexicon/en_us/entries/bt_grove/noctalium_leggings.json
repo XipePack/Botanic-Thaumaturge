@@ -1,0 +1,16 @@
+{
+  "name": "item.botanic_thaumaturge.noctalium_leggings",
+  "category": "botania:botanic_thaumaturge",
+  "icon": "botanic_thaumaturge:noctalium_leggings",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:noctalium_leggings",
+      "text": "bt.grove.noctalium_leggings"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:noctalium_leggings"
+    }
+  ]
+}

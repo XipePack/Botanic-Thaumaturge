@@ -1,0 +1,1 @@
+{"category":"thaumaturge:botanic_thaumaturge","name":"item.botanic_thaumaturge.thalassite_nugget","parents":[],"column":5,"row":-1,"icons":["botanic_thaumaturge:thalassite_nugget"],"stages":[{"text":"botanic_thaumaturge.guide.thalassite_nugget","recipes":["botanic_thaumaturge:thalassite_nugget","botanic_thaumaturge:thalassite_compact"]}],"complexity":1}

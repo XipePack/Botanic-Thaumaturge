@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FNF",
+    "FPF",
+    "F F"
+  ],
+  "key": {
+    "F": {
+      "item": "botanic_thaumaturge:void_fabric"
+    },
+    "N": {
+      "item": "botanic_thaumaturge:noctalium_ingot"
+    },
+    "P": {
+      "item": "botanic_thaumaturge:ancient_ender_pearl"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:void_cloak",
+    "count": 1
+  }
+}

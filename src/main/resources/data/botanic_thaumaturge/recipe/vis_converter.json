@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LQL",
+    "TVT",
+    "LML"
+  ],
+  "key": {
+    "L": {
+      "item": "botania:livingrock"
+    },
+    "Q": {
+      "item": "thaumaturge:quicksilver"
+    },
+    "T": {
+      "item": "thaumaturge:ingot_thaumium"
+    },
+    "V": {
+      "item": "botanic_thaumaturge:vis_seed"
+    },
+    "M": {
+      "item": "botania:manasteel_ingot"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:vis_converter",
+    "count": 1
+  }
+}

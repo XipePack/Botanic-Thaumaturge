@@ -1,0 +1,19 @@
+{
+  "feature": "botanic_thaumaturge:balance_tree",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 288
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

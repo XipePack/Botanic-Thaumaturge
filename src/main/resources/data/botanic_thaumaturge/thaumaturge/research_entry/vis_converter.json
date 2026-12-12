@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "block.botanic_thaumaturge.vis_converter",
+  "parents": [],
+  "column": -2,
+  "row": 5,
+  "icons": [
+    "botanic_thaumaturge:vis_converter"
+  ],
+  "stages": [
+    {
+      "text": "botanic_thaumaturge.guide.vis_converter.research",
+      "recipes": [
+        "botanic_thaumaturge:vis_converter"
+      ]
+    }
+  ],
+  "complexity": 1
+}

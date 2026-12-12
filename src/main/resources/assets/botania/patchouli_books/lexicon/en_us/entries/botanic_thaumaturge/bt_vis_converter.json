@@ -1,0 +1,24 @@
+{
+  "name": "block.botanic_thaumaturge.vis_converter",
+  "category": "botania:botanic_thaumaturge",
+  "icon": "botanic_thaumaturge:vis_converter",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:vis_converter",
+      "text": "botanic_thaumaturge.guide.vis_converter"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:vis_converter"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.device.output"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.device.base"
+    }
+  ]
+}

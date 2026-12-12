@@ -1,0 +1,16 @@
+{
+  "name": "item.botanic_thaumaturge.mana_tree_wand",
+  "category": "botania:bt_grove",
+  "icon": "botanic_thaumaturge:mana_tree_branch",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:mana_tree_branch",
+      "text": "bt.grove.mana_tree_wand"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:mana_tree_wand"
+    }
+  ]
+}

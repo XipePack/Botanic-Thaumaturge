@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "botanic_thaumaturge:vis_seed"
+    },
+    {
+      "item": "botania:mana_powder"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "botania:purple_petal"
+    },
+    {
+      "item": "botania:purple_petal"
+    }
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:visbloom",
+    "count": 1
+  }
+}

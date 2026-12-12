@@ -1,0 +1,16 @@
+{
+  "name": "block.botanic_thaumaturge.noctalium_spreader",
+  "category": "botania:bt_grove",
+  "icon": "botanic_thaumaturge:noctalium_spreader",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:noctalium_spreader",
+      "text": "bt.grove.noctalium_spreader"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:noctalium_spreader"
+    }
+  ]
+}

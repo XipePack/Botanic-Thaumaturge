@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "botania:purple_petal"
+    },
+    {
+      "item": "botania:mana_diamond"
+    },
+    {
+      "item": "botania:black_petal"
+    },
+    {
+      "item": "botania:black_petal"
+    }
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:void_lotus",
+    "count": 1
+  }
+}

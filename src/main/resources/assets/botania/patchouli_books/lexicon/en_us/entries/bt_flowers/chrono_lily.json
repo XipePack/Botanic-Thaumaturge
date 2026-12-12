@@ -1,0 +1,17 @@
+{
+  "name": "block.botanic_thaumaturge.chrono_lily",
+  "category": "botania:bt_hybrids",
+  "icon": "botanic_thaumaturge:chrono_lily",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:chrono_lily",
+      "text": "bt.flowers.chrono_lily"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.store"
+    }
+  ]
+}
+

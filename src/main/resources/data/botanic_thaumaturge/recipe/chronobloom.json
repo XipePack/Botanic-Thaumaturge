@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:clock"
+    },
+    {
+      "item": "botania:manasteel_ingot"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "botania:orange_petal"
+    },
+    {
+      "item": "botania:orange_petal"
+    }
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:chronobloom",
+    "count": 1
+  }
+}

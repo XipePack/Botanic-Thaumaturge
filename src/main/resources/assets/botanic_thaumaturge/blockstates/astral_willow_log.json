@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "botanic_thaumaturge:block/astral_willow_log"
+    },
+    "axis=x": {
+      "model": "botanic_thaumaturge:block/astral_willow_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "botanic_thaumaturge:block/astral_willow_log",
+      "x": 90
+    }
+  }
+}

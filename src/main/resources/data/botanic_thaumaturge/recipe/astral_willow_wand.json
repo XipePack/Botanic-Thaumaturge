@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  C",
+    " B ",
+    "C  "
+  ],
+  "key": {
+    "C": {
+      "item": "botanic_thaumaturge:aurite_ingot"
+    },
+    "B": {
+      "item": "botanic_thaumaturge:astral_willow_branch"
+    }
+  },
+  "result": {
+    "id": "thaumaturge:wand",
+    "count": 1,
+    "components": {
+      "thaumaturge:wand_parts": {
+        "cap": "botanic_thaumaturge:aurite",
+        "rod": "botanic_thaumaturge:astral_willow_wand"
+      },
+      "minecraft:item_name": "{\"translate\":\"item.botanic_thaumaturge.astral_willow_wand\"}"
+    }
+  }
+}

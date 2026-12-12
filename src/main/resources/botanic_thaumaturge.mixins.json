@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.bt.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ManaPaymentMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

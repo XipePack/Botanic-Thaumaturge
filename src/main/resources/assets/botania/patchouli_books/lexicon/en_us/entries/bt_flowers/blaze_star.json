@@ -1,0 +1,12 @@
+{
+  "name": "block.botanic_thaumaturge.blaze_star",
+  "category": "botania:bt_flowers",
+  "icon": "botanic_thaumaturge:blaze_star",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:blaze_star",
+      "text": "bt.flowers.blaze_star"
+    }
+  ]
+}

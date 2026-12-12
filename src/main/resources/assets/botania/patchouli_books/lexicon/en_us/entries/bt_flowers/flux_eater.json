@@ -1,0 +1,20 @@
+{
+  "name": "block.botanic_thaumaturge.flux_eater",
+  "category": "botania:bt_flowers",
+  "icon": "botanic_thaumaturge:flux_eater",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:flux_eater",
+      "text": "bt.flowers.flux_eater"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.store"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:flux_eater"
+    }
+  ]
+}

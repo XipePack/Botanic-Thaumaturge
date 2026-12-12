@@ -1,0 +1,24 @@
+{
+  "name": "block.botanic_thaumaturge.mana_condenser",
+  "category": "botania:botanic_thaumaturge",
+  "icon": "botanic_thaumaturge:mana_condenser",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:mana_condenser",
+      "text": "botanic_thaumaturge.guide.mana_condenser"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:mana_condenser"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.device.input"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.device.base"
+    }
+  ]
+}

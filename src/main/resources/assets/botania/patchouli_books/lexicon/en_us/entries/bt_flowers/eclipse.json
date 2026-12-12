@@ -1,0 +1,17 @@
+{
+  "name": "block.botanic_thaumaturge.eclipse",
+  "category": "botania:bt_hybrids",
+  "icon": "botanic_thaumaturge:eclipse",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:eclipse",
+      "text": "bt.flowers.eclipse"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.store"
+    }
+  ]
+}
+

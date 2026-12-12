@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "block.botanic_thaumaturge.taintthistle",
+  "parents": [],
+  "column": -1,
+  "row": -1,
+  "icons": [
+    "botanic_thaumaturge:taintthistle"
+  ],
+  "stages": [
+    {
+      "text": "botanic_thaumaturge.guide.taintthistle",
+      "recipes": [
+        "botanic_thaumaturge:taintthistle"
+      ]
+    }
+  ],
+  "complexity": 1
+}

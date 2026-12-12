@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.mana_cap",
+  "parents": [],
+  "column": 1,
+  "row": 1,
+  "icons": [
+    "thaumaturge:wand_cap_thaumium"
+  ],
+  "stages": [
+    {
+      "text": "botanic_thaumaturge.guide.mana_cap",
+      "recipes": [
+        "botanic_thaumaturge:mana_cap"
+      ]
+    }
+  ],
+  "complexity": 1
+}

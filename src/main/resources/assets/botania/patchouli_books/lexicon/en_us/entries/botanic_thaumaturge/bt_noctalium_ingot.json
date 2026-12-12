@@ -1,0 +1,21 @@
+{
+  "name": "item.botanic_thaumaturge.noctalium_ingot",
+  "category": "botania:botanic_thaumaturge",
+  "icon": "botanic_thaumaturge:noctalium_ingot",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:noctalium_ingot",
+      "text": "botanic_thaumaturge.guide.noctalium_ingot"
+    },
+    {
+      "recipe": "botanic_thaumaturge:unstable_noctalium",
+      "type": "patchouli:crafting",
+      "text": "bt.noctalium.base"
+    },
+    {
+      "text": "bt.noctalium.stabilize",
+      "type": "patchouli:text"
+    }
+  ]
+}

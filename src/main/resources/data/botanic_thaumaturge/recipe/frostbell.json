@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:snowball"
+    },
+    {
+      "item": "minecraft:lily_of_the_valley"
+    },
+    {
+      "item": "botania:mana_powder"
+    },
+    {
+      "item": "botania:light_blue_petal"
+    },
+    {
+      "item": "botania:light_blue_petal"
+    }
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:frostbell",
+    "count": 1
+  }
+}
+

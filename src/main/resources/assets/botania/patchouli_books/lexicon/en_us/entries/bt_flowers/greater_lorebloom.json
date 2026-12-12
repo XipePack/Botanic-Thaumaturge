@@ -1,0 +1,20 @@
+{
+  "name": "block.botanic_thaumaturge.greater_lorebloom",
+  "category": "botania:bt_flowers",
+  "icon": "botanic_thaumaturge:greater_lorebloom",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:greater_lorebloom",
+      "text": "bt.flowers.greater_lorebloom"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.care"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:greater_lorebloom"
+    }
+  ]
+}

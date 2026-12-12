@@ -1,0 +1,21 @@
+{
+  "name": "block.botanic_thaumaturge.frostbell",
+  "category": "botania:bt_flowers",
+  "icon": "botanic_thaumaturge:frostbell",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:frostbell",
+      "text": "bt.flowers.frostbell"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.store"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:frostbell"
+    }
+  ]
+}
+

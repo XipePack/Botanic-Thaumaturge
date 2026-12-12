@@ -1,0 +1,12 @@
+{
+  "name": "block.botanic_thaumaturge.gilded_bell",
+  "category": "botania:bt_flowers",
+  "icon": "botanic_thaumaturge:gilded_bell",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:gilded_bell",
+      "text": "bt.flowers.gilded_bell"
+    }
+  ]
+}

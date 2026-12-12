@@ -1,0 +1,16 @@
+{
+  "name": "block.botanic_thaumaturge.astral_willow_sapling",
+  "category": "botania:bt_grove",
+  "icon": "botanic_thaumaturge:astral_willow_sapling",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:astral_willow_sapling",
+      "text": "bt.grove.astral_willow_sapling"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:astral_willow_branch"
+    }
+  ]
+}

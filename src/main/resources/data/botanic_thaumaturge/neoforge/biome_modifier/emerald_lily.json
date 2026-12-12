@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "botanic_thaumaturge:emerald_lily",
+  "step": "vegetal_decoration"
+}

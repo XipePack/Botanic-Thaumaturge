@@ -1,0 +1,12 @@
+{
+  "feature": "botanic_thaumaturge:gilded_bell",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 20
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

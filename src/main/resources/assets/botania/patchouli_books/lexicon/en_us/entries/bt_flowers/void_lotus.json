@@ -1,0 +1,20 @@
+{
+  "name": "block.botanic_thaumaturge.void_lotus",
+  "category": "botania:bt_flowers",
+  "icon": "botanic_thaumaturge:void_lotus",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:void_lotus",
+      "text": "bt.flowers.void_lotus"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.store"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:void_lotus"
+    }
+  ]
+}

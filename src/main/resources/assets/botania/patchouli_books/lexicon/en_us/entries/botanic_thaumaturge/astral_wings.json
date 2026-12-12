@@ -1,0 +1,16 @@
+{
+  "name": "item.botanic_thaumaturge.astral_wings",
+  "icon": "botanic_thaumaturge:astral_wings",
+  "category": "botania:botanic_thaumaturge",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:astral_wings",
+      "text": "bt.gear.astral_wings"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:astral_wings"
+    }
+  ]
+}
