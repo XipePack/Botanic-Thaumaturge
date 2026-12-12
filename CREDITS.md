@@ -14,6 +14,10 @@ VelronDevs, Vazkii, wiiv, williewillus, dylan4ever, Hubry, Alwinfy, artemisSyste
 
 The NeoForge port supplies the botanical systems. Some flowers, machines and mana spreaders reference resources from the installed mod.
 
+## Thaumcraft
+
+Special thanks to **Azanor** (Azanor13), creator of the original [Thaumcraft](https://www.curseforge.com/minecraft/mc-mods/thaumcraft).
+
 ## Thaumaturge
 
 Leclowndu93150, Iglee42, Saereth, Reclipse, DeadSix and Azanor13. [CurseForge](https://www.curseforge.com/minecraft/mc-mods/thaumaturge) · [GitHub](https://github.com/Leclowndu93150/Thaumaturge) · [License](https://github.com/Leclowndu93150/Thaumaturge/blob/main/LICENSE)

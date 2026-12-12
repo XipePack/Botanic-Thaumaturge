@@ -37,6 +37,8 @@ Botanic Thaumaturge is an independent, unofficial addon. **Please do not report 
 
 ## Credits and licensing
 
+Special thanks to **Azanor** (Azanor13), creator of the original [Thaumcraft](https://www.curseforge.com/minecraft/mc-mods/thaumcraft).
+
 Thanks to Vazkii and the Botania contributors, VelronDevs and the Botania Revived team, the Thaumaturge team and TheIllusiveC4. See [credits and project links](CREDITS.md).
 
 Original addon code is licensed under [GPL-3.0-only](LICENSE). See the [license notice](LICENSE-NOTICE.md) for asset and dependency terms.
