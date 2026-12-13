@@ -1,0 +1,12 @@
+{
+  "name": "item.botanic_thaumaturge.cuprium_ingot",
+  "icon": "botanic_thaumaturge:cuprium_ingot",
+  "category": "botania:botanic_thaumaturge",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:cuprium_ingot",
+      "text": "bt.cuprium.story"
+    }
+  ]
+}

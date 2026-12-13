@@ -1,6 +1,6 @@
 {
   "name": "block.botanic_thaumaturge.essentiaria",
-  "category": "botania:bt_flowers",
+  "category": "botania:generating_flowers",
   "icon": "botanic_thaumaturge:essentiaria",
   "pages": [
     {
@@ -15,6 +15,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "botanic_thaumaturge:essentiaria"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.essentiaria"
     }
   ]
 }

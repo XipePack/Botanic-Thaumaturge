@@ -1,1 +1,21 @@
-{"name":"block.botanic_thaumaturge.taintthistle","category":"botania:botanic_thaumaturge","icon":"botanic_thaumaturge:taintthistle","pages":[{"type":"patchouli:spotlight","item":"botanic_thaumaturge:taintthistle","text":"botanic_thaumaturge.guide.taintthistle"},{"type":"patchouli:crafting","recipe":"botanic_thaumaturge:taintthistle"}]}
+{
+  "name": "block.botanic_thaumaturge.taintthistle",
+  "category": "botania:functional_flowers",
+  "icon": "botanic_thaumaturge:taintthistle",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:taintthistle",
+      "text": "botanic_thaumaturge.guide.taintthistle"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:taintthistle"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.taintthistle"
+    }
+  ]
+}

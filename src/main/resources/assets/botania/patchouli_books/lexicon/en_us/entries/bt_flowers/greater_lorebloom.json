@@ -1,6 +1,6 @@
 {
   "name": "block.botanic_thaumaturge.greater_lorebloom",
-  "category": "botania:bt_flowers",
+  "category": "botania:generating_flowers",
   "icon": "botanic_thaumaturge:greater_lorebloom",
   "pages": [
     {
@@ -15,6 +15,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "botanic_thaumaturge:greater_lorebloom"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.greater_lorebloom"
     }
   ]
 }

@@ -11,7 +11,11 @@
     {
       "type": "patchouli:text",
       "text": "bt.flowers.store"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.ancient_starbloom"
     }
   ]
 }
-

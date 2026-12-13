@@ -1,196 +1,284 @@
 package dev.bt;
 
-import com.leclowndu93150.thaumaturge.api.aspect.*;
+import com.leclowndu93150.thaumaturge.api.aspect.AspectIndexAccess;
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.AbstractBlockEntityJar;
-import net.minecraft.core.*;
+import java.util.ArrayList;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Direction.Plane;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.*;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.world.effect.*;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.entity.*;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
+import net.minecraft.world.level.block.entity.BrewingStandBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.Tags.Biomes;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import velrondevs.botania.api.mana.ManaPool;
-import dev.bt.ManaBloom.Kind;
 
 final class MagicFlowers {
-    static void register() {
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,MagicFlowers::rescue);
-    }
+   static void register() {
+      NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, MagicFlowers::rescue);
+   }
 
-    static void tick(ManaBloom flower,ServerLevel l,BlockPos p,Kind kind,long age) {
-        if(kind==Kind.REVIVAL) return;
-        if(kind==Kind.PREDATOR){PredatoryLily.tick(l,p);return;}
-        if(kind==Kind.CHRONO) {
-            if(accelerate(l,p)) sparkle(l,p);
-            return;
-        }
-        if(flower.mana>0) flower.transfer(l,p);
-        int room=BloomRules.CAPACITY-flower.mana;
-        int made=0;
-        switch(kind) {
-            case VIS -> {
-                if(room>=200 && AuraHelper.getVis(l,p)>=AuraHelper.getAuraBase(l,p)*.25f+1)
-                    made=(int)(200*AuraHelper.drainVis(l,p,1,false));
+   static void tick(ManaBloom var0, ServerLevel var1, BlockPos var2, ManaBloom.Kind var3, long var4) {
+      if (var3 != ManaBloom.Kind.REVIVAL) {
+         if (var3 == ManaBloom.Kind.PREDATOR) {
+            PredatoryLily.tick(var1, var2);
+         } else if (var3 == ManaBloom.Kind.CHRONO) {
+            if (accelerate(var1, var2)) {
+               sparkle(var1, var2);
             }
-            case ESSENTIA -> made=jar(l,p,room);
-            case FLUX -> {
-                if(flower.infectedUntil>l.getGameTime()) {
-                    l.sendParticles(ParticleTypes.WITCH,p.getX()+.5,p.getY()+.8,p.getZ()+.5,4,.2,.2,.2,0);
-                } else if(room<300 && AuraHelper.getFlux(l,p)>0 && l.random.nextInt(20)==0) {
-                    flower.infectedUntil=l.getGameTime()+1200;
-                    flower.setChanged();
-                } else if(room>=300 && AuraHelper.getFlux(l,p)>=1) {
-                    made=(int)(300*AuraHelper.drainFlux(l,p,1,false));
-                }
+         } else {
+            if (var0.mana > 0) {
+               var0.transfer(var1, var2);
             }
-            case SNOW -> made=MagicRules.frost(l.getBiome(p).is(net.neoforged.neoforge.common.Tags.Biomes.IS_SNOWY),room);
-            case MOON -> {
-                if(l.dimensionType().hasSkyLight() && !l.dimensionType().hasFixedTime()
-                   && MagicRules.night(l.getDayTime()) && l.canSeeSky(p)) {
-                    made=Math.min(room,MagicRules.moon(l.getMoonPhase()));
-                    int interval=flower.balanceUntil>l.getGameTime()?600:1200;
-                    if(age%interval==0 && l.getMoonPhase()==0) cross(l,p,interval);
-                }
-            }
-            case VOID -> made=recycle(l,p,room);
-            case STAR -> {
-                made=Math.min(room,250);
-                if(AuraHelper.canAcceptVis(l,p,1)) AuraHelper.addVis(l,p,1);
-            }
-            default -> made=Hybrids.tick(flower,l,p,kind,room);
-        }
-        if(made>0) {
-            flower.mana+=made;
-            flower.setChanged();
-            flower.transfer(l,p);
-            sparkle(l,p);
-        }
-    }
 
-    static int depth(IAspect a,int limit) {
-        if(limit==0 || a.isPrimal()) return 0;
-        int n=0;
-        for(var part:a.components()) n=Math.max(n,1+depth(part.value(),limit-1));
-        return n;
-    }
-
-    static int jar(ServerLevel l,BlockPos p,int room) {
-        for(Direction d:Direction.values()) {
-            var q=p.relative(d);
-            if(!l.hasChunkAt(q)) continue;
-            if(l.getBlockEntity(q) instanceof Machines.Reservoir tank) {
-                int value=tank.feed(room);
-                if(value>0) return value;
+            int var6 = 1000000 - var0.mana;
+            int var7 = 0;
+            switch (var3) {
+               case VIS:
+                  if (var6 >= 200 && AuraHelper.getVis(var1, var2) >= AuraHelper.getAuraBase(var1, var2) * 0.25F + 1.0F) {
+                     var7 = (int)(200.0F * AuraHelper.drainVis(var1, var2, 1.0F, false));
+                  }
+                  break;
+               case ESSENTIA:
+                  var7 = jar(var1, var2, var6);
+                  break;
+               case FLUX:
+                  if (var0.infectedUntil > var1.getGameTime()) {
+                     var1.sendParticles(ParticleTypes.WITCH, var2.getX() + 0.5, var2.getY() + 0.8, var2.getZ() + 0.5, 4, 0.2, 0.2, 0.2, 0.0);
+                  } else if (var6 < 300 && AuraHelper.getFlux(var1, var2) > 0.0F && var1.random.nextInt(20) == 0) {
+                     var0.infectedUntil = var1.getGameTime() + 1200L;
+                     var0.setChanged();
+                  } else if (var6 >= 300 && AuraHelper.getFlux(var1, var2) >= 1.0F) {
+                     var7 = (int)(300.0F * AuraHelper.drainFlux(var1, var2, 1.0F, false));
+                  }
+                  break;
+               case SNOW:
+                  var7 = MagicRules.frost(var1.getBiome(var2).is(Biomes.IS_SNOWY), var6);
+                  break;
+               case MOON:
+                  if (var1.dimensionType().hasSkyLight() && !var1.dimensionType().hasFixedTime() && MagicRules.night(var1.getDayTime()) && var1.canSeeSky(var2)
+                     )
+                   {
+                     var7 = Math.min(var6, MagicRules.moon(var1.getMoonPhase()));
+                     int var8 = var0.balanceUntil > var1.getGameTime() ? 600 : 1200;
+                     if (var4 % var8 == 0L && var1.getMoonPhase() == 0) {
+                        cross(var1, var2, var8);
+                     }
+                  }
+                  break;
+               case VOID:
+                  var7 = recycle(var1, var2, var6);
+                  break;
+               case STAR:
+                  var7 = Math.min(var6, 250);
+                  if (AuraHelper.canAcceptVis(var1, var2, 1.0F)) {
+                     AuraHelper.addVis(var1, var2, 1.0F);
+                  }
+                  break;
+               default:
+                  var7 = Hybrids.tick(var0, var1, var2, var3, var6);
             }
-            if(!(l.getBlockEntity(q) instanceof AbstractBlockEntityJar jar) || jar.amount()<1) continue;
-            for(var aspect:jar.getContents(l.registryAccess()).aspects()) {
-                int value=150*(1+depth(aspect.value(),6));
-                if(room>=value && jar.drain(aspect,1)) {
-                    jar.setChanged();
-                    return value;
-                }
+
+            if (var7 > 0) {
+               var0.mana += var7;
+               var0.setChanged();
+               var0.transfer(var1, var2);
+               sparkle(var1, var2);
             }
-        }
-        return 0;
-    }
+         }
+      }
+   }
 
-    static int recycle(ServerLevel l,BlockPos p,int room) {
-        for(var e:l.getEntitiesOfClass(ItemEntity.class,new AABB(p).inflate(.5))) {
-            if(!e.isAlive() || !(e.getOwner() instanceof ServerPlayer) || e.getAge()<60) continue;
-            var stack=e.getItem();
-            int value=MagicRules.recycle(AspectIndexAccess.of(stack.copyWithCount(1)).totalAmount());
-            if(value==0 || value>room) continue;
-            if(stack.getCount()==1) e.discard();
-            else e.setItem(stack.copyWithCount(stack.getCount()-1));
-            return value;
-        }
-        return 0;
-    }
+   static int depth(IAspect var0, int var1) {
+      if (var1 != 0 && !var0.isPrimal()) {
+         int var2 = 0;
 
-    static boolean spend(ServerLevel l,BlockPos p,int cost) {
-        for(var q:BlockPos.withinManhattan(p,3,3,3)) {
-            if(q.distManhattan(p)>3) break;
-            if(l.hasChunkAt(q) && l.getBlockEntity(q) instanceof ManaPool pool && pool.getCurrentMana()>=cost) {
-                pool.receiveMana(-cost);
-                l.getBlockEntity(q).setChanged();
-                return true;
+         for (Holder var4 : var0.components()) {
+            var2 = Math.max(var2, 1 + depth((IAspect)var4.value(), var1 - 1));
+         }
+
+         return var2;
+      } else {
+         return 0;
+      }
+   }
+
+   static int jar(ServerLevel var0, BlockPos var1, int var2) {
+      for (Direction var6 : Direction.values()) {
+         BlockPos var7 = var1.relative(var6);
+         if (var0.hasChunkAt(var7)) {
+            if (var0.getBlockEntity(var7) instanceof Machines.Reservoir var8) {
+               int var13 = var8.feed(var2);
+               if (var13 > 0) {
+                  return var13;
+               }
             }
-        }
-        return false;
-    }
 
-    static boolean accelerate(ServerLevel l,BlockPos p) {
-        var targets=new java.util.ArrayList<BlockPos>();
-        for(var cursor:BlockPos.betweenClosed(p.offset(-2,-1,-2),p.offset(2,1,2))) {
-            if(!l.hasChunkAt(cursor)) continue;
-            var s=l.getBlockState(cursor);
-            if(s.getBlock() instanceof CropBlock crop && !crop.isMaxAge(s)
-                || s.hasBlockEntity() && (l.getBlockEntity(cursor) instanceof AbstractFurnaceBlockEntity
-                || l.getBlockEntity(cursor) instanceof BrewingStandBlockEntity)) targets.add(cursor.immutable());
-        }
-        if(targets.isEmpty() || !spend(l,p,100)) return false;
-        for(var q:targets) {
-            var s=l.getBlockState(q);
-            if(s.getBlock() instanceof CropBlock) s.randomTick(l,q,l.random);
-            else for(int i=0;i<20;i++) {
-                var state=l.getBlockState(q);
-                if(l.getBlockEntity(q) instanceof AbstractFurnaceBlockEntity furnace)
-                    AbstractFurnaceBlockEntity.serverTick(l,q,state,furnace);
-                else if(l.getBlockEntity(q) instanceof BrewingStandBlockEntity stand)
-                    BrewingStandBlockEntity.serverTick(l,q,state,stand);
-                else break;
+            if (var0.getBlockEntity(var7) instanceof AbstractBlockEntityJar var12 && var12.amount() >= 1) {
+               for (Holder var10 : var12.getContents(var0.registryAccess()).aspects()) {
+                  int var11 = 150 * (1 + depth((IAspect)var10.value(), 6));
+                  if (var2 >= var11 && var12.drain(var10, 1)) {
+                     var12.setChanged();
+                     return var11;
+                  }
+               }
             }
-        }
-        return true;
-    }
+         }
+      }
 
-    static void cross(ServerLevel l,BlockPos p,int interval) {
-        for(var d:Direction.Plane.HORIZONTAL) {
-            var q=p.relative(d);
-            if(!l.hasChunkAt(q) || !l.canSeeSky(q) || !(l.getBlockEntity(q) instanceof ManaBloom mate)
-               || !(mate.getBlockState().getBlock() instanceof ManaBloom.Plant plant)
-               || plant.kind!=Kind.VIS || mate.born<0 || l.getGameTime()-mate.born<interval
-               || l.hasNeighborSignal(q) || !Greenhouse.roll(l,p,q,50)) continue;
-            var star=ManaBloom.plants.stream().map(b->b.get()).filter(b->b.kind==Kind.STAR)
-                .findFirst().orElseThrow().defaultBlockState();
-            for(var pos:BlockPos.betweenClosed(p.offset(-1,0,-1),p.offset(1,0,1))) {
-                if(l.hasChunkAt(pos) && l.isEmptyBlock(pos) && star.canSurvive(l,pos)) {
-                    l.setBlockAndUpdate(pos.immutable(),star);
-                    sparkle(l,pos);
-                    return;
-                }
+      return 0;
+   }
+
+   static int recycle(ServerLevel var0, BlockPos var1, int var2) {
+      for (ItemEntity var4 : var0.getEntitiesOfClass(ItemEntity.class, new AABB(var1).inflate(0.5))) {
+         if (var4.isAlive() && var4.getOwner() instanceof ServerPlayer && var4.getAge() >= 60) {
+            ItemStack var5 = var4.getItem();
+            int var6 = MagicRules.recycle(AspectIndexAccess.of(var5.copyWithCount(1)).totalAmount());
+            if (var6 != 0 && var6 <= var2) {
+               if (var5.getCount() == 1) {
+                  var4.discard();
+               } else {
+                  var4.setItem(var5.copyWithCount(var5.getCount() - 1));
+               }
+
+               return var6;
             }
-        }
-    }
+         }
+      }
 
-    static void rescue(LivingDeathEvent e) {
-        if(!(e.getEntity() instanceof ServerPlayer player) || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
-        var l=player.serverLevel();
-        var center=player.blockPosition();
-        for(var p:BlockPos.withinManhattan(center,5,5,5)) {
-            if(center.distSqr(p)>25 || !l.hasChunkAt(p) || !(l.getBlockState(p).getBlock() instanceof ManaBloom.Plant plant)
-                || plant.kind!=Kind.REVIVAL || l.hasNeighborSignal(p) || !spend(l,p,100000)) continue;
-            e.setCanceled(true);
-            player.setHealth(Math.min(10,player.getMaxHealth()));
-            player.clearFire();
-            player.resetFallDistance();
-            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION,200,1));
-            player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE,200));
-            l.broadcastEntityEvent(player,(byte)35);
-            sparkle(l,p);
-            return;
-        }
-    }
+      return 0;
+   }
 
-    static void sparkle(ServerLevel l,BlockPos p) {
-        FlowerDust.active(l,p);
-    }
+   static boolean spend(ServerLevel var0, BlockPos var1, int var2) {
+      for (BlockPos var4 : BlockPos.withinManhattan(var1, 3, 3, 3)) {
+         if (var4.distManhattan(var1) > 3) {
+            break;
+         }
+
+         if (var0.hasChunkAt(var4) && var0.getBlockEntity(var4) instanceof ManaPool var5 && var5.getCurrentMana() >= var2) {
+            var5.receiveMana(-var2);
+            var0.getBlockEntity(var4).setChanged();
+            return true;
+         }
+      }
+
+      return false;
+   }
+
+   static boolean accelerate(ServerLevel var0, BlockPos var1) {
+      var var2 = new ArrayList<BlockPos>();
+
+      for (BlockPos var4 : BlockPos.betweenClosed(var1.offset(-2, -1, -2), var1.offset(2, 1, 2))) {
+         if (var0.hasChunkAt(var4)) {
+            BlockState var5 = var0.getBlockState(var4);
+            if (var5.getBlock() instanceof CropBlock var6 && !var6.isMaxAge(var5)
+               || var5.hasBlockEntity()
+                  && (var0.getBlockEntity(var4) instanceof AbstractFurnaceBlockEntity || var0.getBlockEntity(var4) instanceof BrewingStandBlockEntity)) {
+               var2.add(var4.immutable());
+            }
+         }
+      }
+
+      if (!var2.isEmpty() && spend(var0, var1, 100)) {
+         for (BlockPos var12 : var2) {
+            BlockState var13 = var0.getBlockState(var12);
+            if (var13.getBlock() instanceof CropBlock) {
+               var13.randomTick(var0, var12, var0.random);
+            } else {
+               for (int var14 = 0; var14 < 20; var14++) {
+                  BlockState var15 = var0.getBlockState(var12);
+                  if (var0.getBlockEntity(var12) instanceof AbstractFurnaceBlockEntity var9) {
+                     AbstractFurnaceBlockEntity.serverTick(var0, var12, var15, var9);
+                  } else {
+                     if (!(var0.getBlockEntity(var12) instanceof BrewingStandBlockEntity var8)) {
+                        break;
+                     }
+
+                     BrewingStandBlockEntity.serverTick(var0, var12, var15, var8);
+                  }
+               }
+            }
+         }
+
+         return true;
+      } else {
+         return false;
+      }
+   }
+
+   static void cross(ServerLevel var0, BlockPos var1, int var2) {
+      for (Direction var4 : Plane.HORIZONTAL) {
+         BlockPos var5 = var1.relative(var4);
+         if (var0.hasChunkAt(var5)
+            && var0.canSeeSky(var5)
+            && var0.getBlockEntity(var5) instanceof ManaBloom var6
+            && var6.getBlockState().getBlock() instanceof ManaBloom.Plant var7
+            && var7.kind == ManaBloom.Kind.VIS
+            && var6.born >= 0L
+            && var0.getGameTime() - var6.born >= var2
+            && !var0.hasNeighborSignal(var5)
+            && Greenhouse.roll(var0, var1, var5, 50)) {
+            BlockState var12 = ManaBloom.plants
+               .stream()
+               .map(var0x -> (ManaBloom.Plant)var0x.get())
+               .filter(var0x -> var0x.kind == ManaBloom.Kind.STAR)
+               .findFirst()
+               .orElseThrow()
+               .defaultBlockState();
+
+            for (BlockPos var10 : BlockPos.betweenClosed(var1.offset(-1, 0, -1), var1.offset(1, 0, 1))) {
+               if (var0.hasChunkAt(var10) && var0.isEmptyBlock(var10) && var12.canSurvive(var0, var10)) {
+                  var0.setBlockAndUpdate(var10.immutable(), var12);
+                  sparkle(var0, var10);
+                  return;
+               }
+            }
+         }
+      }
+   }
+
+   static void rescue(LivingDeathEvent var0) {
+      if (var0.getEntity() instanceof ServerPlayer var1 && !var0.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+         ServerLevel var8 = var1.serverLevel();
+         BlockPos var3 = var1.blockPosition();
+
+         for (BlockPos var5 : BlockPos.withinManhattan(var3, 5, 5, 5)) {
+            if (!(var3.distSqr(var5) > 25.0)
+               && var8.hasChunkAt(var5)
+               && var8.getBlockState(var5).getBlock() instanceof ManaBloom.Plant var6
+               && var6.kind == ManaBloom.Kind.REVIVAL
+               && !var8.hasNeighborSignal(var5)
+               && spend(var8, var5, 100000)) {
+               var0.setCanceled(true);
+               var1.setHealth(Math.min(10.0F, var1.getMaxHealth()));
+               var1.clearFire();
+               var1.resetFallDistance();
+               var1.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1));
+               var1.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200));
+               var8.broadcastEntityEvent(var1, (byte)35);
+               sparkle(var8, var5);
+               return;
+            }
+         }
+      }
+   }
+
+   static void sparkle(ServerLevel var0, BlockPos var1) {
+      FlowerDust.active(var0, var1);
+   }
 }
-
-

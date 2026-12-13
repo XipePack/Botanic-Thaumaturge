@@ -1,7 +1,7 @@
 {
   "name": "item.botanic_thaumaturge.absorption_heart",
   "icon": "botanic_thaumaturge:absorption_heart",
-  "category": "botania:botanic_thaumaturge",
+  "category": "botania:baubles",
   "pages": [
     {
       "type": "patchouli:spotlight",
@@ -11,6 +11,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "botanic_thaumaturge:absorption_heart"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.absorption_heart"
     }
   ]
 }

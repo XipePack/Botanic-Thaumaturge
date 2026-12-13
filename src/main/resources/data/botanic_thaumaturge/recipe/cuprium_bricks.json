@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "BNB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:stone_bricks"
+    },
+    "N": {
+      "item": "botanic_thaumaturge:cuprium_nugget"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:cuprium_bricks",
+    "count": 8
+  }
+}

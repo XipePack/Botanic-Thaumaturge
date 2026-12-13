@@ -1,1 +1,21 @@
-{"name":"block.botanic_thaumaturge.aspectbloom","category":"botania:botanic_thaumaturge","icon":"botanic_thaumaturge:aspectbloom","pages":[{"type":"patchouli:spotlight","item":"botanic_thaumaturge:aspectbloom","text":"botanic_thaumaturge.guide.aspectbloom"},{"type":"patchouli:crafting","recipe":"botanic_thaumaturge:aspectbloom"}]}
+{
+  "name": "block.botanic_thaumaturge.aspectbloom",
+  "category": "botania:functional_flowers",
+  "icon": "botanic_thaumaturge:aspectbloom",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:aspectbloom",
+      "text": "botanic_thaumaturge.guide.aspectbloom"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:aspectbloom"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.aspectbloom"
+    }
+  ]
+}

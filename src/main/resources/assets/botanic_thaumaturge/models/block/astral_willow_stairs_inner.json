@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "top": "botanic_thaumaturge:block/astral_willow_planks",
+    "bottom": "botanic_thaumaturge:block/astral_willow_planks",
+    "side": "botanic_thaumaturge:block/astral_willow_planks"
+  }
+}

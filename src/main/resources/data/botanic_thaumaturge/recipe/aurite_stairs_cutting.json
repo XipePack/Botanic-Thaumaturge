@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "botanic_thaumaturge:aurite_bricks"
+  },
+  "result": {
+    "id": "botanic_thaumaturge:aurite_stairs",
+    "count": 1
+  }
+}

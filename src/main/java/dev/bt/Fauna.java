@@ -1,146 +1,261 @@
 package dev.bt;
 
-import java.util.*;
-import java.util.function.Supplier;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
-import net.minecraft.core.*;
+import java.util.List;
+import java.util.function.Supplier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.*;
-import net.minecraft.world.*;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.entity.*;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntityType.Builder;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.item.*;
-import net.minecraft.world.level.*;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item.Properties;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.*;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.registries.*;
-import velrondevs.botania.api.mana.*;
+import net.neoforged.neoforge.event.level.BlockEvent.BreakEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent.Post;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import velrondevs.botania.api.mana.ManaItemHandler;
+import velrondevs.botania.api.mana.ManaPool;
 
 enum Fauna {
-    EATER("mana_eater",40,4,.28,.8f,1f,0x522286,0x53efff),
-    ENT("tainted_ent",80,8,.21,1.35f,2.85f,0x503626,0xbc55f4),
-    GUARD("astral_guardian",60,5,.29,.85f,2f,0x304592,0xa7fbff),
-    FLOWER("blood_maw",30,4,0,.8f,.95f,0x3d722e,0xd02848),
-    VOID("void_wanderer",100,7,.29,.8f,2.65f,0x181329,0xab67ed);
+   EATER("mana_eater", 40, 4, 0.28, 0.8F, 1.0F, 5382790, 5500927),
+   ENT("tainted_ent", 80, 8, 0.21, 1.35F, 2.85F, 5256742, 12342772),
+   GUARD("astral_guardian", 60, 5, 0.29, 0.85F, 2.0F, 3163538, 11009023),
+   FLOWER("blood_maw", 30, 4, 0.0, 0.8F, 0.95F, 4026926, 13641800),
+   VOID("void_wanderer", 100, 7, 0.29, 0.8F, 2.65F, 1577769, 11233261);
 
-    final String id;
-    final int hp,damage,shell,spots;
-    final double speed;
-    final float width,height;
-    Supplier<EntityType<WildMob>> type;
-    Fauna(String id,int hp,int damage,double speed,float w,float h,int shell,int spots){
-        this.id=id;this.hp=hp;this.damage=damage;this.speed=speed;width=w;height=h;this.shell=shell;this.spots=spots;
-    }
-    static final DeferredRegister<EntityType<?>> TYPES=DeferredRegister.create(Registries.ENTITY_TYPE,Bridge.ID);
-    static final DeferredRegister<MobEffect> EFFECTS=DeferredRegister.create(Registries.MOB_EFFECT,Bridge.ID);
-    static final Holder<MobEffect> DRAIN=EFFECTS.register("mana_leak",()->new MobEffect(MobEffectCategory.HARMFUL,0x8550bd){
-        public boolean shouldApplyEffectTickThisTick(int time,int amp){return time%20==0;}
-        public boolean applyEffectTick(LivingEntity e,int amp){
-            if(e instanceof ServerPlayer p && !p.isCreative())
-                ManaItemHandler.instance().requestManaExact(new ItemStack(Bridge.ESSENCE.get()),p,15,true);
-            return true;
-        }
-    });
-    static boolean isWillow(net.minecraft.world.level.block.state.BlockState s){
-        return s.is(Grove.WILLOW.log.get())||s.is(Grove.WILLOW.leaves.get());
-    }
-    static void register(IEventBus bus){
-        for(var f:values()){
-            f.type=TYPES.register(f.id,()->EntityType.Builder.<WildMob>of(WildMob::new,MobCategory.MONSTER)
-                .sized(f.width,f.height).clientTrackingRange(9).build(Bridge.ID+":"+f.id));
-            Bridge.ITEMS.register(f.id+"_spawn_egg",()->new DeferredSpawnEggItem(f.type,f.shell,f.spots,new Item.Properties()));
-        }
-        for(String id:List.of("mana_shard","ether_dust","devourer_core","tainted_wood","astral_feather","astral_essence",
-            "blood_petal","predator_seed","void_fabric","noctalium_fragment"))Bridge.ITEMS.registerSimpleItem(id);
-        TYPES.register(bus);EFFECTS.register(bus);
-        bus.addListener(Fauna::attributes);
-        NeoForge.EVENT_BUS.addListener(Fauna::attempt);
-        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,Fauna::broken);
-    }
-    static void attributes(EntityAttributeCreationEvent event){
-        for(var f:values())event.put(f.type.get(),Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH,f.hp).add(Attributes.MOVEMENT_SPEED,f.speed)
-            .add(Attributes.ATTACK_DAMAGE,f.damage).add(Attributes.FOLLOW_RANGE,f==FLOWER?3:24)
-            .add(Attributes.FLYING_SPEED,.34).add(Attributes.KNOCKBACK_RESISTANCE,f==FLOWER?1:f==ENT?.65:0).build());
-    }
-    static void broken(BlockEvent.BreakEvent e){
-        if(!(e.getPlayer() instanceof ServerPlayer p)||p.isCreative()||p.isSpectator()||!isWillow(e.getState()))return;
-        for(var m:p.serverLevel().getEntitiesOfClass(WildMob.class,new AABB(e.getPos()).inflate(20)))
-            if(m.kind()==GUARD && (m.home==null||m.home.distSqr(e.getPos())<=144))m.setTarget(p);
-    }
-    static BlockPos pool(ServerLevel l,BlockPos p,int radius,boolean full){
-        BlockPos best=null;
-        double distance=radius*radius;
-        for(int x=(p.getX()-radius)>>4;x<=(p.getX()+radius)>>4;x++)
-            for(int z=(p.getZ()-radius)>>4;z<=(p.getZ()+radius)>>4;z++){
-                var chunk=l.getChunkSource().getChunkNow(x,z);
-                if(chunk==null)continue;
-                for(var be:chunk.getBlockEntities().values())if(be instanceof ManaPool tank && !be.isRemoved()){
-                    double d=be.getBlockPos().distSqr(p);
-                    if(d<=distance && tank.getCurrentMana()>0 && (!full||HabitatRules.full(tank.getCurrentMana(),tank.getMaxMana()))){
-                        best=be.getBlockPos();distance=d;
-                    }
-                }
+   final String id;
+   final int hp;
+   final int damage;
+   final int shell;
+   final int spots;
+   final double speed;
+   final float width;
+   final float height;
+   Supplier<EntityType<WildMob>> type;
+   static final DeferredRegister<EntityType<?>> TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, "botanic_thaumaturge");
+   static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, "botanic_thaumaturge");
+   static final Holder<MobEffect> DRAIN = EFFECTS.register("mana_leak", () -> new MobEffect(MobEffectCategory.HARMFUL, 8736957) {
+      public boolean shouldApplyEffectTickThisTick(int var1, int var2) {
+         return var1 % 20 == 0;
+      }
+
+      public boolean applyEffectTick(LivingEntity var1, int var2) {
+         if (var1 instanceof ServerPlayer var3 && !var3.isCreative()) {
+            ManaItemHandler.instance().requestManaExact(new ItemStack((ItemLike)Bridge.ESSENCE.get()), var3, 15, true);
+         }
+
+         return true;
+      }
+   });
+
+   private Fauna(String nullxx, int nullxxx, int nullxxxx, double nullxxxxx, float nullxxxxxx, float nullxxxxxxx, int nullxxxxxxxx, int nullxxxxxxxxx) {
+      this.id = nullxx;
+      this.hp = nullxxx;
+      this.damage = nullxxxx;
+      this.speed = nullxxxxx;
+      this.width = nullxxxxxx;
+      this.height = nullxxxxxxx;
+      this.shell = nullxxxxxxxx;
+      this.spots = nullxxxxxxxxx;
+   }
+
+   static boolean isWillow(BlockState var0) {
+      return var0.is((Block)Grove.WILLOW.log.get()) || var0.is((Block)Grove.WILLOW.leaves.get());
+   }
+
+   static void register(IEventBus var0) {
+      for (Fauna var4 : values()) {
+         var4.type = TYPES.register(
+            var4.id,
+            () -> Builder.of(WildMob::new, MobCategory.MONSTER).sized(var4.width, var4.height).clientTrackingRange(9).build("botanic_thaumaturge:" + var4.id)
+         );
+         Bridge.ITEMS.register(var4.id + "_spawn_egg", () -> new DeferredSpawnEggItem(var4.type, var4.shell, var4.spots, new Properties()));
+      }
+
+      for (String var6 : List.of(
+         "mana_shard",
+         "ether_dust",
+         "devourer_core",
+         "tainted_wood",
+         "astral_feather",
+         "astral_essence",
+         "blood_petal",
+         "predator_seed",
+         "void_fabric",
+         "noctalium_fragment"
+      )) {
+         Bridge.ITEMS.registerSimpleItem(var6);
+      }
+
+      TYPES.register(var0);
+      EFFECTS.register(var0);
+      var0.addListener(Fauna::attributes);
+      NeoForge.EVENT_BUS.addListener(Fauna::attempt);
+      NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Fauna::broken);
+   }
+
+   static void attributes(EntityAttributeCreationEvent var0) {
+      for (Fauna var4 : values()) {
+         var0.put(
+            var4.type.get(),
+            Monster.createMonsterAttributes()
+               .add(Attributes.MAX_HEALTH, var4.hp)
+               .add(Attributes.MOVEMENT_SPEED, var4.speed)
+               .add(Attributes.ATTACK_DAMAGE, var4.damage)
+               .add(Attributes.FOLLOW_RANGE, var4 == FLOWER ? 3.0 : 24.0)
+               .add(Attributes.FLYING_SPEED, 0.34)
+               .add(Attributes.KNOCKBACK_RESISTANCE, var4 == FLOWER ? 1.0 : (var4 == ENT ? 0.65 : 0.0))
+               .build()
+         );
+      }
+   }
+
+   static void broken(BreakEvent var0) {
+      if (var0.getPlayer() instanceof ServerPlayer var1 && !var1.isCreative() && !var1.isSpectator() && isWillow(var0.getState())) {
+         for (WildMob var3 : var1.serverLevel().getEntitiesOfClass(WildMob.class, new AABB(var0.getPos()).inflate(20.0))) {
+            if (var3.kind() == GUARD && (var3.home == null || var3.home.distSqr(var0.getPos()) <= 144.0)) {
+               var3.setTarget(var1);
             }
-        return best;
-    }
-    static BlockPos willow(ServerLevel l,BlockPos p){
-        for(var q:BlockPos.betweenClosed(p.offset(-23,-7,-23),p.offset(23,7,23))){
-            if(!l.hasChunkAt(q)||!l.getBlockState(q).is(Grove.WILLOW.log.get())||!l.getBlockState(q.above(3)).is(Grove.WILLOW.log.get()))continue;
-            for(int h=4;h<=10;h++)if(l.getBlockState(q.above(h)).is(Grove.WILLOW.leaves.get()))return q.immutable();
-        }
-        return null;
-    }
-    static void attempt(PlayerTickEvent.Post event){
-        if(!(event.getEntity() instanceof ServerPlayer p)||p.isSpectator()||p.isCreative()||!p.isAlive())return;
-        var l=p.serverLevel();
-        if((l.getGameTime()+p.getId())%HabitatRules.PERIOD!=0 || l.getDifficulty()==Difficulty.PEACEFUL
-            || !l.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING))return;
-        int n=HabitatRules.pick(l.random.nextInt(1000));
-        if(n<0)return;
-        var f=values()[n];
-        var origin=p.blockPosition();
-        BlockPos focus=switch(f){
-            case EATER -> pool(l,origin,24,true);
-            case GUARD -> l.isNight()?willow(l,origin):null;
-            case ENT -> AuraHelper.getFlux(l,origin)>=50?origin:null;
-            case FLOWER -> l.dimension()==Level.OVERWORLD?origin:null;
-            case VOID -> l.dimension()==Level.END||l.getBiome(origin).is(Grove.TAINT)||Grove.VOID.tainted(l.getBlockState(origin.below()))?origin:null;
-        };
-        if(focus==null)return;
-        boolean anchored=f==EATER||f==GUARD;
-        for(int i=0;i<8;i++){
-            double angle=l.random.nextDouble()*2*Math.PI;
-            int r=anchored?4+l.random.nextInt(6):18+l.random.nextInt(15);
-            var col=focus.offset((int)Math.round(r*Math.cos(angle)),0,(int)Math.round(r*Math.sin(angle)));
-            if(!l.hasChunkAt(col))continue;
-            for(int dy=5;dy>=-5;dy--){
-                var q=col.above(dy);
-                var soil=l.getBlockState(q.below());
-                if(!soil.isFaceSturdy(l,q.below(),Direction.UP)||!l.isEmptyBlock(q))continue;
-                if(f==FLOWER && (!soil.is(net.minecraft.tags.BlockTags.DIRT)||Greenhouse.multiplier(l,q,q)>1))continue;
-                if(f==ENT && AuraHelper.getFlux(l,q)<50)continue;
-                if(f==VOID && l.dimension()!=Level.END&&!l.getBiome(q).is(Grove.TAINT)&&!Grove.VOID.tainted(soil))continue;
-                if(!l.getWorldBorder().isWithinBounds(q)||l.hasNearbyAlivePlayer(q.getX()+.5,q.getY(),q.getZ()+.5,anchored?8:16))continue;
-                if(!l.getEntitiesOfClass(WildMob.class,new AABB(q).inflate(HabitatRules.LIMIT)).isEmpty())return;
-                var m=f.type.get().create(l);
-                if(m==null)return;
-                m.moveTo(q.getX()+.5,q.getY(),q.getZ()+.5,l.random.nextFloat()*360,0);
-                if(!l.noCollision(m)||l.containsAnyLiquid(m.getBoundingBox())||!m.checkSpawnObstruction(l))continue;
-                if(anchored)m.home=focus;
-                net.neoforged.neoforge.event.EventHooks.finalizeMobSpawn(m,l,l.getCurrentDifficultyAt(q),MobSpawnType.NATURAL,null);
-                if(m.isSpawnCancelled())return;
-                l.addFreshEntity(m);
-                return;
+         }
+      }
+   }
+
+   static BlockPos pool(ServerLevel var0, BlockPos var1, int var2, boolean var3) {
+      BlockPos var4 = null;
+      double var5 = var2 * var2;
+
+      for (int var7 = var1.getX() - var2 >> 4; var7 <= var1.getX() + var2 >> 4; var7++) {
+         for (int var8 = var1.getZ() - var2 >> 4; var8 <= var1.getZ() + var2 >> 4; var8++) {
+            LevelChunk var9 = var0.getChunkSource().getChunkNow(var7, var8);
+            if (var9 != null) {
+               for (BlockEntity var11 : var9.getBlockEntities().values()) {
+                  if (var11 instanceof ManaPool var12 && !var11.isRemoved()) {
+                     double var13 = var11.getBlockPos().distSqr(var1);
+                     if (var13 <= var5 && var12.getCurrentMana() > 0 && (!var3 || HabitatRules.full(var12.getCurrentMana(), var12.getMaxMana()))) {
+                        var4 = var11.getBlockPos();
+                        var5 = var13;
+                     }
+                  }
+               }
             }
-        }
-    }
+         }
+      }
+
+      return var4;
+   }
+
+   static BlockPos willow(ServerLevel var0, BlockPos var1) {
+      for (BlockPos var3 : BlockPos.betweenClosed(var1.offset(-23, -7, -23), var1.offset(23, 7, 23))) {
+         if (var0.hasChunkAt(var3)
+            && var0.getBlockState(var3).is((Block)Grove.WILLOW.log.get())
+            && var0.getBlockState(var3.above(3)).is((Block)Grove.WILLOW.log.get())) {
+            for (int var4 = 4; var4 <= 10; var4++) {
+               if (var0.getBlockState(var3.above(var4)).is((Block)Grove.WILLOW.leaves.get())) {
+                  return var3.immutable();
+               }
+            }
+         }
+      }
+
+      return null;
+   }
+
+   static void attempt(Post var0) {
+      if (var0.getEntity() instanceof ServerPlayer var1 && !var1.isSpectator() && !var1.isCreative() && var1.isAlive()) {
+         ServerLevel var17 = var1.serverLevel();
+         if ((var17.getGameTime() + var1.getId()) % 1200L == 0L
+            && var17.getDifficulty() != Difficulty.PEACEFUL
+            && var17.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) {
+            int var3 = HabitatRules.pick(var17.random.nextInt(1000));
+            if (var3 >= 0) {
+               Fauna var4 = values()[var3];
+               BlockPos var5 = var1.blockPosition();
+
+               BlockPos var6 = switch (var4) {
+                  case EATER -> pool(var17, var5, 24, true);
+                  case ENT -> AuraHelper.getFlux(var17, var5) >= 50.0F ? var5 : null;
+                  case GUARD -> var17.isNight() ? willow(var17, var5) : null;
+                  case FLOWER -> var17.dimension() == Level.OVERWORLD ? var5 : null;
+                  case VOID -> var17.dimension() != Level.END
+                        && !var17.getBiome(var5).is(Grove.TAINT)
+                        && !Grove.VOID.tainted(var17.getBlockState(var5.below()))
+                     ? null
+                     : var5;
+               };
+               if (var6 != null) {
+                  boolean var7 = var4 == EATER || var4 == GUARD;
+
+                  for (int var8 = 0; var8 < 8; var8++) {
+                     double var9 = var17.random.nextDouble() * 2.0 * Math.PI;
+                     int var11 = var7 ? 4 + var17.random.nextInt(6) : 18 + var17.random.nextInt(15);
+                     BlockPos var12 = var6.offset((int)Math.round(var11 * Math.cos(var9)), 0, (int)Math.round(var11 * Math.sin(var9)));
+                     if (var17.hasChunkAt(var12)) {
+                        for (int var13 = 5; var13 >= -5; var13--) {
+                           BlockPos var14 = var12.above(var13);
+                           BlockState var15 = var17.getBlockState(var14.below());
+                           if (var15.isFaceSturdy(var17, var14.below(), Direction.UP)
+                              && var17.isEmptyBlock(var14)
+                              && (var4 != FLOWER || var15.is(BlockTags.DIRT) && Greenhouse.multiplier(var17, var14, var14) <= 1)
+                              && (var4 != ENT || !(AuraHelper.getFlux(var17, var14) < 50.0F))
+                              && (var4 != VOID || var17.dimension() == Level.END || var17.getBiome(var14).is(Grove.TAINT) || Grove.VOID.tainted(var15))
+                              && var17.getWorldBorder().isWithinBounds(var14)
+                              && !var17.hasNearbyAlivePlayer(var14.getX() + 0.5, var14.getY(), var14.getZ() + 0.5, var7 ? 8.0 : 16.0)) {
+                              if (!var17.getEntitiesOfClass(WildMob.class, new AABB(var14).inflate(64.0)).isEmpty()) {
+                                 return;
+                              }
+
+                              WildMob var16 = (WildMob)var4.type.get().create(var17);
+                              if (var16 == null) {
+                                 return;
+                              }
+
+                              var16.moveTo(var14.getX() + 0.5, var14.getY(), var14.getZ() + 0.5, var17.random.nextFloat() * 360.0F, 0.0F);
+                              if (var17.noCollision(var16) && !var17.containsAnyLiquid(var16.getBoundingBox()) && var16.checkSpawnObstruction(var17)) {
+                                 if (var7) {
+                                    var16.home = var6;
+                                 }
+
+                                 EventHooks.finalizeMobSpawn(var16, var17, var17.getCurrentDifficultyAt(var14), MobSpawnType.NATURAL, null);
+                                 if (var16.isSpawnCancelled()) {
+                                    return;
+                                 }
+
+                                 var17.addFreshEntity(var16);
+                                 return;
+                              }
+                           }
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
 }
-

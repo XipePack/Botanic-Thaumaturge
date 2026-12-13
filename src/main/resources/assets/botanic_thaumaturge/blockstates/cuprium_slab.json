@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "botanic_thaumaturge:block/cuprium_slab"
+    },
+    "type=top": {
+      "model": "botanic_thaumaturge:block/cuprium_slab_top"
+    },
+    "type=double": {
+      "model": "botanic_thaumaturge:block/cuprium_bricks"
+    }
+  }
+}

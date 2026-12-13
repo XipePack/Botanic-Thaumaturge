@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "botanic_thaumaturge:block/astral_willow_slab"
+    },
+    "type=top": {
+      "model": "botanic_thaumaturge:block/astral_willow_slab_top"
+    },
+    "type=double": {
+      "model": "botanic_thaumaturge:block/astral_willow_planks"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "H",
+    "H"
+  ],
+  "key": {
+    "H": {
+      "item": "botanic_thaumaturge:balance_tree_slab"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:balance_tree_panel",
+    "count": 1
+  }
+}

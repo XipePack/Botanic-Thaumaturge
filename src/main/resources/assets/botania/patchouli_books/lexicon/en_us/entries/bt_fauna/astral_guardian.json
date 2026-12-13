@@ -1,16 +1,21 @@
 {
   "pages": [
     {
-      "item": "botanic_thaumaturge:astral_guardian_spawn_egg",
+      "item": "botanic_thaumaturge:portrait_astral_guardian",
       "type": "patchouli:spotlight",
       "text": "bt.fauna.astral_guardian"
     },
     {
       "type": "patchouli:text",
       "text": "bt.fauna.astral_guardian.loot"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.astral_guardian"
     }
   ],
   "category": "botania:bt_fauna",
-  "icon": "botanic_thaumaturge:astral_guardian_spawn_egg",
+  "icon": "botanic_thaumaturge:portrait_astral_guardian",
   "name": "entity.botanic_thaumaturge.astral_guardian"
 }

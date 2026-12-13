@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "botanic_thaumaturge:mana_eater",
+    "botanic_thaumaturge:astral_guardian",
+    "botanic_thaumaturge:blood_maw",
+    "botanic_thaumaturge:flux_parasite"
+  ]
+}

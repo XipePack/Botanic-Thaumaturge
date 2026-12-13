@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "botanic_thaumaturge:block/mana_tree_slab"
+    },
+    "type=top": {
+      "model": "botanic_thaumaturge:block/mana_tree_slab_top"
+    },
+    "type=double": {
+      "model": "botanic_thaumaturge:block/mana_tree_planks"
+    }
+  }
+}

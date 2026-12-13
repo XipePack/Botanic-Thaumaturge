@@ -1,0 +1,18 @@
+{
+  "pattern": [
+    "GG",
+    "GG",
+    "GG"
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:orange_stained_glass_door",
+    "count": 3
+  },
+  "key": {
+    "G": {
+      "item": "minecraft:orange_stained_glass"
+    }
+  },
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone"
+}

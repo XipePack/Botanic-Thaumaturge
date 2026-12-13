@@ -1,0 +1,21 @@
+{
+  "category": "botania:bt_fauna",
+  "name": "entity.botanic_thaumaturge.mana_dragon",
+  "icon": "botanic_thaumaturge:portrait_mana_dragon",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:portrait_mana_dragon",
+      "text": "bt.fauna.mana_dragon"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.fauna.mana_dragon.loot"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.mana_dragon"
+    }
+  ]
+}

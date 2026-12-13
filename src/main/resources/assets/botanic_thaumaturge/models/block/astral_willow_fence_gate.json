@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_fence_gate",
+  "textures": {
+    "texture": "botanic_thaumaturge:block/astral_willow_planks"
+  }
+}

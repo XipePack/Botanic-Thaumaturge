@@ -1,0 +1,53 @@
+{
+  "parent": "botanic_thaumaturge:craft/noctalium_ingot",
+  "display": {
+    "icon": {
+      "id": "botanic_thaumaturge:noctalium_chestplate",
+      "count": 1
+    },
+    "title": {
+      "translate": "bt.adv.noctalium_armor"
+    },
+    "description": {
+      "translate": "bt.adv.noctalium_armor.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "helmet": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "botanic_thaumaturge:noctalium_helmet"
+      }
+    },
+    "chestplate": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "botanic_thaumaturge:noctalium_chestplate"
+      }
+    },
+    "leggings": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "botanic_thaumaturge:noctalium_leggings"
+      }
+    },
+    "boots": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "botanic_thaumaturge:noctalium_boots"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "helmet",
+      "chestplate",
+      "leggings",
+      "boots"
+    ]
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "botanic_thaumaturge:block/astral_willow_pillar",
+    "end": "botanic_thaumaturge:block/astral_willow_panel"
+  }
+}

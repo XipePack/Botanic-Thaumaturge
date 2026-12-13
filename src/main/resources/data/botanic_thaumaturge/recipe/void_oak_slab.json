@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "botanic_thaumaturge:void_oak_planks"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:void_oak_slab",
+    "count": 6
+  }
+}

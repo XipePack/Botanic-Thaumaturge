@@ -1,0 +1,63 @@
+{
+  "category": "botania:bt_grove",
+  "name": "bt.lore.architecture",
+  "icon": "botanic_thaumaturge:void_oak_lamp",
+  "sortnum": 90,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:mana_tree_planks",
+      "text": "bt.lore.samples.mana_tree_planks"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:astral_willow_panel",
+      "text": "bt.lore.samples.astral_willow_panel"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:balance_tree_pillar",
+      "text": "bt.lore.samples.balance_tree_pillar"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:void_oak_lamp",
+      "text": "bt.lore.samples.void_oak_lamp"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:mana_tree_fence_gate",
+      "text": "bt.lore.samples.mana_tree_fence_gate"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:aurite_bricks",
+      "text": "bt.lore.samples.aurite_bricks"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:thalassite_relief",
+      "text": "bt.lore.samples.thalassite_relief"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:elf_glass_door",
+      "text": "bt.lore.samples.elf_glass_door"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:mana_tree_planks",
+      "recipe2": "botanic_thaumaturge:astral_willow_panel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:balance_tree_pillar",
+      "recipe2": "botanic_thaumaturge:void_oak_lamp"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:aurite_bricks",
+      "recipe2": "botanic_thaumaturge:thalassite_relief"
+    }
+  ]
+}

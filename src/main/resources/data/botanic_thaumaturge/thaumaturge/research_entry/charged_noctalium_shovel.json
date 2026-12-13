@@ -1,1 +1,18 @@
-{"category":"thaumaturge:botanic_thaumaturge","name":"item.botanic_thaumaturge.charged_noctalium_shovel","parents":[],"column":-2,"row":-7,"icons":["botanic_thaumaturge:charged_noctalium_shovel"],"stages":[{"text":"botanic_thaumaturge.guide.charged_noctalium_shovel.research"}],"complexity":1}
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.charged_noctalium_shovel",
+  "parents": [
+    "botanic_thaumaturge:noctalium_shovel"
+  ],
+  "column": -6,
+  "row": 13,
+  "icons": [
+    "botanic_thaumaturge:charged_noctalium_shovel"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.charged_noctalium_shovel"
+    }
+  ],
+  "complexity": 1
+}

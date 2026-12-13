@@ -1,1 +1,22 @@
-{"category":"thaumaturge:botanic_thaumaturge","name":"item.botanic_thaumaturge.confluence_staff","parents":[],"column":0,"row":-3,"icons":["thaumaturge:staff_rod_primal"],"stages":[{"text":"botanic_thaumaturge.guide.confluence_staff","recipes":["botanic_thaumaturge:confluence_staff"]}],"complexity":1}
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.confluence_staff",
+  "parents": [
+    "botanic_thaumaturge:aurite_staff",
+    "botanic_thaumaturge:thalassite_staff"
+  ],
+  "column": 0,
+  "row": 7,
+  "icons": [
+    "thaumaturge:wand"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.confluence_staff",
+      "recipes": [
+        "botanic_thaumaturge:confluence_staff"
+      ]
+    }
+  ],
+  "complexity": 1
+}

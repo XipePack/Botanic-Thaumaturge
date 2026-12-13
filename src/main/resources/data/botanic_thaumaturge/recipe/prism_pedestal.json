@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GQG",
+    " W ",
+    "CLC"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "Q": {
+      "item": "minecraft:quartz_block"
+    },
+    "W": {
+      "item": "minecraft:dark_oak_log"
+    },
+    "C": {
+      "item": "botanic_thaumaturge:cuprium_ingot"
+    },
+    "L": {
+      "item": "botania:livingrock"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:prism_pedestal",
+    "count": 2
+  }
+}

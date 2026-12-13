@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CDC",
+    "QTE",
+    "LLL"
+  ],
+  "key": {
+    "C": {
+      "item": "botanic_thaumaturge:cuprium_ingot"
+    },
+    "D": {
+      "item": "botania:mana_diamond"
+    },
+    "Q": {
+      "item": "minecraft:quartz_block"
+    },
+    "T": {
+      "item": "botania:terrasteel_ingot"
+    },
+    "E": {
+      "item": "botanic_thaumaturge:essentia"
+    },
+    "L": {
+      "item": "botania:livingrock"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:prism_altar",
+    "count": 1
+  }
+}

@@ -1,1 +1,27 @@
-{"display":{"title":{"translate":"bt.adv.taintthistle"},"description":{"translate":"bt.adv.taintthistle.desc"},"icon":{"id":"botanic_thaumaturge:taintthistle","count":1},"frame":"goal","show_toast":true,"announce_to_chat":true,"hidden":false},"criteria":{"crafted":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"botanic_thaumaturge:taintthistle"}}},"parent":"botanic_thaumaturge:craft/aspectbloom"}
+{
+  "display": {
+    "title": {
+      "translate": "bt.adv.taintthistle"
+    },
+    "description": {
+      "translate": "bt.adv.taintthistle.desc"
+    },
+    "icon": {
+      "id": "botanic_thaumaturge:taintthistle",
+      "count": 1
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "botanic_thaumaturge:taintthistle"
+      }
+    }
+  },
+  "parent": "botanic_thaumaturge:craft/aspectbloom"
+}

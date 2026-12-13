@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "entity.botanic_thaumaturge.mana_dragon",
+  "parents": [
+    "botanic_thaumaturge:field_mana_eater"
+  ],
+  "column": 7,
+  "row": -10,
+  "icons": [
+    "botanic_thaumaturge:portrait_mana_dragon"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.mana_dragon",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

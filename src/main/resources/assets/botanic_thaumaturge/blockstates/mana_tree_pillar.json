@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "botanic_thaumaturge:block/mana_tree_pillar",
+      "y": 90,
+      "x": 90
+    },
+    "axis=z": {
+      "model": "botanic_thaumaturge:block/mana_tree_pillar",
+      "x": 90
+    },
+    "axis=y": {
+      "model": "botanic_thaumaturge:block/mana_tree_pillar"
+    }
+  }
+}

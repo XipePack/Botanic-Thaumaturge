@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "H",
+    "H"
+  ],
+  "key": {
+    "H": {
+      "item": "botanic_thaumaturge:astral_willow_slab"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:astral_willow_panel",
+    "count": 1
+  }
+}

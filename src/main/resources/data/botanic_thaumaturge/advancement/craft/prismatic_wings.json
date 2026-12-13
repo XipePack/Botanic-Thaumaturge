@@ -1,0 +1,29 @@
+{
+  "parent": "botanic_thaumaturge:craft/noctalium_ingot",
+  "display": {
+    "icon": {
+      "id": "botanic_thaumaturge:prismatic_wings",
+      "count": 1
+    },
+    "title": {
+      "translate": "bt.res.title"
+    },
+    "description": {
+      "translate": "bt.res.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ritual": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "ritual"
+    ]
+  ]
+}

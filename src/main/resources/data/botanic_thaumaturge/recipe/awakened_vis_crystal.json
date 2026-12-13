@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "EDE",
+    "CQC"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_cluster"
+    },
+    "E": {
+      "item": "botanic_thaumaturge:essentia"
+    },
+    "D": {
+      "item": "botania:mana_diamond"
+    },
+    "C": {
+      "item": "botanic_thaumaturge:cuprium_ingot"
+    },
+    "Q": {
+      "item": "minecraft:quartz_block"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:awakened_vis_crystal",
+    "count": 1
+  }
+}

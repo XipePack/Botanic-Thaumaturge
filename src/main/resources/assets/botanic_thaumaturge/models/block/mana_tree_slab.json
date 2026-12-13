@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "top": "botanic_thaumaturge:block/mana_tree_planks",
+    "bottom": "botanic_thaumaturge:block/mana_tree_planks",
+    "side": "botanic_thaumaturge:block/mana_tree_planks"
+  }
+}

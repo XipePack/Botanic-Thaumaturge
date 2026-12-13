@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_inventory",
+  "textures": {
+    "texture": "botanic_thaumaturge:block/mana_tree_planks"
+  }
+}

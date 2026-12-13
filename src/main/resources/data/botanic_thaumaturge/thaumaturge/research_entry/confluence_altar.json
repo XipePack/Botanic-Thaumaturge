@@ -1,1 +1,21 @@
-{"category":"thaumaturge:botanic_thaumaturge","name":"block.botanic_thaumaturge.confluence_altar","parents":[],"column":-5,"row":1,"icons":["botanic_thaumaturge:confluence_altar"],"stages":[{"text":"botanic_thaumaturge.guide.confluence_altar.research","recipes":["botanic_thaumaturge:confluence_altar"]}],"complexity":1}
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "block.botanic_thaumaturge.confluence_altar",
+  "parents": [
+    "botanic_thaumaturge:essentia"
+  ],
+  "column": 0,
+  "row": 2,
+  "icons": [
+    "botanic_thaumaturge:confluence_altar"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.confluence_altar",
+      "recipes": [
+        "botanic_thaumaturge:confluence_altar"
+      ]
+    }
+  ],
+  "complexity": 1
+}

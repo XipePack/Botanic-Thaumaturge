@@ -1,0 +1,21 @@
+{
+  "category": "botania:bt_fauna",
+  "name": "entity.botanic_thaumaturge.astral_deer",
+  "icon": "botanic_thaumaturge:portrait_astral_deer",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:portrait_astral_deer",
+      "text": "bt.fauna.astral_deer"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.fauna.astral_deer.loot"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.astral_deer"
+    }
+  ]
+}

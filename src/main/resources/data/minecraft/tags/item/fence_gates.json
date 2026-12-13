@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "botanic_thaumaturge:mana_tree_fence_gate",
+    "botanic_thaumaturge:astral_willow_fence_gate",
+    "botanic_thaumaturge:balance_tree_fence_gate",
+    "botanic_thaumaturge:void_oak_fence_gate"
+  ]
+}

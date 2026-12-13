@@ -9,6 +9,23 @@
     "botanic_thaumaturge:astral_accumulator",
     "botanic_thaumaturge:aurite_spreader",
     "botanic_thaumaturge:thalassite_spreader",
-    "botanic_thaumaturge:noctalium_spreader"
+    "botanic_thaumaturge:noctalium_spreader",
+    "botanic_thaumaturge:aurite_bricks",
+    "botanic_thaumaturge:aurite_relief",
+    "botanic_thaumaturge:aurite_stairs",
+    "botanic_thaumaturge:aurite_slab",
+    "botanic_thaumaturge:thalassite_bricks",
+    "botanic_thaumaturge:thalassite_relief",
+    "botanic_thaumaturge:thalassite_stairs",
+    "botanic_thaumaturge:thalassite_slab",
+    "botanic_thaumaturge:cuprium_bricks",
+    "botanic_thaumaturge:cuprium_relief",
+    "botanic_thaumaturge:cuprium_stairs",
+    "botanic_thaumaturge:cuprium_slab",
+    "botanic_thaumaturge:cuprium_block",
+    "botanic_thaumaturge:prism_altar",
+    "botanic_thaumaturge:prism_pedestal",
+    "botanic_thaumaturge:prism_link",
+    "botanic_thaumaturge:awakened_vis_crystal"
   ]
 }

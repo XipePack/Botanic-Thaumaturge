@@ -1,15 +1,17 @@
 {
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "item.botanic_thaumaturge.astral_willow_wand",
-  "parents": [],
-  "column": -1,
-  "row": 7,
+  "parents": [
+    "botanic_thaumaturge:aurite_ingot"
+  ],
+  "column": -7,
+  "row": 2,
   "icons": [
-    "botanic_thaumaturge:astral_willow_branch"
+    "thaumaturge:wand"
   ],
   "stages": [
     {
-      "text": "bt.grove.astral_willow_wand",
+      "text": "bt.lore.research.astral_willow_wand",
       "recipes": [
         "botanic_thaumaturge:astral_willow_branch",
         "botanic_thaumaturge:astral_willow_wand"

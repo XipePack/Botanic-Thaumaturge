@@ -1,1 +1,21 @@
-{"category":"thaumaturge:botanic_thaumaturge","name":"item.botanic_thaumaturge.noctalium_multitool","parents":[],"column":4,"row":-5,"icons":["botanic_thaumaturge:noctalium_multitool"],"stages":[{"text":"botanic_thaumaturge.guide.noctalium_multitool.research","recipes":["botanic_thaumaturge:noctalium_multitool"]}],"complexity":1}
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.noctalium_multitool",
+  "parents": [
+    "botanic_thaumaturge:noctalium_axe"
+  ],
+  "column": -10,
+  "row": 11,
+  "icons": [
+    "botanic_thaumaturge:noctalium_multitool"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.noctalium_multitool",
+      "recipes": [
+        "botanic_thaumaturge:noctalium_multitool"
+      ]
+    }
+  ],
+  "complexity": 1
+}

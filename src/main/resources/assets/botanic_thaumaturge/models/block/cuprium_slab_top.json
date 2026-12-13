@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "top": "botanic_thaumaturge:block/cuprium_bricks",
+    "bottom": "botanic_thaumaturge:block/cuprium_bricks",
+    "side": "botanic_thaumaturge:block/cuprium_bricks"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "entity.botanic_thaumaturge.void_wanderer",
+  "parents": [
+    "botanic_thaumaturge:magical_creatures"
+  ],
+  "column": 10,
+  "row": 1,
+  "icons": [
+    "botanic_thaumaturge:portrait_void_wanderer"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.void_wanderer",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

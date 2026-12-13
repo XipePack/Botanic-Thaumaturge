@@ -1,1 +1,21 @@
-{"name":"item.botanic_thaumaturge.aura_compass","category":"botania:botanic_thaumaturge","icon":"botanic_thaumaturge:aura_compass","pages":[{"type":"patchouli:spotlight","item":"botanic_thaumaturge:aura_compass","text":"botanic_thaumaturge.guide.aura_compass"},{"type":"patchouli:crafting","recipe":"botanic_thaumaturge:aura_compass"}]}
+{
+  "name": "item.botanic_thaumaturge.aura_compass",
+  "category": "botania:tools",
+  "icon": "botanic_thaumaturge:aura_compass",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:aura_compass",
+      "text": "botanic_thaumaturge.guide.aura_compass"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:aura_compass"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.aura_compass"
+    }
+  ]
+}

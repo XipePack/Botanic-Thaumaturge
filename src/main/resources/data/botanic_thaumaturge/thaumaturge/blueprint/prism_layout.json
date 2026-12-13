@@ -1,0 +1,110 @@
+{
+  "pattern": [
+    [
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "     L     ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "           "
+    ],
+    [
+      "     C     ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "C         C",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "     C     "
+    ],
+    [
+      "     Q     ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "Q         Q",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "     Q     "
+    ],
+    [
+      "     Q     ",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "Q         Q",
+      "           ",
+      "           ",
+      "           ",
+      "           ",
+      "     Q     "
+    ],
+    [
+      "     B     ",
+      "           ",
+      "     P     ",
+      "   P   P   ",
+      "           ",
+      "B P  A  P B",
+      "           ",
+      "   P   P   ",
+      "     P     ",
+      "           ",
+      "     B     "
+    ]
+  ],
+  "keys": {
+    "A": {
+      "source": {
+        "type": "block",
+        "block": "botanic_thaumaturge:prism_altar"
+      }
+    },
+    "L": {
+      "source": {
+        "type": "block",
+        "block": "botanic_thaumaturge:prism_link"
+      }
+    },
+    "P": {
+      "source": {
+        "type": "block",
+        "block": "botanic_thaumaturge:prism_pedestal"
+      }
+    },
+    "B": {
+      "source": {
+        "type": "block",
+        "block": "minecraft:quartz_bricks"
+      }
+    },
+    "Q": {
+      "source": {
+        "type": "block",
+        "block": "minecraft:quartz_pillar"
+      }
+    },
+    "C": {
+      "source": {
+        "type": "block",
+        "block": "botanic_thaumaturge:awakened_vis_crystal"
+      }
+    }
+  },
+  "x_size": 11,
+  "y_size": 5,
+  "z_size": 11
+}

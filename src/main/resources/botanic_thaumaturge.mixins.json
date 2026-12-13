@@ -6,7 +6,10 @@
   "mixins": [
     "ManaPaymentMixin"
   ],
+  "client": ["MysticalFlowersMixin", "ResearchArtMixin", "CreativeSectionsMixin"],
   "injectors": {
     "defaultRequire": 1
   }
 }
+
+

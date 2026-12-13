@@ -1,16 +1,21 @@
 {
   "pages": [
     {
-      "item": "botanic_thaumaturge:void_wanderer_spawn_egg",
+      "item": "botanic_thaumaturge:portrait_void_wanderer",
       "type": "patchouli:spotlight",
       "text": "bt.fauna.void_wanderer"
     },
     {
       "type": "patchouli:text",
       "text": "bt.fauna.void_wanderer.loot"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.void_wanderer"
     }
   ],
   "category": "botania:bt_fauna",
-  "icon": "botanic_thaumaturge:void_wanderer_spawn_egg",
+  "icon": "botanic_thaumaturge:portrait_void_wanderer",
   "name": "entity.botanic_thaumaturge.void_wanderer"
 }

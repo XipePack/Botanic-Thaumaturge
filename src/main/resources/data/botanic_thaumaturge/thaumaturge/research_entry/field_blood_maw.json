@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "entity.botanic_thaumaturge.blood_maw",
+  "parents": [
+    "botanic_thaumaturge:field_tainted_ent"
+  ],
+  "column": 16,
+  "row": -1,
+  "icons": [
+    "botanic_thaumaturge:portrait_blood_maw"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.blood_maw",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

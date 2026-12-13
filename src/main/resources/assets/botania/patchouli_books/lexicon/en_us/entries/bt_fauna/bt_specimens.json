@@ -1,0 +1,83 @@
+{
+  "category": "botania:bt_fauna",
+  "name": "bt.lore.samples",
+  "icon": "botanic_thaumaturge:astral_antler",
+  "sortnum": 90,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:ancient_ender_pearl",
+      "text": "bt.lore.samples.ancient_ender_pearl"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:mana_shard",
+      "text": "bt.lore.samples.mana_shard"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:ether_dust",
+      "text": "bt.lore.samples.ether_dust"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:devourer_core",
+      "text": "bt.lore.samples.devourer_core"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:tainted_wood",
+      "text": "bt.lore.samples.tainted_wood"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:astral_feather",
+      "text": "bt.lore.samples.astral_feather"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:astral_essence",
+      "text": "bt.lore.samples.astral_essence"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:blood_petal",
+      "text": "bt.lore.samples.blood_petal"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:predator_seed",
+      "text": "bt.lore.samples.predator_seed"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:void_fabric",
+      "text": "bt.lore.samples.void_fabric"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:noctalium_fragment",
+      "text": "bt.lore.samples.noctalium_fragment"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:unstable_noctalium",
+      "text": "bt.lore.samples.unstable_noctalium"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:astral_antler",
+      "text": "bt.lore.samples.astral_antler"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:concentrated_flux",
+      "text": "bt.lore.samples.concentrated_flux"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:void_eye",
+      "text": "bt.lore.samples.void_eye"
+    }
+  ]
+}

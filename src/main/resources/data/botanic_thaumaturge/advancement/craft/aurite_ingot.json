@@ -1,1 +1,24 @@
-{"parent":"botanic_thaumaturge:craft/root","display":{"icon":{"id":"botanic_thaumaturge:aurite_ingot","count":1},"title":{"translate":"bt.adv.aurite_ingot"},"description":{"translate":"bt.adv.aurite_ingot.desc"},"frame":"task","show_toast":true,"announce_to_chat":true,"hidden":false},"criteria":{"crafted":{"trigger":"minecraft:impossible"}}}
+{
+  "parent": "botanic_thaumaturge:craft/essentia",
+  "display": {
+    "icon": {
+      "id": "botanic_thaumaturge:aurite_ingot",
+      "count": 1
+    },
+    "title": {
+      "translate": "bt.adv.aurite_ingot"
+    },
+    "description": {
+      "translate": "bt.adv.aurite_ingot.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

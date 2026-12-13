@@ -1,15 +1,17 @@
 {
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "block.botanic_thaumaturge.noctalium_spreader",
-  "parents": [],
-  "column": 2,
+  "parents": [
+    "botanic_thaumaturge:noctalium_ingot"
+  ],
+  "column": 0,
   "row": 11,
   "icons": [
     "botanic_thaumaturge:noctalium_spreader"
   ],
   "stages": [
     {
-      "text": "bt.grove.noctalium_spreader",
+      "text": "bt.lore.research.noctalium_spreader",
       "recipes": [
         "botanic_thaumaturge:noctalium_spreader"
       ]

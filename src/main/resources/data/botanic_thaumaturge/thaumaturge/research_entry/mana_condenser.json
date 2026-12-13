@@ -1,15 +1,17 @@
 {
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "block.botanic_thaumaturge.mana_condenser",
-  "parents": [],
-  "column": -4,
-  "row": 5,
+  "parents": [
+    "botanic_thaumaturge:vis_seed"
+  ],
+  "column": 2,
+  "row": -4,
   "icons": [
     "botanic_thaumaturge:mana_condenser"
   ],
   "stages": [
     {
-      "text": "botanic_thaumaturge.guide.mana_condenser.research",
+      "text": "bt.lore.research.mana_condenser",
       "recipes": [
         "botanic_thaumaturge:mana_condenser"
       ]

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "top": "botanic_thaumaturge:block/thalassite_bricks",
+    "bottom": "botanic_thaumaturge:block/thalassite_bricks",
+    "side": "botanic_thaumaturge:block/thalassite_bricks"
+  }
+}

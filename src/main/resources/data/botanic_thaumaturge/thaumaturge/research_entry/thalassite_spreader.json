@@ -1,15 +1,17 @@
 {
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "block.botanic_thaumaturge.thalassite_spreader",
-  "parents": [],
-  "column": 0,
-  "row": 11,
+  "parents": [
+    "botanic_thaumaturge:thalassite_ingot"
+  ],
+  "column": 6,
+  "row": 4,
   "icons": [
     "botanic_thaumaturge:thalassite_spreader"
   ],
   "stages": [
     {
-      "text": "bt.grove.thalassite_spreader",
+      "text": "bt.lore.research.thalassite_spreader",
       "recipes": [
         "botanic_thaumaturge:thalassite_spreader"
       ]

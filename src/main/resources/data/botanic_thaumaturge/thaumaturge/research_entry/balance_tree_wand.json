@@ -1,15 +1,17 @@
 {
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "item.botanic_thaumaturge.balance_tree_wand",
-  "parents": [],
-  "column": 1,
-  "row": 7,
+  "parents": [
+    "botanic_thaumaturge:astral_willow_wand"
+  ],
+  "column": -9,
+  "row": 2,
   "icons": [
-    "botanic_thaumaturge:balance_tree_branch"
+    "thaumaturge:wand"
   ],
   "stages": [
     {
-      "text": "bt.grove.balance_tree_wand",
+      "text": "bt.lore.research.balance_tree_wand",
       "recipes": [
         "botanic_thaumaturge:balance_tree_branch",
         "botanic_thaumaturge:balance_tree_wand"

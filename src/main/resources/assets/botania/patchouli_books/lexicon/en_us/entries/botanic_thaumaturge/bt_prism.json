@@ -1,0 +1,24 @@
+{
+  "name": "item.botanic_thaumaturge.prismatic_wings",
+  "icon": "botanic_thaumaturge:prismatic_wings",
+  "category": "botania:baubles",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:prismatic_wings",
+      "text": "bt.prism.story"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.res.fuel"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.res.feed"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.res.skill"
+    }
+  ]
+}

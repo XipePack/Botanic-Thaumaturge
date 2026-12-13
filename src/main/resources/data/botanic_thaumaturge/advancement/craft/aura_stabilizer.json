@@ -1,5 +1,5 @@
 {
-  "parent": "botanic_thaumaturge:craft/root",
+  "parent": "botanic_thaumaturge:craft/taintthistle",
   "display": {
     "icon": {
       "id": "botanic_thaumaturge:aura_stabilizer",
@@ -11,7 +11,7 @@
     "description": {
       "translate": "bt.adv.aura_stabilizer.desc"
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false

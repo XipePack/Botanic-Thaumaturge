@@ -1,1 +1,19 @@
-{"category":"thaumaturge:botanic_thaumaturge","name":"item.botanic_thaumaturge.noctalium_ingot","parents":[],"column":5,"row":1,"icons":["botanic_thaumaturge:noctalium_ingot"],"stages":[{"text":"botanic_thaumaturge.guide.noctalium_ingot.research"}],"complexity":1}
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.noctalium_ingot",
+  "parents": [
+    "botanic_thaumaturge:confluence_staff",
+    "botanic_thaumaturge:astral_accumulator"
+  ],
+  "column": 0,
+  "row": 9,
+  "icons": [
+    "botanic_thaumaturge:noctalium_ingot"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.noctalium_ingot"
+    }
+  ],
+  "complexity": 1
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "botanic_thaumaturge:thalassite_bricks"
+  },
+  "result": {
+    "id": "botanic_thaumaturge:thalassite_slab",
+    "count": 2
+  }
+}

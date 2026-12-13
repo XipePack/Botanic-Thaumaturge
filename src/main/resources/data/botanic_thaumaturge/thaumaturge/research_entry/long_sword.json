@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.long_sword",
+  "parents": [
+    "botanic_thaumaturge:prismatic_wings"
+  ],
+  "column": 11,
+  "row": 8,
+  "icons": [
+    "botanic_thaumaturge:long_sword"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.long_sword",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

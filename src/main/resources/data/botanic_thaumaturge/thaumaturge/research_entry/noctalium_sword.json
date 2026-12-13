@@ -1,1 +1,21 @@
-{"category":"thaumaturge:botanic_thaumaturge","name":"item.botanic_thaumaturge.noctalium_sword","parents":[],"column":2,"row":-5,"icons":["botanic_thaumaturge:noctalium_sword"],"stages":[{"text":"botanic_thaumaturge.guide.noctalium_sword.research","recipes":["botanic_thaumaturge:noctalium_sword"]}],"complexity":1}
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.noctalium_sword",
+  "parents": [
+    "botanic_thaumaturge:noctalium_ingot"
+  ],
+  "column": -2,
+  "row": 11,
+  "icons": [
+    "botanic_thaumaturge:noctalium_sword"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.noctalium_sword",
+      "recipes": [
+        "botanic_thaumaturge:noctalium_sword"
+      ]
+    }
+  ],
+  "complexity": 1
+}

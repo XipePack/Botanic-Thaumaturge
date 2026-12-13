@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "botanic_thaumaturge:astral_wings"
+    "botanic_thaumaturge:astral_wings",
+    "botanic_thaumaturge:prismatic_wings"
   ]
 }

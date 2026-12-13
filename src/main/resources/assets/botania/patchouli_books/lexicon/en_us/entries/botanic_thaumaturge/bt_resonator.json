@@ -1,0 +1,128 @@
+{
+  "name": "block.botanic_thaumaturge.prism_altar",
+  "icon": "botanic_thaumaturge:prism_altar",
+  "category": "botania:botanic_thaumaturge",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "bt.res.materials"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "block.botanic_thaumaturge.prism_altar",
+      "text": "bt.res.preview",
+      "enable_visualize": true,
+      "multiblock": {
+        "pattern": [
+          [
+            "___________",
+            "___________",
+            "___________",
+            "___________",
+            "___________",
+            "_____L_____",
+            "___________",
+            "___________",
+            "___________",
+            "___________",
+            "___________"
+          ],
+          [
+            "_____C_____",
+            "___________",
+            "___________",
+            "___________",
+            "___________",
+            "C____ ____C",
+            "___________",
+            "___________",
+            "___________",
+            "___________",
+            "_____C_____"
+          ],
+          [
+            "_____Q_____",
+            "___________",
+            "___________",
+            "___________",
+            "___________",
+            "Q____ ____Q",
+            "___________",
+            "___________",
+            "___________",
+            "___________",
+            "_____Q_____"
+          ],
+          [
+            "_____Q_____",
+            "___________",
+            "___________",
+            "___________",
+            "___________",
+            "Q____ ____Q",
+            "___________",
+            "___________",
+            "___________",
+            "___________",
+            "_____Q_____"
+          ],
+          [
+            "_____B_____",
+            "___________",
+            "_____P_____",
+            "___P___P___",
+            "___________",
+            "B_P__0__P_B",
+            "___________",
+            "___P___P___",
+            "_____P_____",
+            "___________",
+            "_____B_____"
+          ]
+        ],
+        "mapping": {
+          "0": "botanic_thaumaturge:prism_altar",
+          "L": "botanic_thaumaturge:prism_link",
+          "P": "botanic_thaumaturge:prism_pedestal",
+          "B": "minecraft:quartz_bricks",
+          "Q": "minecraft:quartz_pillar[axis=y]",
+          "C": "botanic_thaumaturge:awakened_vis_crystal"
+        },
+        "symmetrical": true
+      }
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:prism_altar",
+      "text": "bt.res.lore"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.res.layout"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.res.tower"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.res.ritual"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:prism_altar"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:prism_pedestal"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:prism_link"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:awakened_vis_crystal"
+    }
+  ]
+}

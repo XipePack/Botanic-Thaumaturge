@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "botanic_thaumaturge:block/mana_tree_pillar",
+    "end": "botanic_thaumaturge:block/mana_tree_panel"
+  }
+}

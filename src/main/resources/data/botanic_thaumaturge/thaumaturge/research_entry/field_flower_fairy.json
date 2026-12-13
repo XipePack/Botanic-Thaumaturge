@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "entity.botanic_thaumaturge.flower_fairy",
+  "parents": [
+    "botanic_thaumaturge:magical_creatures"
+  ],
+  "column": 7,
+  "row": -4,
+  "icons": [
+    "botanic_thaumaturge:portrait_flower_fairy"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.flower_fairy",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

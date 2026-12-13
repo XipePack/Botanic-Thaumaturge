@@ -1,1 +1,27 @@
-{"display":{"title":{"translate":"bt.adv.vis_seed"},"description":{"translate":"bt.adv.vis_seed.desc"},"icon":{"id":"botanic_thaumaturge:vis_seed","count":1},"frame":"goal","show_toast":true,"announce_to_chat":true,"hidden":false},"criteria":{"crafted":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"botanic_thaumaturge:vis_seed"}}},"parent":"botanic_thaumaturge:craft/essentia"}
+{
+  "display": {
+    "title": {
+      "translate": "bt.adv.vis_seed"
+    },
+    "description": {
+      "translate": "bt.adv.vis_seed.desc"
+    },
+    "icon": {
+      "id": "botanic_thaumaturge:vis_seed",
+      "count": 1
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "botanic_thaumaturge:vis_seed"
+      }
+    }
+  },
+  "parent": "botanic_thaumaturge:craft/essentia"
+}

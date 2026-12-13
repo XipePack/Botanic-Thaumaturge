@@ -1,88 +1,160 @@
 package dev.bt;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.*;
-import net.minecraft.client.model.*;
-import net.minecraft.client.model.geom.*;
-import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.client.renderer.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent.Pre;
 import net.neoforged.neoforge.network.PacketDistributor;
 import top.theillusivec4.curios.api.SlotContext;
-import top.theillusivec4.curios.api.client.*;
+import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
+import top.theillusivec4.curios.api.client.ICurioRenderer;
 
-@EventBusSubscriber(modid=Bridge.ID,value=Dist.CLIENT)
+@EventBusSubscriber(
+   modid = "botanic_thaumaturge",
+   value = {Dist.CLIENT}
+)
 public final class RelicClient {
-    static boolean held;
-    @SubscribeEvent public static void input(ClientTickEvent.Pre event){
-        var mc=Minecraft.getInstance();
-        boolean jump=mc.options.keyJump.isDown();
-        if(jump&&!held&&mc.screen==null&&mc.player!=null&&Relics.airborne(mc.player)
-            &&Relics.wears(mc.player,Relics.WINGS.get()))
-            PacketDistributor.sendToServer(new Relics.Flight(mc.options.keyShift.isDown()));
-        held=jump;
-    }
-    @SubscribeEvent public static void setup(FMLClientSetupEvent e){
-        e.enqueueWork(()->{
-            CuriosRendererRegistry.register(Relics.WINGS.get(),()->new Garment(0));
-            CuriosRendererRegistry.register(Relics.CLOAK.get(),()->new Garment(1));
-            CuriosRendererRegistry.register(Relics.HEART.get(),()->new Garment(2));
-        });
-    }
-    static class Garment implements ICurioRenderer {
-        final int kind;
-        final ModelPart root;
-        static final ResourceLocation TEX=ResourceLocation.fromNamespaceAndPath(Bridge.ID,"textures/models/relics.png");
-        Garment(int kind){
-            this.kind=kind;
-            var mesh=new MeshDefinition();
-            var r=mesh.getRoot();
-            if(kind==0)for(int s:new int[]{-1,1}){
-                var wing=r.addOrReplaceChild("wing"+s,CubeListBuilder.create(),PartPose.offset(s*1.8f,4,4.7f));
-                for(int i=0;i<6;i++){
-                    int h=19-i*2;
-                    wing.addOrReplaceChild("plume"+i,CubeListBuilder.create().texOffs(i%2*32,0).addBox(-1.5f,0,-.55f,3,h,1)
-                        .texOffs(64,0).addBox(-1,h-.1f,-.5f,2,2,1),
-                        PartPose.offsetAndRotation(s*(1+i*2.35f),-i*1.35f,i*.18f,.18f,0,-s*.28f));
-                }
-                wing.addOrReplaceChild("edge",CubeListBuilder.create().texOffs(64,0).addBox(-1,0,-1,2,16,2),
-                    PartPose.offsetAndRotation(0,0,0,0,0,-s*2.1f));
+   static boolean held;
+
+   @SubscribeEvent
+   public static void input(Pre var0) {
+      Minecraft var1 = Minecraft.getInstance();
+      boolean var2 = var1.options.keyJump.isDown();
+      if (var2 && !held && var1.screen == null && var1.player != null && Relics.airborne(var1.player) && Relics.wears(var1.player, (Item)Relics.WINGS.get())) {
+         PacketDistributor.sendToServer(new Relics.Flight(var1.options.keyShift.isDown()), new CustomPacketPayload[0]);
+      }
+
+      held = var2;
+   }
+
+   @SubscribeEvent
+   public static void setup(FMLClientSetupEvent var0) {
+      var0.enqueueWork(() -> {
+         CuriosRendererRegistry.register((Item)Relics.CRYSTAL.get(), CrystalRenderer::new);
+         CuriosRendererRegistry.register((Item)Relics.WINGS.get(), () -> new RelicClient.Garment(0));
+         CuriosRendererRegistry.register((Item)Relics.CLOAK.get(), () -> new RelicClient.Garment(1));
+         CuriosRendererRegistry.register((Item)Relics.HEART.get(), () -> new RelicClient.Garment(2));
+      });
+   }
+
+   static class Garment implements ICurioRenderer {
+      final int kind;
+      final ModelPart root;
+      static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath("botanic_thaumaturge", "textures/models/relics.png");
+
+      Garment(int var1) {
+         this.kind = var1;
+         MeshDefinition var2 = new MeshDefinition();
+         PartDefinition var3 = var2.getRoot();
+         if (var1 == 0) {
+            for (int var7 : new int[]{-1, 1}) {
+               PartDefinition var8 = var3.addOrReplaceChild("wing" + var7, CubeListBuilder.create(), PartPose.offset(var7 * 1.8F, 4.0F, 4.7F));
+
+               for (int var9 = 0; var9 < 6; var9++) {
+                  int var10 = 19 - var9 * 2;
+                  var8.addOrReplaceChild(
+                     "plume" + var9,
+                     CubeListBuilder.create()
+                        .texOffs(var9 % 2 * 32, 0)
+                        .addBox(-1.5F, 0.0F, -0.55F, 3.0F, var10, 1.0F)
+                        .texOffs(64, 0)
+                        .addBox(-1.0F, var10 - 0.1F, -0.5F, 2.0F, 2.0F, 1.0F),
+                     PartPose.offsetAndRotation(var7 * (1.0F + var9 * 2.35F), -var9 * 1.35F, var9 * 0.18F, 0.18F, 0.0F, -var7 * 0.28F)
+                  );
+               }
+
+               var8.addOrReplaceChild(
+                  "edge",
+                  CubeListBuilder.create().texOffs(64, 0).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 16.0F, 2.0F),
+                  PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, -var7 * 2.1F)
+               );
             }
-            if(kind==1){
-                r.addOrReplaceChild("cape",CubeListBuilder.create().texOffs(0,32).addBox(-5.5f,0,0,11,19,1)
-                    .texOffs(32,32).addBox(-5.5f,18,.1f,11,2,1),PartPose.offset(0,0,3.35f));
+         }
+
+         if (var1 == 1) {
+            var3.addOrReplaceChild(
+               "cape",
+               CubeListBuilder.create()
+                  .texOffs(0, 32)
+                  .addBox(-5.5F, 0.0F, 0.0F, 11.0F, 19.0F, 1.0F)
+                  .texOffs(32, 32)
+                  .addBox(-5.5F, 18.0F, 0.1F, 11.0F, 2.0F, 1.0F),
+               PartPose.offset(0.0F, 0.0F, 3.35F)
+            );
+         }
+
+         if (var1 == 2) {
+            for (int var14 : new int[]{-1, 1}) {
+               var3.addOrReplaceChild(
+                  "chain" + var14,
+                  CubeListBuilder.create().texOffs(64, 0).addBox(-0.4F, 0.0F, -0.4F, 1.0F, 6.0F, 1.0F),
+                  PartPose.offsetAndRotation(3 * var14, 0.0F, -3.3F, 0.0F, 0.0F, var14 * 0.52F)
+               );
             }
-            if(kind==2){
-                for(int s:new int[]{-1,1})r.addOrReplaceChild("chain"+s,CubeListBuilder.create().texOffs(64,0)
-                    .addBox(-.4f,0,-.4f,1,6,1),PartPose.offsetAndRotation(3*s,0,-3.3f,0,0,s*.52f));
-                r.addOrReplaceChild("gem",CubeListBuilder.create().texOffs(64,32).addBox(-1.5f,-1.5f,-1,3,3,1),
-                    PartPose.offsetAndRotation(0,5,-3.4f,0,0,.785f));
+
+            var3.addOrReplaceChild(
+               "gem",
+               CubeListBuilder.create().texOffs(64, 32).addBox(-1.5F, -1.5F, -1.0F, 3.0F, 3.0F, 1.0F),
+               PartPose.offsetAndRotation(0.0F, 5.0F, -3.4F, 0.0F, 0.0F, 0.785F)
+            );
+         }
+
+         this.root = LayerDefinition.create(var2, 128, 64).bakeRoot();
+      }
+
+      public <T extends LivingEntity, M extends EntityModel<T>> void render(
+         ItemStack var1,
+         SlotContext var2,
+         PoseStack var3,
+         RenderLayerParent<T, M> var4,
+         MultiBufferSource var5,
+         int var6,
+         float var7,
+         float var8,
+         float var9,
+         float var10,
+         float var11,
+         float var12
+      ) {
+         LivingEntity var13 = var2.entity();
+         if (!var13.isInvisible() && var4.getModel() instanceof HumanoidModel var14) {
+            var3.pushPose();
+            var14.body.translateAndRotate(var3);
+            if (this.kind == 0) {
+               for (int var18 : new int[]{-1, 1}) {
+                  ModelPart var19 = this.root.getChild("wing" + var18);
+                  var19.yRot = -var18 * (var13.onGround() ? 0.88F : 0.28F);
+                  var19.zRot = var18 * (var13.onGround() ? 0.86F : 0.18F + 0.13F * (float)Math.sin(var10 * 0.28));
+               }
             }
-            root=LayerDefinition.create(mesh,128,64).bakeRoot();
-        }
-        @Override public <T extends LivingEntity,M extends EntityModel<T>> void render(ItemStack stack,SlotContext slot,PoseStack pose,
-            RenderLayerParent<T,M> parent,MultiBufferSource buffers,int light,float swing,float amount,float partial,float time,float yaw,float pitch){
-            var wearer=slot.entity();
-            if(wearer.isInvisible()||!(parent.getModel() instanceof HumanoidModel<?> human))return;
-            pose.pushPose();
-            human.body.translateAndRotate(pose);
-            if(kind==0)for(int s:new int[]{-1,1}){
-                var wing=root.getChild("wing"+s);
-                wing.yRot=-s*(wearer.onGround()?.88f:.28f);
-                wing.zRot=s*(wearer.onGround()?.86f:.18f+.13f*(float)Math.sin(time*.28));
+
+            if (this.kind == 1) {
+               this.root.getChild("cape").xRot = 0.16F + var8 * 0.48F + 0.05F * (float)Math.sin(var10 * 0.12);
             }
-            if(kind==1)root.getChild("cape").xRot=.16f+amount*.48f+.05f*(float)Math.sin(time*.12);
-            root.render(pose,buffers.getBuffer(RenderType.entityCutoutNoCull(TEX)),light,OverlayTexture.NO_OVERLAY);
-            pose.popPose();
-        }
-    }
+
+            this.root.render(var3, var5.getBuffer(RenderType.entityCutoutNoCull(TEX)), var6, OverlayTexture.NO_OVERLAY);
+            var3.popPose();
+         }
+      }
+   }
 }

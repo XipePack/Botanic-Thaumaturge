@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "botanic_thaumaturge:cuprium_nugget"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:cuprium_ingot",
+    "count": 1
+  }
+}

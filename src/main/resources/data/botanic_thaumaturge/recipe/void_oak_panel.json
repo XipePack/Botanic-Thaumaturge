@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "H",
+    "H"
+  ],
+  "key": {
+    "H": {
+      "item": "botanic_thaumaturge:void_oak_slab"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:void_oak_panel",
+    "count": 1
+  }
+}

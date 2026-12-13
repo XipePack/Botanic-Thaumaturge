@@ -1,1 +1,21 @@
-{"name":"item.botanic_thaumaturge.vis_seed","category":"botania:botanic_thaumaturge","icon":"botanic_thaumaturge:vis_seed","pages":[{"type":"patchouli:spotlight","item":"botanic_thaumaturge:vis_seed","text":"botanic_thaumaturge.guide.vis_seed"},{"type":"patchouli:crafting","recipe":"botanic_thaumaturge:vis_seed"}]}
+{
+  "name": "item.botanic_thaumaturge.vis_seed",
+  "category": "botania:botanic_thaumaturge",
+  "icon": "botanic_thaumaturge:vis_seed",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:vis_seed",
+      "text": "botanic_thaumaturge.guide.vis_seed"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:vis_seed"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.vis_seed"
+    }
+  ]
+}

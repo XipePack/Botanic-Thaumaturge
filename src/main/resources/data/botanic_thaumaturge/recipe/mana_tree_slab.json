@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "botanic_thaumaturge:mana_tree_planks"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:mana_tree_slab",
+    "count": 6
+  }
+}

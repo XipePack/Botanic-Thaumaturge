@@ -1,15 +1,19 @@
 {
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "block.botanic_thaumaturge.essentia_pool",
-  "parents": [],
+  "parents": [
+    "botanic_thaumaturge:confluence_altar",
+    "botanic_thaumaturge:aurite_ingot",
+    "botanic_thaumaturge:thalassite_ingot"
+  ],
   "column": 0,
-  "row": 5,
+  "row": 4,
   "icons": [
     "botanic_thaumaturge:essentia_pool"
   ],
   "stages": [
     {
-      "text": "botanic_thaumaturge.guide.essentia_pool.research",
+      "text": "bt.lore.research.essentia_pool",
       "recipes": [
         "botanic_thaumaturge:essentia_pool"
       ]

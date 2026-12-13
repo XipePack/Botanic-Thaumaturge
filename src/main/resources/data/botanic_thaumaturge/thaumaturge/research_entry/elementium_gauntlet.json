@@ -1,15 +1,17 @@
 {
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "item.botanic_thaumaturge.elementium_gauntlet",
-  "parents": [],
-  "column": 1,
-  "row": -1,
+  "parents": [
+    "botanic_thaumaturge:mana_condenser"
+  ],
+  "column": 2,
+  "row": -6,
   "icons": [
     "botanic_thaumaturge:elementium_gauntlet"
   ],
   "stages": [
     {
-      "text": "botanic_thaumaturge.guide.elementium_gauntlet",
+      "text": "bt.lore.research.elementium_gauntlet",
       "recipes": [
         "botanic_thaumaturge:elementium_gauntlet"
       ]

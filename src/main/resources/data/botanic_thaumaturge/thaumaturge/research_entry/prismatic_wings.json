@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.prismatic_wings",
+  "parents": [
+    "botanic_thaumaturge:prism_altar"
+  ],
+  "column": 9,
+  "row": 9,
+  "icons": [
+    "botanic_thaumaturge:prismatic_wings"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.prismatic_wings",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

@@ -1,7 +1,9 @@
 {
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "block.botanic_thaumaturge.aspectbloom",
-  "parents": [],
+  "parents": [
+    "botanic_thaumaturge:essentia"
+  ],
   "column": -3,
   "row": -1,
   "icons": [
@@ -9,7 +11,7 @@
   ],
   "stages": [
     {
-      "text": "botanic_thaumaturge.guide.aspectbloom",
+      "text": "bt.lore.research.aspectbloom",
       "recipes": [
         "botanic_thaumaturge:aspectbloom"
       ]

@@ -1,15 +1,17 @@
 {
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "item.botanic_thaumaturge.noctalium_chestplate",
-  "parents": [],
-  "column": -1,
-  "row": 9,
+  "parents": [
+    "botanic_thaumaturge:noctalium_ingot"
+  ],
+  "column": 3,
+  "row": 11,
   "icons": [
     "botanic_thaumaturge:noctalium_chestplate"
   ],
   "stages": [
     {
-      "text": "bt.grove.noctalium_chestplate",
+      "text": "bt.lore.research.noctalium_chestplate",
       "recipes": [
         "botanic_thaumaturge:noctalium_chestplate"
       ]

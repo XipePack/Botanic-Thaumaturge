@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "item": "botanic_thaumaturge:thalassite_bricks"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:thalassite_relief",
+    "count": 4
+  }
+}

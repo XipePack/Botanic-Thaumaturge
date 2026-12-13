@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "botanic_thaumaturge:block/aurite_bricks"
+  }
+}

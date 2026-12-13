@@ -1,5 +1,5 @@
 {
-  "parent": "botanic_thaumaturge:craft/root",
+  "parent": "botanic_thaumaturge:craft/confluence_altar",
   "display": {
     "icon": {
       "id": "botanic_thaumaturge:essentia_pool",

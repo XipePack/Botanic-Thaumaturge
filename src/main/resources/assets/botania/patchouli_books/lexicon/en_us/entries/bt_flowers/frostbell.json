@@ -1,6 +1,6 @@
 {
   "name": "block.botanic_thaumaturge.frostbell",
-  "category": "botania:bt_flowers",
+  "category": "botania:generating_flowers",
   "icon": "botanic_thaumaturge:frostbell",
   "pages": [
     {
@@ -15,7 +15,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "botanic_thaumaturge:frostbell"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.frostbell"
     }
   ]
 }
-

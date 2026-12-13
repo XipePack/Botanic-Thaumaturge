@@ -1,1 +1,21 @@
-{"name":"item.botanic_thaumaturge.charged_noctalium_sword","category":"botania:botanic_thaumaturge","icon":"botanic_thaumaturge:charged_noctalium_sword","pages":[{"type":"patchouli:spotlight","item":"botanic_thaumaturge:charged_noctalium_sword","text":"botanic_thaumaturge.guide.charged_noctalium_sword"},{"type":"patchouli:text","text":"bt.charge.page"}]}
+{
+  "name": "item.botanic_thaumaturge.charged_noctalium_sword",
+  "category": "botania:tools",
+  "icon": "botanic_thaumaturge:charged_noctalium_sword",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:charged_noctalium_sword",
+      "text": "botanic_thaumaturge.guide.charged_noctalium_sword"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.charge.page"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.charged_noctalium_sword"
+    }
+  ]
+}

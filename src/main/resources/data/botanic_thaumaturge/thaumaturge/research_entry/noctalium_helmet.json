@@ -1,15 +1,17 @@
 {
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "item.botanic_thaumaturge.noctalium_helmet",
-  "parents": [],
-  "column": -3,
-  "row": 9,
+  "parents": [
+    "botanic_thaumaturge:noctalium_chestplate"
+  ],
+  "column": 5,
+  "row": 11,
   "icons": [
     "botanic_thaumaturge:noctalium_helmet"
   ],
   "stages": [
     {
-      "text": "bt.grove.noctalium_helmet",
+      "text": "bt.lore.research.noctalium_helmet",
       "recipes": [
         "botanic_thaumaturge:noctalium_helmet"
       ]

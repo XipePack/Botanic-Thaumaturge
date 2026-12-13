@@ -11,6 +11,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "botanic_thaumaturge:mana_tree_branch"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.mana_tree_sapling"
     }
   ]
 }

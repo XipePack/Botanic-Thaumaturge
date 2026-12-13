@@ -1,0 +1,21 @@
+{
+  "category": "botania:bt_fauna",
+  "name": "entity.botanic_thaumaturge.void_watcher",
+  "icon": "botanic_thaumaturge:portrait_void_watcher",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:portrait_void_watcher",
+      "text": "bt.fauna.void_watcher"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.fauna.void_watcher.loot"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.void_watcher"
+    }
+  ]
+}

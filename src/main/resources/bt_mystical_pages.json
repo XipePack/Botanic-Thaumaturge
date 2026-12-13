@@ -1,0 +1,133 @@
+[
+  {
+    "type": "patchouli:spotlight",
+    "item": "botanic_thaumaturge:diamond_reed",
+    "text": "bt.flowers.diamond_reed"
+  },
+  {
+    "type": "patchouli:text",
+    "title": "bt.lore.margins",
+    "text": "bt.lore.garden.diamond_reed"
+  },
+  {
+    "type": "patchouli:spotlight",
+    "item": "botanic_thaumaturge:emerald_lily",
+    "text": "bt.flowers.emerald_lily"
+  },
+  {
+    "type": "patchouli:text",
+    "title": "bt.lore.margins",
+    "text": "bt.lore.garden.emerald_lily"
+  },
+  {
+    "type": "patchouli:spotlight",
+    "item": "botanic_thaumaturge:gilded_bell",
+    "text": "bt.flowers.gilded_bell"
+  },
+  {
+    "type": "patchouli:text",
+    "title": "bt.lore.margins",
+    "text": "bt.lore.garden.gilded_bell"
+  },
+  {
+    "type": "patchouli:spotlight",
+    "item": "botanic_thaumaturge:bullion_rose",
+    "text": "bt.flowers.bullion_rose"
+  },
+  {
+    "type": "patchouli:text",
+    "title": "bt.lore.margins",
+    "text": "bt.lore.garden.bullion_rose"
+  },
+  {
+    "type": "patchouli:spotlight",
+    "item": "botanic_thaumaturge:blaze_star",
+    "text": "bt.flowers.blaze_star"
+  },
+  {
+    "type": "patchouli:text",
+    "title": "bt.lore.margins",
+    "text": "bt.lore.garden.blaze_star"
+  },
+  {
+    "type": "patchouli:spotlight",
+    "item": "botanic_thaumaturge:rift_bell",
+    "text": "bt.flowers.rift_bell"
+  },
+  {
+    "type": "patchouli:text",
+    "title": "bt.lore.margins",
+    "text": "bt.lore.garden.rift_bell"
+  },
+  {
+    "type": "patchouli:spotlight",
+    "item": "botanic_thaumaturge:watcher_iris",
+    "text": "bt.flowers.watcher_iris"
+  },
+  {
+    "type": "patchouli:text",
+    "title": "bt.lore.margins",
+    "text": "bt.lore.garden.watcher_iris"
+  },
+  {
+    "type": "patchouli:spotlight",
+    "item": "botanic_thaumaturge:ancient_lotus",
+    "text": "bt.flowers.ancient_lotus"
+  },
+  {
+    "type": "patchouli:text",
+    "title": "bt.lore.margins",
+    "text": "bt.lore.garden.ancient_lotus"
+  },
+  {
+    "type": "patchouli:spotlight",
+    "item": "botanic_thaumaturge:chronobloom",
+    "text": "bt.flowers.chronobloom"
+  },
+  {
+    "type": "patchouli:text",
+    "title": "bt.lore.margins",
+    "text": "bt.lore.garden.chronobloom"
+  },
+  {
+    "type": "patchouli:text",
+    "text": "bt.flowers.spend"
+  },
+  {
+    "type": "patchouli:crafting",
+    "recipe": "botanic_thaumaturge:chronobloom"
+  },
+  {
+    "type": "patchouli:spotlight",
+    "item": "botanic_thaumaturge:revival_bloom",
+    "text": "bt.flowers.revival_bloom"
+  },
+  {
+    "type": "patchouli:text",
+    "title": "bt.lore.margins",
+    "text": "bt.lore.garden.revival_bloom"
+  },
+  {
+    "type": "patchouli:text",
+    "text": "bt.flowers.spend"
+  },
+  {
+    "type": "patchouli:crafting",
+    "recipe": "botanic_thaumaturge:revival_bloom"
+  },
+  {
+    "type": "patchouli:spotlight",
+    "item": "botanic_thaumaturge:predatory_lily",
+    "text": "bt.gear.predatory_lily"
+  },
+  {
+    "type": "patchouli:text",
+    "title": "bt.lore.margins",
+    "text": "bt.lore.garden.predatory_lily"
+  },
+  {
+    "type": "botania:petal_apothecary",
+    "recipe": "botanic_thaumaturge:predatory_lily",
+    "text": "bt.gear.lily.chest"
+  }
+]

@@ -1,5 +1,5 @@
 {
-  "parent": "botanic_thaumaturge:craft/root",
+  "parent": "botanic_thaumaturge:craft/vis_seed",
   "display": {
     "icon": {
       "id": "botanic_thaumaturge:vis_converter",

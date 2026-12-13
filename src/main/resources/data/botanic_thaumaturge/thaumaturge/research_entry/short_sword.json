@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.short_sword",
+  "parents": [
+    "botanic_thaumaturge:prismatic_wings"
+  ],
+  "column": 11,
+  "row": 10,
+  "icons": [
+    "botanic_thaumaturge:short_sword"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.short_sword",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

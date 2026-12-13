@@ -11,6 +11,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "botanic_thaumaturge:thalassite_staff"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.thalassite_staff"
     }
   ]
 }

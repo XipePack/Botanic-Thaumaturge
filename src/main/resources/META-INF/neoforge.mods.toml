@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="GPL-3.0-only (original code); see CREDITS.md for assets"
 [[mods]]
 modId="botanic_thaumaturge"
-version="0.16.2"
+version="0.17.0"
 displayName="Botanic Thaumaturge"
 description="An unofficial addon connecting Botania Revived and Thaumaturge through magical plants, creatures and artifacts. Special thanks to Azanor, creator of the original Thaumcraft."
 logoFile="botanic_thaumaturge.png"
@@ -41,3 +41,15 @@ side="BOTH"
 
 [[mixins]]
 config="botanic_thaumaturge.mixins.json"
+
+
+
+
+
+
+
+
+
+
+
+

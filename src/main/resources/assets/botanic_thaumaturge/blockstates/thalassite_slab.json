@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "botanic_thaumaturge:block/thalassite_slab"
+    },
+    "type=top": {
+      "model": "botanic_thaumaturge:block/thalassite_slab_top"
+    },
+    "type=double": {
+      "model": "botanic_thaumaturge:block/thalassite_bricks"
+    }
+  }
+}

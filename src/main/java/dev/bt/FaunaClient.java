@@ -1,101 +1,182 @@
 package dev.bt;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.client.model.HierarchicalModel;
-import net.minecraft.client.model.geom.*;
-import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.*;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.entity.layers.EyesLayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import static dev.bt.Fauna.*;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers;
 
-@EventBusSubscriber(modid=Bridge.ID,value=Dist.CLIENT)
+@EventBusSubscriber(
+   modid = "botanic_thaumaturge",
+   value = {Dist.CLIENT}
+)
 public final class FaunaClient {
-    @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e){
-        for(var f:Fauna.values())e.registerEntityRenderer(f.type.get(),ctx->new Renderer(ctx,f));
-    }
-    static class Renderer extends MobRenderer<WildMob,Shape>{
-        final ResourceLocation texture;
-        Renderer(EntityRendererProvider.Context ctx,Fauna f){
-            super(ctx,new Shape(f),f.width*.48f);
-            texture=ResourceLocation.fromNamespaceAndPath(Bridge.ID,"textures/entity/"+f.id+".png");
-            if(f!=VOID)addLayer(new EyesLayer<WildMob,Shape>(this){
-                final RenderType light=RenderType.eyes(ResourceLocation.fromNamespaceAndPath(Bridge.ID,"textures/entity/"+f.id+"_light.png"));
-                public RenderType renderType(){return light;}
-            });
-        }
-        public ResourceLocation getTextureLocation(WildMob mob){return texture;}
-    }
-    static class Shape extends HierarchicalModel<WildMob>{
-        final ModelPart root;
-        final Fauna f;
-        final Map<String,ModelPart> parts=new HashMap<>();
-        Shape(Fauna f){
-            this.f=f;
-            var model=new FaunaDesign(f.id);
-            var mesh=new MeshDefinition();
-            Map<String,PartDefinition> nodes=new HashMap<>();
-            nodes.put("root",mesh.getRoot());
-            for(var j:model.joints)nodes.put(j.name(),nodes.get(j.parent()).addOrReplaceChild(j.name(),CubeListBuilder.create(),
-                PartPose.offsetAndRotation(j.x(),j.y(),j.z(),j.pitch(),j.yaw(),j.roll())));
-            int i=0;
-            for(var b:model.boxes)nodes.get(b.parent()).addOrReplaceChild("box"+i++,
-                CubeListBuilder.create().texOffs(b.u(),b.v()).addBox(-b.w()/2f,-b.h()/2f,-b.d()/2f,b.w(),b.h(),b.d()),
-                PartPose.offsetAndRotation(b.x(),b.y(),b.z(),b.pitch(),b.yaw(),b.roll()));
-            root=LayerDefinition.create(mesh,256,256).bakeRoot();
-            parts.put("root",root);
-            for(var j:model.joints)parts.put(j.name(),parts.get(j.parent()).getChild(j.name()));
-        }
-        public ModelPart root(){return root;}
-        public void setupAnim(WildMob mob,float walk,float amount,float time,float yaw,float pitch){
-            parts.values().forEach(ModelPart::resetPose);
-            if(f==FLOWER||f==EATER)root.yRot=yaw*Mth.DEG_TO_RAD;
-            float strike=Mth.sin(mob.getAttackAnim(time%1)*Mth.PI);
-            if(f==FLOWER){
-                boolean bite=mob.isAggressive();
-                parts.get("bud").visible=!bite;
-                var mouth=parts.get("mouth");
-                mouth.visible=bite;
-                mouth.xRot=-.35f;
-                mouth.z=-strike*2;
-                for(int s:new int[]{-1,1})parts.get("jaw"+s).xRot=s*(.38f+.25f*Mth.sin(time*.32f));
-                for(int i=0;i<8;i++)parts.get("petal"+i).xRot=.1f*Mth.sin(time*.09f+i*.4f);
-                return;
-            }
-            if(f==EATER){
-                root.y=.85f*Mth.sin(time*.14f);
-                for(int i=0;i<6;i++)parts.get("tail"+i).zRot=.32f*Mth.sin(time*.18f+i);
-                for(int s:new int[]{-1,1})parts.get("fin"+s).zRot+=s*.42f*Mth.sin(time*.27f);
-                return;
-            }
-            var head=parts.get("head");
-            head.xRot=pitch*Mth.DEG_TO_RAD*.7f;
-            head.yRot=yaw*Mth.DEG_TO_RAD*.78f;
-            if(f==GUARD)parts.get("halo").zRot=time*.012f;
-            if(f==VOID){
-                root.y=Mth.sin(time*.11f)*.9f;
-                for(int i=0;i<7;i++)parts.get("strip"+i).xRot=.14f*Mth.sin(time*.13f+i)+.25f*amount;
-            }
-            for(int s:new int[]{-1,1}){
-                float step=s*Mth.cos(walk*.66f)*amount;
-                var arm=parts.get("arm"+s);
-                arm.xRot=-step*.58f-strike*1.65f;
-                arm.zRot-=s*(.08f+.04f*Mth.sin(time*.09f));
-                if(f!=VOID)parts.get("leg"+s).xRot=step;
-                if(f==GUARD)parts.get("wing"+s).zRot+=s*.17f*Mth.sin(time*.10f);
-                if(f==VOID)for(int i=0;i<3;i++){
-                    var a=parts.get("shard"+s+"_"+i);
-                    a.y+=Mth.sin(time*.11f+i)*1.4f;
-                    a.zRot+=time*.04f*s;
-                }
-            }
-        }
-    }
-}
+   @SubscribeEvent
+   public static void register(RegisterRenderers var0) {
+      for (Fauna var4 : Fauna.values()) {
+         var0.registerEntityRenderer(var4.type.get(), var1 -> new FaunaClient.Renderer(var1, var4));
+      }
+   }
 
+   static class Renderer extends MobRenderer<WildMob, FaunaClient.Shape> {
+      final ResourceLocation texture;
+
+      Renderer(Context var1, final Fauna var2) {
+         super(var1, new FaunaClient.Shape(var2), var2.width * 0.48F);
+         this.texture = ResourceLocation.fromNamespaceAndPath("botanic_thaumaturge", "textures/entity/" + var2.id + ".png");
+         if (var2 != Fauna.VOID) {
+            this.addLayer(
+               new EyesLayer<WildMob, FaunaClient.Shape>(this) {
+                  final RenderType light = RenderType.eyes(
+                     ResourceLocation.fromNamespaceAndPath("botanic_thaumaturge", "textures/entity/" + var2.id + "_light.png")
+                  );
+
+                  public RenderType renderType() {
+                     return this.light;
+                  }
+               }
+            );
+         }
+      }
+
+      public ResourceLocation getTextureLocation(WildMob var1) {
+         return this.texture;
+      }
+   }
+
+   static class Shape extends HierarchicalModel<WildMob> {
+      final ModelPart root;
+      final Fauna f;
+      final Map<String, ModelPart> parts = new HashMap<>();
+
+      Shape(Fauna var1) {
+         this.f = var1;
+         FaunaDesign var2 = new FaunaDesign(var1.id);
+         MeshDefinition var3 = new MeshDefinition();
+         HashMap var4 = new HashMap();
+         var4.put("root", var3.getRoot());
+
+         for (FaunaDesign.Joint var6 : var2.joints) {
+            var4.put(
+               var6.name(),
+               ((PartDefinition)var4.get(var6.parent()))
+                  .addOrReplaceChild(
+                     var6.name(), CubeListBuilder.create(), PartPose.offsetAndRotation(var6.x(), var6.y(), var6.z(), var6.pitch(), var6.yaw(), var6.roll())
+                  )
+            );
+         }
+
+         int var8 = 0;
+
+         for (FaunaDesign.Box var7 : var2.boxes) {
+            ((PartDefinition)var4.get(var7.parent()))
+               .addOrReplaceChild(
+                  "box" + var8++,
+                  CubeListBuilder.create()
+                     .texOffs(var7.u(), var7.v())
+                     .addBox(-var7.w() / 2.0F, -var7.h() / 2.0F, -var7.d() / 2.0F, var7.w(), var7.h(), var7.d()),
+                  PartPose.offsetAndRotation(var7.x(), var7.y(), var7.z(), var7.pitch(), var7.yaw(), var7.roll())
+               );
+         }
+
+         this.root = LayerDefinition.create(var3, 256, 256).bakeRoot();
+         this.parts.put("root", this.root);
+
+         for (FaunaDesign.Joint var11 : var2.joints) {
+            this.parts.put(var11.name(), this.parts.get(var11.parent()).getChild(var11.name()));
+         }
+      }
+
+      public ModelPart root() {
+         return this.root;
+      }
+
+      public void setupAnim(WildMob var1, float var2, float var3, float var4, float var5, float var6) {
+         this.parts.values().forEach(ModelPart::resetPose);
+         if (this.f == Fauna.FLOWER || this.f == Fauna.EATER) {
+            this.root.yRot = var5 * (float) (Math.PI / 180.0);
+         }
+
+         float var7 = Mth.sin(var1.getAttackAnim(var4 % 1.0F) * (float) Math.PI);
+         if (this.f == Fauna.FLOWER) {
+            boolean var19 = var1.isAggressive();
+            this.parts.get("bud").visible = !var19;
+            ModelPart var22 = this.parts.get("mouth");
+            var22.visible = var19;
+            var22.xRot = -0.35F;
+            var22.z = -var7 * 2.0F;
+
+            for (int var29 : new int[]{-1, 1}) {
+               this.parts.get("jaw" + var29).xRot = var29 * (0.38F + 0.25F * Mth.sin(var4 * 0.32F));
+            }
+
+            for (int var25 = 0; var25 < 8; var25++) {
+               this.parts.get("petal" + var25).xRot = 0.1F * Mth.sin(var4 * 0.09F + var25 * 0.4F);
+            }
+         } else if (this.f == Fauna.EATER) {
+            this.root.y = 0.85F * Mth.sin(var4 * 0.14F);
+
+            for (int var17 = 0; var17 < 6; var17++) {
+               this.parts.get("tail" + var17).zRot = 0.32F * Mth.sin(var4 * 0.18F + var17);
+            }
+
+            for (int var26 : new int[]{-1, 1}) {
+               ModelPart var30 = this.parts.get("fin" + var26);
+               var30.zRot = var30.zRot + var26 * 0.42F * Mth.sin(var4 * 0.27F);
+            }
+         } else {
+            ModelPart var8 = this.parts.get("head");
+            var8.xRot = var6 * (float) (Math.PI / 180.0) * 0.7F;
+            var8.yRot = var5 * (float) (Math.PI / 180.0) * 0.78F;
+            if (this.f == Fauna.GUARD) {
+               this.parts.get("halo").zRot = var4 * 0.012F;
+            }
+
+            if (this.f == Fauna.VOID) {
+               this.root.y = Mth.sin(var4 * 0.11F) * 0.9F;
+
+               for (int var9 = 0; var9 < 7; var9++) {
+                  this.parts.get("strip" + var9).xRot = 0.14F * Mth.sin(var4 * 0.13F + var9) + 0.25F * var3;
+               }
+            }
+
+            for (int var12 : new int[]{-1, 1}) {
+               float var13 = var12 * Mth.cos(var2 * 0.66F) * var3;
+               ModelPart var14 = this.parts.get("arm" + var12);
+               var14.xRot = -var13 * 0.58F - var7 * 1.65F;
+               var14.zRot = var14.zRot - var12 * (0.08F + 0.04F * Mth.sin(var4 * 0.09F));
+               if (this.f != Fauna.VOID) {
+                  this.parts.get("leg" + var12).xRot = var13;
+               }
+
+               if (this.f == Fauna.GUARD) {
+                  ModelPart var10000 = this.parts.get("wing" + var12);
+                  var10000.zRot = var10000.zRot + var12 * 0.17F * Mth.sin(var4 * 0.1F);
+               }
+
+               if (this.f == Fauna.VOID) {
+                  for (int var15 = 0; var15 < 3; var15++) {
+                     ModelPart var16 = this.parts.get("shard" + var12 + "_" + var15);
+                     var16.y = var16.y + Mth.sin(var4 * 0.11F + var15) * 1.4F;
+                     var16.zRot += var4 * 0.04F * var12;
+                  }
+               }
+            }
+         }
+      }
+   }
+}

@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "entity.botanic_thaumaturge.tainted_ent",
+  "parents": [
+    "botanic_thaumaturge:field_flux_parasite"
+  ],
+  "column": 13,
+  "row": -1,
+  "icons": [
+    "botanic_thaumaturge:portrait_tainted_ent"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.tainted_ent",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

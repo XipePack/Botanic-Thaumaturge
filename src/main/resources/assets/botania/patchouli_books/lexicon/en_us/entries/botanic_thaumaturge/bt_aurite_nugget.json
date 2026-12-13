@@ -1,1 +1,22 @@
-{"name":"item.botanic_thaumaturge.aurite_nugget","category":"botania:botanic_thaumaturge","icon":"botanic_thaumaturge:aurite_nugget","pages":[{"type":"patchouli:spotlight","item":"botanic_thaumaturge:aurite_nugget","text":"botanic_thaumaturge.guide.aurite_nugget"},{"type":"patchouli:crafting","recipe":"botanic_thaumaturge:aurite_nugget","recipe2":"botanic_thaumaturge:aurite_compact"}]}
+{
+  "name": "item.botanic_thaumaturge.aurite_nugget",
+  "category": "botania:botanic_thaumaturge",
+  "icon": "botanic_thaumaturge:aurite_nugget",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:aurite_nugget",
+      "text": "botanic_thaumaturge.guide.aurite_nugget"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:aurite_nugget",
+      "recipe2": "botanic_thaumaturge:aurite_compact"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.aurite_nugget"
+    }
+  ]
+}

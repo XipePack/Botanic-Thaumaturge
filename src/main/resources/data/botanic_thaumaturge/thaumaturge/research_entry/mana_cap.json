@@ -1,15 +1,17 @@
 {
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "item.botanic_thaumaturge.mana_cap",
-  "parents": [],
-  "column": 1,
-  "row": 1,
+  "parents": [
+    "botanic_thaumaturge:vis_converter"
+  ],
+  "column": -1,
+  "row": -6,
   "icons": [
     "thaumaturge:wand_cap_thaumium"
   ],
   "stages": [
     {
-      "text": "botanic_thaumaturge.guide.mana_cap",
+      "text": "bt.lore.research.mana_cap",
       "recipes": [
         "botanic_thaumaturge:mana_cap"
       ]

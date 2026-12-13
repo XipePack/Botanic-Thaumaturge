@@ -1,1 +1,18 @@
-{"category":"thaumaturge:botanic_thaumaturge","name":"item.botanic_thaumaturge.charged_noctalium_sword","parents":[],"column":2,"row":-7,"icons":["botanic_thaumaturge:charged_noctalium_sword"],"stages":[{"text":"botanic_thaumaturge.guide.charged_noctalium_sword.research"}],"complexity":1}
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.charged_noctalium_sword",
+  "parents": [
+    "botanic_thaumaturge:noctalium_sword"
+  ],
+  "column": -2,
+  "row": 13,
+  "icons": [
+    "botanic_thaumaturge:charged_noctalium_sword"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.charged_noctalium_sword"
+    }
+  ],
+  "complexity": 1
+}

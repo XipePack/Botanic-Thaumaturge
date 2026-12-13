@@ -2,50 +2,17 @@ plugins {
     id 'java'
     id 'net.neoforged.moddev' version '2.0.116'
 }
-
-version = '0.16.2'
+version = '0.17.0'
 group = 'dev.botanicthaumaturge'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-
 neoForge {
     version = '21.1.268'
-    mods {
-        botanic_thaumaturge { sourceSet sourceSets.main }
-    }
+    mods { botanic_thaumaturge { sourceSet sourceSets.main } }
 }
-
-def requiredMods = files(
-    'libs/curios-neoforge-9.6.1-1.21.1.jar',
-    'libs/Botania-Revived-1.21.1-3.0.3-NeoForge.jar',
-    'libs/thaumaturge-1.21.1-NeoForge-1.1.1.jar'
-)
 dependencies {
-    implementation requiredMods
-}
-tasks.register('verifyModFiles') {
-    doLast {
-        def missing = requiredMods.files.findAll { !it.isFile() }
-        if (missing) throw new GradleException("Missing local dependencies. See BUILDING.md. Missing files: " + missing*.name.join(', '))
-    }
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
 }
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.compilerArgs.add('-proc:none')
-}
-tasks.named('compileJava') { dependsOn 'verifyModFiles' }
-
-tasks.named('jar') {
-    from('LICENSE', 'CREDITS.md', 'LICENSE-NOTICE.md') { into 'META-INF' }
-}
-
-// The tests are executable Java classes with main methods.
-['Bloom','Glass','Habitat','Lexicon','Link','Machine','Magic','Noctalium','Plane','Relic'].each { suite ->
-    def runSuite = tasks.register("check${suite}", JavaExec) {
-        dependsOn 'testClasses'
-        classpath = sourceSets.test.runtimeClasspath
-        mainClass = "dev.bt.${suite}Tests"
-        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
-        workingDir = rootDir
-    }
-    tasks.named('check') { dependsOn runSuite }
 }

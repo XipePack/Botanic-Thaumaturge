@@ -1,44 +1,49 @@
-<img src="src/main/resources/botanic_thaumaturge.png" width="112" alt="Botanic Thaumaturge logo">
+<img src="src/main/resources/botanic_thaumaturge.png" width="112" alt="Botanic Thaumaturge">
 
-# Botanic Thaumaturge
+# Botanic Thaumaturge 0.17.0
 
-**0.16.2 · Minecraft 1.21.1 · NeoForge**
+A NeoForge 1.21.1 addon that connects Botania Revived and Thaumaturge. Grow hybrid flowers in glasshouses, encounter magical creatures, channel mana through arcane devices and infuse equipment at the Prismatic Altar.
 
-Botanic Thaumaturge brings Botania Revived and Thaumaturge together through magical gardening, mana-powered equipment and rituals that use vis and essentia.
+[Release notes](docs/releases/0.17.0.md) · [Building](BUILDING.md) · [Credits](CREDITS.md)
 
-## Grow a magical garden
+## Source provenance
 
-Plant compatible generating flowers together to discover hybrids. Build a greenhouse with at least a 2 × 2 interior to improve your chances. Ordinary glass doubles the chance, mana glass triples it and elven glass quadruples it. Glass choice leaves mana production unchanged.
+This tree was recovered from the distributed 0.17.0 JAR using Vineflower 1.11.1 and Java 21. Local names and comments were lost during compilation. The Java code includes manual corrections. The 1,402 packaged resources were checked byte for byte against the original. The published checksum applies only to the original JAR.
 
-![Flower preview with Russian labels](docs/flowers.png)
+A clean build with Java 21 and Gradle 8.14.3 succeeded. The rebuilt JAR differs from the original in bytecode and manifest. It contains 132 classes instead of 133 because the separate compiler-generated ArcaneRenderer$1 switch map is absent. In-game behavior has not been verified.
 
-## Explore and craft
+Please report addon bugs here with mod versions and reproduction steps. Include the structure layout for altar or greenhouse issues. The Botania Revived and Thaumaturge teams do not maintain this addon.
 
-- Grow magical trees to supply nearby mana pools, restore aura or clear flux.
-- Work with aurite, thalassite and noctalium. Use the Confluence Altar and craft a full set of noctalium armor for mana-powered flight.
-- Encounter five new creatures and turn their drops into magical equipment, including three wearable Curios relics.
-- Look up flowers and hybrids in the Lexica Botania. Explore thaumaturgy through the Thaumonomicon. English and Russian translations are included.
+Original addon code uses [GPLv3](LICENSE). See [license notes](LICENSE-NOTICE.md) for assets and third-party terms.
 
-[Creature concept preview](docs/creatures.png) · [Item preview](docs/relics.png)
+## Credits & Acknowledgements
 
-## Installation
+Botanic Thaumaturge would not have been possible without the incredible work of the developers behind the following projects.
 
-1. Set up Minecraft 1.21.1 with NeoForge. The build targets NeoForge 21.1.268.
-2. Install [Botania Revived](https://www.curseforge.com/minecraft/mc-mods/botania-revived) 3.0.3, [Thaumaturge](https://www.curseforge.com/minecraft/mc-mods/thaumaturge) 1.1.1 and [Curios API](https://www.curseforge.com/minecraft/mc-mods/curios) 9.6.1, along with their required dependencies.
-3. Put the compiled Botanic Thaumaturge JAR in the instance's `mods` folder. If you downloaded the source archive, follow the [build guide](BUILDING.md) first.
+### 🌸 Botania
 
-## Bugs and support
+**Created by Vazkii and contributors.**
 
-**This mod is in development. Altars and other multiblock structures may fail to recognize a valid layout or complete a ritual.** Back up your world before updating.
+The original inspiration behind the botanical magic, mana systems, and magical flora featured in this addon.
 
-Report bugs in this repository's **Issues** tab. Include the mod versions, steps to reproduce the problem and a screenshot of the structure if applicable.
+[CurseForge](https://www.curseforge.com/minecraft/mc-mods/botania) • [GitHub](https://github.com/VazkiiMods/Botania) • [Official Website](https://botaniamod.net/)
 
-Botanic Thaumaturge is an independent, unofficial addon. **Please do not report addon bugs to the authors of Botania, Botania Revived or Thaumaturge.**
+### 🌿 Botania Revived
 
-## Credits and licensing
+**Ported and maintained by VelronDevs.**
 
-Special thanks to **Azanor** (Azanor13), creator of the original [Thaumcraft](https://www.curseforge.com/minecraft/mc-mods/thaumcraft).
+An unofficial NeoForge port of Botania that brings its magical experience to modern Minecraft versions.
 
-Thanks to Vazkii and the Botania contributors, VelronDevs and the Botania Revived team, the Thaumaturge team and TheIllusiveC4. See [credits and project links](CREDITS.md).
+[CurseForge](https://www.curseforge.com/minecraft/mc-mods/botania-revived) • [GitHub](https://github.com/Velron-Devs/Botania-Revived)
 
-Original addon code is licensed under [GPL-3.0-only](LICENSE). See the [license notice](LICENSE-NOTICE.md) for asset and dependency terms.
+### 🔮 Thaumaturge
+
+**Developed by Leclowndu93150, Iglee42, Saereth, Reclipse, DeadSix, Azanor13 and contributors.**
+
+The foundation for the thaumaturgical mechanics, including vis, essentia, aspects, aura, and magical research.
+
+[CurseForge](https://www.curseforge.com/minecraft/mc-mods/thaumaturge) • [GitHub](https://github.com/Leclowndu93150/Thaumaturge)
+
+### 🔮 Thaumcraft
+
+A special thanks to **Azanor (Azanor13)**, the original creator of [Thaumcraft](https://www.curseforge.com/minecraft/mc-mods/thaumcraft), for creating one of Minecraft's most iconic magic mods and inspiring generations of magical adventures. Without his incredible work, this addon would not have been possible.

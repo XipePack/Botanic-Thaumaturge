@@ -1,5 +1,5 @@
 {
-  "parent": "botanic_thaumaturge:craft/aurite_staff",
+  "parent": "botanic_thaumaturge:craft/terra_rod",
   "display": {
     "icon": {
       "id": "thaumaturge:wand",

@@ -19,6 +19,11 @@
     {
       "type": "patchouli:text",
       "text": "bt.device.base"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.astral_accumulator"
     }
   ]
 }

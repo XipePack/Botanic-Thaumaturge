@@ -1,0 +1,28 @@
+{
+  "name": "item.botanic_thaumaturge.long_sword",
+  "icon": "botanic_thaumaturge:long_sword",
+  "category": "botania:tools",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:long_sword",
+      "text": "bt.blade.long_sword.story"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.blade.long_sword.stats"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.blade.targets"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.blade.ritual"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.blade.long_sword.recipe"
+    }
+  ]
+}

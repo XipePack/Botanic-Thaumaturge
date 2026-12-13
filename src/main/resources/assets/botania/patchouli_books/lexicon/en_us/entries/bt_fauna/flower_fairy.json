@@ -1,0 +1,21 @@
+{
+  "category": "botania:bt_fauna",
+  "name": "entity.botanic_thaumaturge.flower_fairy",
+  "icon": "botanic_thaumaturge:portrait_flower_fairy",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:portrait_flower_fairy",
+      "text": "bt.fauna.flower_fairy"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.fauna.flower_fairy.loot"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.flower_fairy"
+    }
+  ]
+}

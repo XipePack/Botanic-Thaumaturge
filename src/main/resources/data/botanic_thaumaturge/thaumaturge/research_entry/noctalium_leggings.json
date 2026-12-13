@@ -1,15 +1,17 @@
 {
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "item.botanic_thaumaturge.noctalium_leggings",
-  "parents": [],
-  "column": 1,
-  "row": 9,
+  "parents": [
+    "botanic_thaumaturge:noctalium_chestplate"
+  ],
+  "column": 3,
+  "row": 13,
   "icons": [
     "botanic_thaumaturge:noctalium_leggings"
   ],
   "stages": [
     {
-      "text": "bt.grove.noctalium_leggings",
+      "text": "bt.lore.research.noctalium_leggings",
       "recipes": [
         "botanic_thaumaturge:noctalium_leggings"
       ]

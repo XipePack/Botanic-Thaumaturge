@@ -1,1 +1,0 @@
-{"display":{"title":{"translate":"bt.adv.mana_goggles"},"description":{"translate":"bt.adv.mana_goggles.desc"},"icon":{"id":"thaumaturge:goggles_revealing","count":1},"frame":"goal","show_toast":true,"announce_to_chat":true,"hidden":false},"criteria":{"crafted":{"trigger":"minecraft:impossible"}},"parent":"botanic_thaumaturge:craft/aura_compass"}

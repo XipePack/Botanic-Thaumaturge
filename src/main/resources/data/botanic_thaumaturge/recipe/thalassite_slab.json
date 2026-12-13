@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "botanic_thaumaturge:thalassite_bricks"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:thalassite_slab",
+    "count": 6
+  }
+}

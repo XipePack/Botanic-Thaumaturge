@@ -1,13 +1,38 @@
 {
-  "name":"bt.glass.name",
-  "category":"botania:bt_hybrids",
-  "icon":"minecraft:glass",
-  "sortnum":-1,
-  "pages":[
-    {"type":"patchouli:text","text":"bt.glass.build"},
-    {"type":"patchouli:text","text":"bt.glass.check"},
-    {"type":"patchouli:text","text":"bt.glass.bonus"},
-    {"type":"patchouli:text","text":"bt.glass.rates"}
+  "name": "bt.glass.name",
+  "category": "botania:bt_hybrids",
+  "icon": "minecraft:glass",
+  "sortnum": -1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "bt.glass.build"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.glass.check"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.glass.bonus"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.glass.rates"
+    },
+    {
+      "text": "bt.glass.doors",
+      "type": "patchouli:text"
+    },
+    {
+      "recipe": "botanic_thaumaturge:mana_glass_door",
+      "recipe2": "botanic_thaumaturge:elf_glass_door",
+      "type": "patchouli:crafting"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.greenhouse"
+    }
   ]
 }
-

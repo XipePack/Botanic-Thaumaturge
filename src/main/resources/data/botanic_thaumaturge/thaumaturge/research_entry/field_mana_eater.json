@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "entity.botanic_thaumaturge.mana_eater",
+  "parents": [
+    "botanic_thaumaturge:field_flower_fairy"
+  ],
+  "column": 7,
+  "row": -7,
+  "icons": [
+    "botanic_thaumaturge:portrait_mana_eater"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.mana_eater",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

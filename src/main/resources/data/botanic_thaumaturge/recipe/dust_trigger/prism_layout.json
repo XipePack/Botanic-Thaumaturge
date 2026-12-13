@@ -1,0 +1,11 @@
+{
+  "type": "thaumaturge:dust_trigger_multiblock",
+  "blueprint": "botanic_thaumaturge:prism_layout",
+  "research": {
+    "entry": "botanic_thaumaturge:prism_altar"
+  },
+  "result": {
+    "count": 1,
+    "id": "botanic_thaumaturge:prism_altar"
+  }
+}

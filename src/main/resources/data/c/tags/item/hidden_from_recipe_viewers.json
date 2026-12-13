@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "botanic_thaumaturge:portrait_flower_fairy",
+    "botanic_thaumaturge:portrait_mana_eater",
+    "botanic_thaumaturge:portrait_astral_deer",
+    "botanic_thaumaturge:portrait_astral_guardian",
+    "botanic_thaumaturge:portrait_mana_dragon",
+    "botanic_thaumaturge:portrait_flux_parasite",
+    "botanic_thaumaturge:portrait_tainted_ent",
+    "botanic_thaumaturge:portrait_blood_maw",
+    "botanic_thaumaturge:portrait_void_wanderer",
+    "botanic_thaumaturge:portrait_void_watcher"
+  ]
+}

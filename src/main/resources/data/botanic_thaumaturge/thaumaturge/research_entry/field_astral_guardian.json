@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "entity.botanic_thaumaturge.astral_guardian",
+  "parents": [
+    "botanic_thaumaturge:field_astral_deer"
+  ],
+  "column": 10,
+  "row": -7,
+  "icons": [
+    "botanic_thaumaturge:portrait_astral_guardian"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.astral_guardian",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

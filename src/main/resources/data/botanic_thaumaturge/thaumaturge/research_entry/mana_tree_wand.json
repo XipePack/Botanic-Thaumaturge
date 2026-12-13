@@ -1,15 +1,17 @@
 {
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "item.botanic_thaumaturge.mana_tree_wand",
-  "parents": [],
-  "column": -3,
-  "row": 7,
+  "parents": [
+    "botanic_thaumaturge:thalassite_ingot"
+  ],
+  "column": 7,
+  "row": 2,
   "icons": [
-    "botanic_thaumaturge:mana_tree_branch"
+    "thaumaturge:wand"
   ],
   "stages": [
     {
-      "text": "bt.grove.mana_tree_wand",
+      "text": "bt.lore.research.mana_tree_wand",
       "recipes": [
         "botanic_thaumaturge:mana_tree_branch",
         "botanic_thaumaturge:mana_tree_wand"

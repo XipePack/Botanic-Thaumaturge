@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "bt.guide.spirits",
+  "parents": [
+    "botanic_thaumaturge:aura_compass"
+  ],
+  "column": 7,
+  "row": -1,
+  "icons": [
+    "botanic_thaumaturge:astral_antler"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.magical_creatures",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

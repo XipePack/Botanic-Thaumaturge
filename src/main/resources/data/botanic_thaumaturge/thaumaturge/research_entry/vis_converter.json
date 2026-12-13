@@ -1,15 +1,17 @@
 {
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "block.botanic_thaumaturge.vis_converter",
-  "parents": [],
+  "parents": [
+    "botanic_thaumaturge:vis_seed"
+  ],
   "column": -2,
-  "row": 5,
+  "row": -4,
   "icons": [
     "botanic_thaumaturge:vis_converter"
   ],
   "stages": [
     {
-      "text": "botanic_thaumaturge.guide.vis_converter.research",
+      "text": "bt.lore.research.vis_converter",
       "recipes": [
         "botanic_thaumaturge:vis_converter"
       ]

@@ -1,0 +1,76 @@
+{
+  "replace": false,
+  "values": [
+    "botanic_thaumaturge:void_wanderer",
+    "botanic_thaumaturge:void_watcher",
+    "botanic_thaumaturge:tainted_ent",
+    {
+      "id": "botania:manaseal_creeper",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_cleric",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_knight",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_leader",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_ranger",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_ranger_captain",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_portal_greater",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_portal_lesser",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taint_crawler",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taint_seed",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taint_seed_prime",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taint_spore",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taint_spore_swarmer",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taint_swarm",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taintacle",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taintacle_giant",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taintacle_small",
+      "required": false
+    }
+  ]
+}

@@ -2,14 +2,14 @@
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "item.botanic_thaumaturge.essentia",
   "parents": [],
-  "column": -3,
-  "row": 1,
+  "column": 0,
+  "row": 0,
   "icons": [
     "botanic_thaumaturge:essentia"
   ],
   "stages": [
     {
-      "text": "botanic_thaumaturge.guide.essentia",
+      "text": "bt.lore.research.essentia",
       "recipes": [
         "botanic_thaumaturge:essentia"
       ]

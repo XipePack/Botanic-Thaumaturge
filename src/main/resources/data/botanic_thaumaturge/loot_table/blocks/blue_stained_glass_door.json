@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "conditions": [
+        {
+          "block": "botanic_thaumaturge:blue_stained_glass_door",
+          "properties": {
+            "half": "lower"
+          },
+          "condition": "minecraft:block_state_property"
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "botanic_thaumaturge:blue_stained_glass_door"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

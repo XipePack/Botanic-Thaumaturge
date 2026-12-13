@@ -1,1 +1,33 @@
-{"name":"block.botanic_thaumaturge.confluence_altar","category":"botania:botanic_thaumaturge","icon":"botanic_thaumaturge:confluence_altar","pages":[{"type":"patchouli:spotlight","item":"botanic_thaumaturge:confluence_altar","text":"botanic_thaumaturge.guide.confluence_altar"},{"type":"patchouli:crafting","recipe":"botanic_thaumaturge:confluence_altar"},{"type":"patchouli:text","text":"bt.altar.page1"},{"type":"patchouli:text","text":"bt.altar.page2"},{"type":"patchouli:text","text":"bt.altar.page3"}]}
+{
+  "name": "block.botanic_thaumaturge.confluence_altar",
+  "category": "botania:botanic_thaumaturge",
+  "icon": "botanic_thaumaturge:confluence_altar",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:confluence_altar",
+      "text": "botanic_thaumaturge.guide.confluence_altar"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:confluence_altar"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.altar.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.altar.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.altar.page3"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.confluence_altar"
+    }
+  ]
+}

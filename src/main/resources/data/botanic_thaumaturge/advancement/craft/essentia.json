@@ -1,1 +1,24 @@
-{"display":{"title":{"translate":"bt.adv.essentia"},"description":{"translate":"bt.adv.essentia.desc"},"icon":{"id":"botanic_thaumaturge:essentia","count":1},"frame":"task","show_toast":true,"announce_to_chat":true,"hidden":false},"criteria":{"crafted":{"trigger":"minecraft:impossible"}},"parent":"botanic_thaumaturge:craft/root"}
+{
+  "display": {
+    "title": {
+      "translate": "bt.adv.essentia"
+    },
+    "description": {
+      "translate": "bt.adv.essentia.desc"
+    },
+    "icon": {
+      "id": "botanic_thaumaturge:essentia",
+      "count": 1
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "botanic_thaumaturge:craft/root"
+}

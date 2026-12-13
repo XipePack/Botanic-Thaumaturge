@@ -1,1 +1,21 @@
-{"category":"thaumaturge:botanic_thaumaturge","name":"item.botanic_thaumaturge.thalassite_staff","parents":[],"column":3,"row":-3,"icons":["botanic_thaumaturge:thalassite_ingot"],"stages":[{"text":"botanic_thaumaturge.guide.thalassite_staff","recipes":["botanic_thaumaturge:thalassite_staff"]}],"complexity":1}
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.thalassite_staff",
+  "parents": [
+    "botanic_thaumaturge:thalassite_nugget"
+  ],
+  "column": 4,
+  "row": 6,
+  "icons": [
+    "thaumaturge:wand"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.thalassite_staff",
+      "recipes": [
+        "botanic_thaumaturge:thalassite_staff"
+      ]
+    }
+  ],
+  "complexity": 1
+}

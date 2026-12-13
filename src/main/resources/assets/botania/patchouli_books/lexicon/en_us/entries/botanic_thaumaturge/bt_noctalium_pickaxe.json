@@ -1,1 +1,29 @@
-{"name":"item.botanic_thaumaturge.noctalium_pickaxe","category":"botania:botanic_thaumaturge","icon":"botanic_thaumaturge:noctalium_pickaxe","pages":[{"type":"patchouli:spotlight","item":"botanic_thaumaturge:noctalium_pickaxe","text":"botanic_thaumaturge.guide.noctalium_pickaxe"},{"type":"patchouli:crafting","recipe":"botanic_thaumaturge:noctalium_pickaxe"},{"type":"patchouli:text","text":"bt.base.page"},{"type":"patchouli:text","text":"bt.charge.page"}]}
+{
+  "name": "item.botanic_thaumaturge.noctalium_pickaxe",
+  "category": "botania:tools",
+  "icon": "botanic_thaumaturge:noctalium_pickaxe",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:noctalium_pickaxe",
+      "text": "botanic_thaumaturge.guide.noctalium_pickaxe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:noctalium_pickaxe"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.base.page"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.charge.page"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.noctalium_pickaxe"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "botanic_thaumaturge:cuprium_bricks"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:cuprium_slab",
+    "count": 6
+  }
+}

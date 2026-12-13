@@ -1,6 +1,6 @@
 {
   "name": "block.botanic_thaumaturge.flux_eater",
-  "category": "botania:bt_flowers",
+  "category": "botania:generating_flowers",
   "icon": "botanic_thaumaturge:flux_eater",
   "pages": [
     {
@@ -15,6 +15,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "botanic_thaumaturge:flux_eater"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.flux_eater"
     }
   ]
 }

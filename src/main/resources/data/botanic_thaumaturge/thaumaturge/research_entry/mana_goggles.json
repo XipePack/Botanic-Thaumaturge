@@ -1,15 +1,17 @@
 {
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "item.botanic_thaumaturge.mana_goggles",
-  "parents": [],
-  "column": -1,
-  "row": 1,
+  "parents": [
+    "botanic_thaumaturge:aura_compass"
+  ],
+  "column": 5,
+  "row": -1,
   "icons": [
     "thaumaturge:goggles_revealing"
   ],
   "stages": [
     {
-      "text": "botanic_thaumaturge.guide.mana_goggles",
+      "text": "bt.lore.research.mana_goggles",
       "recipes": [
         "botanic_thaumaturge:mana_goggles"
       ]

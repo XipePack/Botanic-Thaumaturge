@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "botanic_thaumaturge:cuprium_bricks"
+  },
+  "result": {
+    "id": "botanic_thaumaturge:cuprium_relief",
+    "count": 1
+  }
+}

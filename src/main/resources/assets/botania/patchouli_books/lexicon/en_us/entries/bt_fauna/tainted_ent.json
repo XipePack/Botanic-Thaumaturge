@@ -1,16 +1,21 @@
 {
   "pages": [
     {
-      "item": "botanic_thaumaturge:tainted_ent_spawn_egg",
+      "item": "botanic_thaumaturge:portrait_tainted_ent",
       "type": "patchouli:spotlight",
       "text": "bt.fauna.tainted_ent"
     },
     {
       "type": "patchouli:text",
       "text": "bt.fauna.tainted_ent.loot"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.tainted_ent"
     }
   ],
   "category": "botania:bt_fauna",
-  "icon": "botanic_thaumaturge:tainted_ent_spawn_egg",
+  "icon": "botanic_thaumaturge:portrait_tainted_ent",
   "name": "entity.botanic_thaumaturge.tainted_ent"
 }

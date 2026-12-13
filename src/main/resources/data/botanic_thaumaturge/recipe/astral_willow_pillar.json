@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P",
+    "P",
+    "P"
+  ],
+  "key": {
+    "P": {
+      "item": "botanic_thaumaturge:astral_willow_planks"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:astral_willow_pillar",
+    "count": 3
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "entity.botanic_thaumaturge.flux_parasite",
+  "parents": [
+    "botanic_thaumaturge:magical_creatures"
+  ],
+  "column": 10,
+  "row": -1,
+  "icons": [
+    "botanic_thaumaturge:portrait_flux_parasite"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.flux_parasite",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

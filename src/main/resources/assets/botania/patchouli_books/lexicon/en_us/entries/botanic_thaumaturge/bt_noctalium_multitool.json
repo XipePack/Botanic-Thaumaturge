@@ -1,1 +1,33 @@
-{"name":"item.botanic_thaumaturge.noctalium_multitool","category":"botania:botanic_thaumaturge","icon":"botanic_thaumaturge:noctalium_multitool","pages":[{"type":"patchouli:spotlight","item":"botanic_thaumaturge:noctalium_multitool","text":"botanic_thaumaturge.guide.noctalium_multitool"},{"type":"patchouli:crafting","recipe":"botanic_thaumaturge:noctalium_multitool"},{"type":"patchouli:text","text":"bt.base.page"},{"type":"patchouli:text","text":"bt.multi.page"},{"type":"patchouli:text","text":"bt.charge.page"}]}
+{
+  "name": "item.botanic_thaumaturge.noctalium_multitool",
+  "category": "botania:tools",
+  "icon": "botanic_thaumaturge:noctalium_multitool",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:noctalium_multitool",
+      "text": "botanic_thaumaturge.guide.noctalium_multitool"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:noctalium_multitool"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.base.page"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.multi.page"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.charge.page"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.noctalium_multitool"
+    }
+  ]
+}

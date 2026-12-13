@@ -1,1 +1,17 @@
-{"name":"item.botanic_thaumaturge.essentia","category":"botania:botanic_thaumaturge","icon":"botanic_thaumaturge:essentia","pages":[{"type":"patchouli:spotlight","item":"botanic_thaumaturge:essentia","text":"botanic_thaumaturge.guide.essentia"}]}
+{
+  "name": "item.botanic_thaumaturge.essentia",
+  "category": "botania:botanic_thaumaturge",
+  "icon": "botanic_thaumaturge:essentia",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:essentia",
+      "text": "botanic_thaumaturge.guide.essentia"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.essentia"
+    }
+  ]
+}

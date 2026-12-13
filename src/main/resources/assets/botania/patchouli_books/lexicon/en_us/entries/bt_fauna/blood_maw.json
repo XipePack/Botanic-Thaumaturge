@@ -1,16 +1,21 @@
 {
   "pages": [
     {
-      "item": "botanic_thaumaturge:blood_maw_spawn_egg",
+      "item": "botanic_thaumaturge:portrait_blood_maw",
       "type": "patchouli:spotlight",
       "text": "bt.fauna.blood_maw"
     },
     {
       "type": "patchouli:text",
       "text": "bt.fauna.blood_maw.loot"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.blood_maw"
     }
   ],
   "category": "botania:bt_fauna",
-  "icon": "botanic_thaumaturge:blood_maw_spawn_egg",
+  "icon": "botanic_thaumaturge:portrait_blood_maw",
   "name": "entity.botanic_thaumaturge.blood_maw"
 }

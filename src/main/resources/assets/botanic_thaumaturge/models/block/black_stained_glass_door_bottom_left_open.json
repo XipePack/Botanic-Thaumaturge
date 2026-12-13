@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_bottom_left_open",
+  "textures": {
+    "top": "botanic_thaumaturge:block/black_stained_glass_door_top",
+    "bottom": "botanic_thaumaturge:block/black_stained_glass_door_bottom"
+  },
+  "render_type": "minecraft:translucent"
+}

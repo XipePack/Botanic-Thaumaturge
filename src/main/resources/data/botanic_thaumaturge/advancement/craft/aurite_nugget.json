@@ -1,1 +1,27 @@
-{"parent":"botanic_thaumaturge:craft/aurite_ingot","display":{"icon":{"id":"botanic_thaumaturge:aurite_nugget","count":1},"title":{"translate":"bt.adv.aurite_nugget"},"description":{"translate":"bt.adv.aurite_nugget.desc"},"frame":"task","show_toast":true,"announce_to_chat":true,"hidden":false},"criteria":{"crafted":{"trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"botanic_thaumaturge:aurite_nugget"}}}}
+{
+  "parent": "botanic_thaumaturge:craft/aurite_ingot",
+  "display": {
+    "icon": {
+      "id": "botanic_thaumaturge:aurite_nugget",
+      "count": 1
+    },
+    "title": {
+      "translate": "bt.adv.aurite_nugget"
+    },
+    "description": {
+      "translate": "bt.adv.aurite_nugget.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "botanic_thaumaturge:aurite_nugget"
+      }
+    }
+  }
+}

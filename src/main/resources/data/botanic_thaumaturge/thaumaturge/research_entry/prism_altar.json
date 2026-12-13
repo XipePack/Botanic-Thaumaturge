@@ -1,0 +1,25 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "block.botanic_thaumaturge.prism_altar",
+  "parents": [
+    "botanic_thaumaturge:noctalium_ingot"
+  ],
+  "column": 7,
+  "row": 9,
+  "icons": [
+    "botanic_thaumaturge:prism_altar"
+  ],
+  "stages": [
+    {
+      "text": "bt.lore.research.prism_altar",
+      "recipes": [
+        "botanic_thaumaturge:dust_trigger/prism_layout",
+        "botanic_thaumaturge:prism_altar",
+        "botanic_thaumaturge:prism_pedestal",
+        "botanic_thaumaturge:prism_link",
+        "botanic_thaumaturge:awakened_vis_crystal"
+      ]
+    }
+  ],
+  "complexity": 1
+}

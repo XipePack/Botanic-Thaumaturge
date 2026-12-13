@@ -1,15 +1,17 @@
 {
   "category": "thaumaturge:botanic_thaumaturge",
   "name": "item.botanic_thaumaturge.void_oak_wand",
-  "parents": [],
-  "column": 3,
-  "row": 7,
+  "parents": [
+    "botanic_thaumaturge:mana_tree_wand"
+  ],
+  "column": 9,
+  "row": 2,
   "icons": [
-    "botanic_thaumaturge:void_oak_branch"
+    "thaumaturge:wand"
   ],
   "stages": [
     {
-      "text": "bt.grove.void_oak_wand",
+      "text": "bt.lore.research.void_oak_wand",
       "recipes": [
         "botanic_thaumaturge:void_oak_branch",
         "botanic_thaumaturge:void_oak_wand"

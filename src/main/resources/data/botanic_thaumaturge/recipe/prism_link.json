@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " CG",
+    "CSC",
+    "GC "
+  ],
+  "key": {
+    "C": {
+      "item": "botanic_thaumaturge:cuprium_ingot"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "S": {
+      "item": "botania:dragonstone"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:prism_link",
+    "count": 1
+  }
+}

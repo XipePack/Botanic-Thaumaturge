@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SPS",
+    "SPS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "P": {
+      "item": "botanic_thaumaturge:astral_willow_planks"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:astral_willow_fence_gate",
+    "count": 1
+  }
+}

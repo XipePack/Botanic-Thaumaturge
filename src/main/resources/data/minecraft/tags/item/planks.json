@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "botanic_thaumaturge:mana_tree_planks",
+    "botanic_thaumaturge:astral_willow_planks",
+    "botanic_thaumaturge:balance_tree_planks",
+    "botanic_thaumaturge:void_oak_planks"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "botania:elven_trade",
+  "ingredients": [
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    }
+  ],
+  "output": [
+    {
+      "count": 1,
+      "id": "botanic_thaumaturge:cuprium_ingot"
+    }
+  ]
+}

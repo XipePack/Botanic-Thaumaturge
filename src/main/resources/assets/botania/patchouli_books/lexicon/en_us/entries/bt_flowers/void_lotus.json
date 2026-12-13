@@ -1,6 +1,6 @@
 {
   "name": "block.botanic_thaumaturge.void_lotus",
-  "category": "botania:bt_flowers",
+  "category": "botania:generating_flowers",
   "icon": "botanic_thaumaturge:void_lotus",
   "pages": [
     {
@@ -15,6 +15,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "botanic_thaumaturge:void_lotus"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "bt.lore.margins",
+      "text": "bt.lore.garden.void_lotus"
     }
   ]
 }
