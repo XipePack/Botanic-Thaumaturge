@@ -1,1 +1,10 @@
-{"type":"minecraft:crafting_shapeless","ingredients":[{"item":"botanic_thaumaturge:thalassite_ingot"}],"result":{"id":"botanic_thaumaturge:thalassite_nugget","count":9}}
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "botanic_thaumaturge:thalassite_ingot"
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:thalassite_nugget",
+    "count": 9
+  }
+}

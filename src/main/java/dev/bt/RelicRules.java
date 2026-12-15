@@ -1,20 +1,10 @@
 package dev.bt;
 
 final class RelicRules {
-   static final int DASH_COST = 300;
-   static final int DASH_DELAY = 60;
-   static final int CLOAK_TIME = 100;
-   static final int CLOAK_DELAY = 600;
-
-   static boolean save(int var0) {
-      return var0 < 15;
-   }
-
-   static boolean canJump(boolean var0, boolean var1, boolean var2, boolean var3) {
-      return var0 && (var2 ? !var3 : !var1);
-   }
-
-   static double glide(double var0) {
-      return Math.max(var0, -0.14);
-   }
+    static final int DASH_COST=300, DASH_DELAY=60, CLOAK_TIME=100, CLOAK_DELAY=600;
+    static boolean save(int roll){return roll<15;}
+    static boolean canJump(boolean airborne,boolean used,boolean dash,boolean cooling){
+        return airborne && (dash?!cooling:!used);
+    }
+    static double glide(double speed){return Math.max(speed,-.14);}
 }

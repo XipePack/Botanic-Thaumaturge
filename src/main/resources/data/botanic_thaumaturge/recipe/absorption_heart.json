@@ -6,18 +6,10 @@
     " S "
   ],
   "key": {
-    "S": {
-      "item": "botanic_thaumaturge:mana_shard"
-    },
-    "E": {
-      "item": "botanic_thaumaturge:ether_dust"
-    },
-    "C": {
-      "item": "botanic_thaumaturge:devourer_core"
-    },
-    "T": {
-      "item": "botanic_thaumaturge:thalassite_ingot"
-    }
+    "S": "botanic_thaumaturge:mana_shard",
+    "E": "botanic_thaumaturge:ether_dust",
+    "C": "botanic_thaumaturge:devourer_core",
+    "T": "botanic_thaumaturge:thalassite_ingot"
   },
   "result": {
     "id": "botanic_thaumaturge:absorption_heart",

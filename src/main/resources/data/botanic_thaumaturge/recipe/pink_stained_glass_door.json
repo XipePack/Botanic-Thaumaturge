@@ -9,9 +9,7 @@
     "count": 3
   },
   "key": {
-    "G": {
-      "item": "minecraft:pink_stained_glass"
-    }
+    "G": "minecraft:pink_stained_glass"
   },
   "type": "minecraft:crafting_shaped",
   "category": "redstone"

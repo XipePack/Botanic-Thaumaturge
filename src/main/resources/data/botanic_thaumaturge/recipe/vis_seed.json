@@ -1,1 +1,13 @@
-{"type":"minecraft:crafting_shapeless","ingredients":[{"item":"minecraft:wheat_seeds"},{"item":"botania:purple_petal"},{"item":"botania:mana_powder"},{"item":"botanic_thaumaturge:essentia"}],"result":{"id":"botanic_thaumaturge:vis_seed","count":4}}
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat_seeds",
+    "botania:purple_petal",
+    "botania:mana_powder",
+    "botanic_thaumaturge:essentia"
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:vis_seed",
+    "count": 4
+  }
+}

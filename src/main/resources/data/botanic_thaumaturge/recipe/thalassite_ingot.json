@@ -1,1 +1,32 @@
-{"type":"thaumaturge:infusion","catalyst":{"item":"botania:terrasteel_ingot"},"components":[{"item":"thaumaturge:ingot_void"},{"item":"botania:mana_pearl"},{"item":"botanic_thaumaturge:essentia"},{"item":"botania:mana_pearl"}],"aspects":[{"aspect":"thaumaturge:metallum","amount":12},{"aspect":"thaumaturge:aqua","amount":16},{"aspect":"thaumaturge:potentia","amount":12}],"research":{"entry":"thaumaturge:infusion"},"instability":5,"result":{"id":"botanic_thaumaturge:thalassite_ingot","count":1}}
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": "botania:terrasteel_ingot",
+  "components": [
+    "thaumaturge:ingot_void",
+    "botania:mana_pearl",
+    "botanic_thaumaturge:essentia",
+    "botania:mana_pearl"
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 12
+    }
+  ],
+  "research": {
+    "entry": "thaumaturge:infusion"
+  },
+  "instability": 5,
+  "result": {
+    "id": "botanic_thaumaturge:thalassite_ingot",
+    "count": 1
+  }
+}

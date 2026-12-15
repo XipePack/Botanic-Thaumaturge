@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "botanic_thaumaturge:aurite_bricks"
-  },
+  "ingredient": "botanic_thaumaturge:aurite_bricks",
   "result": {
     "id": "botanic_thaumaturge:aurite_slab",
     "count": 2

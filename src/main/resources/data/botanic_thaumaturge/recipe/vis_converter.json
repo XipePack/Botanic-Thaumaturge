@@ -6,21 +6,11 @@
     "LML"
   ],
   "key": {
-    "L": {
-      "item": "botania:livingrock"
-    },
-    "Q": {
-      "item": "thaumaturge:quicksilver"
-    },
-    "T": {
-      "item": "thaumaturge:ingot_thaumium"
-    },
-    "V": {
-      "item": "botanic_thaumaturge:vis_seed"
-    },
-    "M": {
-      "item": "botania:manasteel_ingot"
-    }
+    "L": "botania:livingrock",
+    "Q": "thaumaturge:quicksilver",
+    "T": "thaumaturge:ingot_thaumium",
+    "V": "botanic_thaumaturge:vis_seed",
+    "M": "botania:manasteel_ingot"
   },
   "result": {
     "id": "botanic_thaumaturge:vis_converter",

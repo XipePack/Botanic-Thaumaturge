@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "botanic_thaumaturge:noctalium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "botanic_thaumaturge:noctalium"
+      }
+    ]
+  }
+}

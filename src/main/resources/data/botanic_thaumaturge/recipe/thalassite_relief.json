@@ -6,9 +6,7 @@
     "PP"
   ],
   "key": {
-    "P": {
-      "item": "botanic_thaumaturge:thalassite_bricks"
-    }
+    "P": "botanic_thaumaturge:thalassite_bricks"
   },
   "result": {
     "id": "botanic_thaumaturge:thalassite_relief",

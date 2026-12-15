@@ -5,9 +5,7 @@
     "L"
   ],
   "key": {
-    "L": {
-      "item": "botanic_thaumaturge:mana_tree_log"
-    }
+    "L": "botanic_thaumaturge:mana_tree_log"
   },
   "result": {
     "id": "botanic_thaumaturge:mana_tree_branch",

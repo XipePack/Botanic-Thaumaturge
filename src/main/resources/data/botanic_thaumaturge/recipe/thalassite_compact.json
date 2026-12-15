@@ -1,1 +1,18 @@
-{"type":"minecraft:crafting_shapeless","ingredients":[{"item":"botanic_thaumaturge:thalassite_nugget"},{"item":"botanic_thaumaturge:thalassite_nugget"},{"item":"botanic_thaumaturge:thalassite_nugget"},{"item":"botanic_thaumaturge:thalassite_nugget"},{"item":"botanic_thaumaturge:thalassite_nugget"},{"item":"botanic_thaumaturge:thalassite_nugget"},{"item":"botanic_thaumaturge:thalassite_nugget"},{"item":"botanic_thaumaturge:thalassite_nugget"},{"item":"botanic_thaumaturge:thalassite_nugget"}],"result":{"id":"botanic_thaumaturge:thalassite_ingot","count":1}}
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "botanic_thaumaturge:thalassite_nugget",
+    "botanic_thaumaturge:thalassite_nugget",
+    "botanic_thaumaturge:thalassite_nugget",
+    "botanic_thaumaturge:thalassite_nugget",
+    "botanic_thaumaturge:thalassite_nugget",
+    "botanic_thaumaturge:thalassite_nugget",
+    "botanic_thaumaturge:thalassite_nugget",
+    "botanic_thaumaturge:thalassite_nugget",
+    "botanic_thaumaturge:thalassite_nugget"
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:thalassite_ingot",
+    "count": 1
+  }
+}

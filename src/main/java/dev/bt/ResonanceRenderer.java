@@ -6,99 +6,77 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-final class ResonanceRenderer implements BlockEntityRenderer<Resonator> {
-   static final int[] COLOR = new int[]{16729690, 16759609, 3407793, 10064127};
-
-   public AABB getRenderBoundingBox(Resonator var1) {
-      return new AABB(var1.getBlockPos()).inflate(var1.active ? 5.5 : 1.0);
-   }
-
-   public void render(Resonator var1, float var2, PoseStack var3, MultiBufferSource var4, int var5, int var6) {
-      boolean var7 = var1.getBlockState().is((Block)Resonator.ALTAR.get());
-      if (!var1.item.isEmpty() || var7) {
-         Level var8 = var1.getLevel();
-         float var9 = (float)(var8 == null ? 0L : var8.getGameTime() % 36000L) + var2;
-         var3.pushPose();
-         var3.translate(0.5, 0.0, 0.5);
-         if (!var1.item.isEmpty()) {
-            var3.pushPose();
-            var3.translate(0.0, (var7 ? 1.32 : 1.28) + 0.055 * Math.sin(var9 * 0.075), 0.0);
-            var3.mulPose(Axis.YP.rotation(var9 * 0.035F));
-            float var10 = var7 ? 1.45F : 1.0F;
-            var3.scale(var10, var10, var10);
-            Minecraft.getInstance().getItemRenderer().renderStatic(var1.item, ItemDisplayContext.GROUND, 15728880, var6, var3, var4, var8, 0);
-            var3.popPose();
-         }
-
-         if (var7) {
-            ArcaneRenderer.Mesh var13 = new ArcaneRenderer.Mesh(var3, var4, var6);
-            var3.pushPose();
-            var3.translate(0.0, 0.84, 0.0);
-            var13.ring(0.42, var9 * 0.016, 0.0, var1.charging ? 4912639 : 16751444);
-            var3.popPose();
-            if (var1.active) {
-               var3.pushPose();
-               var3.translate(0.0, 0.035, 0.0);
-               var13.ring(1.7, var9 * 0.017, 0.0, 8904191);
-               var13.ring(1.82, -var9 * 0.009, 0.0, 13079807);
-               var3.popPose();
-               FocusRenderer.soft(var13);
-               var3.pushPose();
-               var3.translate(0.0, 1.32, 0.0);
-               FocusRenderer.flare(var13, var9, 10545919, 1.26);
-               var3.popPose();
-               var3.translate(0.0, 4.5, 0.0);
-
-               for (int var11 = 0; var11 < 4; var11++) {
-                  int[] var12 = ResonanceRules.TOWERS[var11];
-                  this.beam(var3, var13, var12[0], -0.88F, var12[1], COLOR[var11], var9 + var11 * 12);
-               }
-
-               this.beam(var3, var13, 0.0F, -3.15F, 0.0F, 16775935, var9);
+final class ResonanceRenderer implements DeviceRenderer<Resonator> {
+    static final int[] COLOR={0xff465a,0xffbb39,0x33ffb1,0x9990ff};
+    public AABB getRenderBoundingBox(Resonator r){return new AABB(r.getBlockPos()).inflate(r.active?5.5:1);}
+    public void render(Resonator r,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
+        boolean altar=r.getBlockState().is(Resonator.ALTAR.get());
+        if(r.item.isEmpty()&&!altar)return;
+        var level=r.getLevel();
+        float t=(level==null?0:level.getGameTime()%36000)+partial;
+        pose.pushPose();
+        pose.translate(.5,0,.5);
+        if(!r.item.isEmpty()){
+            pose.pushPose();
+            pose.translate(0,(altar?1.32:1.28)+.055*Math.sin(t*.075),0);
+            pose.mulPose(Axis.YP.rotation(t*.035f));
+            float size=altar?1.45f:1;
+            pose.scale(size,size,size);
+            item(r.item,ItemDisplayContext.GROUND,0xf000f0,overlay,pose,buffers,level,0);
+            pose.popPose();
+        }
+        if(altar){
+            var m=new ArcaneRenderer.Mesh(pose,buffers,overlay);
+            pose.pushPose();pose.translate(0,.84,0);
+            m.ring(.42,t*.016,0,r.charging?0x4af5ff:0xff9b54);
+            pose.popPose();
+            if(r.active){
+                pose.pushPose();pose.translate(0,.035,0);
+                m.ring(1.7,t*.017,0,0x87ddff);m.ring(1.82,-t*.009,0,0xc794ff);pose.popPose();
+                FocusRenderer.soft(m);
+                pose.pushPose();pose.translate(0,1.32,0);
+                FocusRenderer.flare(m,t,0xa0eaff,1.26);pose.popPose();
+                pose.translate(0,4.5,0);
+                for(int i=0;i<4;i++){
+                    var d=ResonanceRules.TOWERS[i];
+                    beam(pose,m,d[0],-.88f,d[1],COLOR[i],t+i*12);
+                }
+                beam(pose,m,0,-3.15f,0,0xfffaff,t);
             }
-         }
-
-         var3.popPose();
-      }
-   }
-
-   void beam(PoseStack var1, ArcaneRenderer.Mesh var2, float var3, float var4, float var5, int var6, float var7) {
-      var1.pushPose();
-      Vector3f var8 = new Vector3f(var3, var4, var5);
-      float var9 = var8.length();
-      var1.mulPose(new Quaternionf().rotationTo(new Vector3f(0.0F, 1.0F, 0.0F), var8.normalize()));
-      boolean var10 = var3 == 0.0F && var5 == 0.0F;
-      double var11 = var7 % 54.0F / 54.0;
-      double var13 = var10 ? var11 : 1.0 - var11;
-      double var15 = (var10 ? 0.22 : 0.148) * (1.0 + 0.055 * Math.sin(var7 * 0.14));
-
-      for (int var17 = 0; var17 < 3; var17++) {
-         var1.mulPose(Axis.YP.rotationDegrees(60.0F));
-
-         for (byte var18 = -1; var18 <= 1; var18 += 2) {
-            this.strip(var2, 0.0, var9, var15 * var18, var6, 74, 74);
-            this.strip(var2, 0.0, var9, var15 * var18 * 0.4, var6, 145, 145);
-            this.strip(var2, 0.0, var9, var15 * var18 * 0.1, 16777215, 195, 195);
-            double var19 = var9 * var13;
-            int var21 = (int)(178.0 * Math.sin(Math.PI * var13));
-            this.strip(var2, Math.max(0.0, var19 - 0.53), var19, var15 * var18 * 0.65, 16775935, 0, var21);
-            this.strip(var2, var19, Math.min((double)var9, var19 + 0.53), var15 * var18 * 0.65, 16775935, var21, 0);
-         }
-      }
-
-      var1.popPose();
-   }
-
-   void strip(ArcaneRenderer.Mesh var1, double var2, double var4, double var6, int var8, int var9, int var10) {
-      FocusRenderer.pt(var1, 0.0, var2, var8, var9);
-      FocusRenderer.pt(var1, var6, var2, var8, 0);
-      FocusRenderer.pt(var1, var6, var4, var8, 0);
-      FocusRenderer.pt(var1, 0.0, var4, var8, var10);
-   }
+        }
+        pose.popPose();
+    }
+    // Crossed ribbons fade to transparent at both edges. The bright pulse moves inward.
+    void beam(PoseStack pose,ArcaneRenderer.Mesh m,float x,float y,float z,int color,float t){
+        pose.pushPose();
+        var v=new Vector3f(x,y,z);
+        float h=v.length();
+        pose.mulPose(new Quaternionf().rotationTo(new Vector3f(0,1,0),v.normalize()));
+        boolean down=x==0&&z==0;
+        double phase=(t%54)/54.;
+        double pulse=down?phase:1-phase;
+        double width=(down?.22:.148)*(1+.055*Math.sin(t*.14));
+        for(int plane=0;plane<3;plane++){
+            pose.mulPose(Axis.YP.rotationDegrees(60));
+            for(int side=-1;side<=1;side+=2){
+                strip(m,0,h,width*side,color,74,74);
+                strip(m,0,h,width*side*.4,color,145,145);
+                strip(m,0,h,width*side*.10,0xffffff,195,195);
+                double mid=h*pulse;
+                int a=(int)(178*Math.sin(Math.PI*pulse));
+                strip(m,Math.max(0,mid-.53),mid,width*side*.65,0xfffaff,0,a);
+                strip(m,mid,Math.min(h,mid+.53),width*side*.65,0xfffaff,a,0);
+            }
+        }
+        pose.popPose();
+    }
+    void strip(ArcaneRenderer.Mesh m,double a,double b,double width,int color,int start,int end){
+        FocusRenderer.pt(m,0,a,color,start);FocusRenderer.pt(m,width,a,color,0);
+        FocusRenderer.pt(m,width,b,color,0);FocusRenderer.pt(m,0,b,color,end);
+    }
 }
+

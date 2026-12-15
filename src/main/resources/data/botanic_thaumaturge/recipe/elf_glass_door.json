@@ -9,9 +9,7 @@
     "count": 3
   },
   "key": {
-    "G": {
-      "item": "botania:elf_glass"
-    }
+    "G": "botania:elf_glass"
   },
   "type": "minecraft:crafting_shaped",
   "category": "redstone"

@@ -6,18 +6,10 @@
     "IMI"
   ],
   "key": {
-    "I": {
-      "item": "botanic_thaumaturge:thalassite_ingot"
-    },
-    "M": {
-      "item": "botania:mana_pearl"
-    },
-    "B": {
-      "item": "botanic_thaumaturge:astral_willow_branch"
-    },
-    "S": {
-      "item": "botania:mana_spreader"
-    }
+    "I": "botanic_thaumaturge:thalassite_ingot",
+    "M": "botania:mana_pearl",
+    "B": "botanic_thaumaturge:astral_willow_branch",
+    "S": "botania:mana_spreader"
   },
   "result": {
     "id": "botanic_thaumaturge:thalassite_spreader",

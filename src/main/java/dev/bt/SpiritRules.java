@@ -1,46 +1,27 @@
 package dev.bt;
 
-import java.util.function.IntConsumer;
-import java.util.function.IntSupplier;
-
 final class SpiritRules {
-   static float heading(double var0, double var2, float var4) {
-      return var0 * var0 + var2 * var2 < 2.5E-5 ? var4 : (float)Math.toDegrees(Math.atan2(-var0, var2));
-   }
-
-   static float steering(float var0, float var1, float var2) {
-      float var3 = (var1 - var0) % 360.0F;
-      if (var3 > 180.0F) {
-         var3 -= 360.0F;
-      }
-
-      if (var3 < -180.0F) {
-         var3 += 360.0F;
-      }
-
-      return var0 + Math.clamp(var3, -var2, var2);
-   }
-
-   static int draw(int var0, IntSupplier var1, IntConsumer var2) {
-      int var3 = var1.getAsInt();
-      int var4 = Math.min(10000 - var0, var3);
-      if (var4 <= 0) {
-         return 0;
-      } else {
-         var2.accept(-var4);
-         return Math.clamp((long)(var3 - var1.getAsInt()), 0, var4);
-      }
-   }
-
-   static int boosted(int var0) {
-      return Math.min(1000, var0 + Math.max(1, var0 / 5));
-   }
-
-   static int skin(int var0) {
-      return var0 <= 0 ? 0 : (var0 < 3000 ? 1 : (var0 < 7500 ? 2 : 3));
-   }
-
-   static int charge(int var0, int var1, int var2) {
-      return Math.max(0, Math.min(Math.min(var0 - 100, 100), var2 - var1));
-   }
+    // Minecraft yaw is zero towards +Z, increasing towards -X.
+    static float heading(double vx,double vz,float previous){
+        if(vx*vx+vz*vz<.000025)return previous;
+        return (float)Math.toDegrees(Math.atan2(-vx,vz));
+    }
+    static float steering(float current,float target,float step){
+        float delta=(target-current)%360f;
+        if(delta>180)delta-=360;
+        if(delta<-180)delta+=360;
+        return current+Math.clamp(delta,-step,step);
+    }
+    static int draw(int current,java.util.function.IntSupplier read,java.util.function.IntConsumer add){
+        int before=read.getAsInt();
+        int request=Math.min(10000-current,before);
+        if(request<=0)return 0;
+        add.accept(-request);
+        return Math.clamp(before-read.getAsInt(),0,request);
+    }
+    static int boosted(int base){return Math.min(1000,base+Math.max(1,base/5));}
+    static int skin(int mana){return mana<=0?0:mana<3000?1:mana<7500?2:3;}
+    static int charge(int mana,int stored,int capacity){
+        return Math.max(0,Math.min(Math.min(mana-100,100),capacity-stored));
+    }
 }

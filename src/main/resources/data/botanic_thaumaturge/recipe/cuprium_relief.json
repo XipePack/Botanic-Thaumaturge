@@ -6,9 +6,7 @@
     "PP"
   ],
   "key": {
-    "P": {
-      "item": "botanic_thaumaturge:cuprium_bricks"
-    }
+    "P": "botanic_thaumaturge:cuprium_bricks"
   },
   "result": {
     "id": "botanic_thaumaturge:cuprium_relief",

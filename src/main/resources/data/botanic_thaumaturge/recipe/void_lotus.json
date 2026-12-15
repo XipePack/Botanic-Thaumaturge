@@ -1,21 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:ender_pearl"
-    },
-    {
-      "item": "botania:purple_petal"
-    },
-    {
-      "item": "botania:mana_diamond"
-    },
-    {
-      "item": "botania:black_petal"
-    },
-    {
-      "item": "botania:black_petal"
-    }
+    "minecraft:ender_pearl",
+    "botania:purple_petal",
+    "botania:mana_diamond",
+    "botania:black_petal",
+    "botania:black_petal"
   ],
   "result": {
     "id": "botanic_thaumaturge:void_lotus",

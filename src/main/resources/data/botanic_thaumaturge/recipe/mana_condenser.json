@@ -6,21 +6,11 @@
     "LSL"
   ],
   "key": {
-    "L": {
-      "item": "botania:livingrock"
-    },
-    "M": {
-      "item": "botania:manasteel_ingot"
-    },
-    "T": {
-      "item": "thaumaturge:ingot_thaumium"
-    },
-    "V": {
-      "item": "botanic_thaumaturge:vis_seed"
-    },
-    "S": {
-      "item": "thaumaturge:salis_mundus"
-    }
+    "L": "botania:livingrock",
+    "M": "botania:manasteel_ingot",
+    "T": "thaumaturge:ingot_thaumium",
+    "V": "botanic_thaumaturge:vis_seed",
+    "S": "thaumaturge:salis_mundus"
   },
   "result": {
     "id": "botanic_thaumaturge:mana_condenser",

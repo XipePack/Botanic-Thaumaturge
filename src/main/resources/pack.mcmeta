@@ -1,1 +1,10 @@
-{"pack":{"pack_format":34,"description":"Botanic Thaumaturge"}}
+{
+  "pack": {
+    "min_format": 84,
+    "max_format": [
+      101,
+      1
+    ],
+    "description": "Botanic Thaumaturge 26.1.2"
+  }
+}

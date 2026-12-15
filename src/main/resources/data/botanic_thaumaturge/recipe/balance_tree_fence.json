@@ -6,12 +6,8 @@
     "PSP"
   ],
   "key": {
-    "P": {
-      "item": "botanic_thaumaturge:balance_tree_planks"
-    },
-    "S": {
-      "item": "minecraft:stick"
-    }
+    "P": "botanic_thaumaturge:balance_tree_planks",
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "botanic_thaumaturge:balance_tree_fence",

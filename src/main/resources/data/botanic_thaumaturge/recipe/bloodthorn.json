@@ -1,21 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "botania:red_petal"
-    },
-    {
-      "item": "botania:red_petal"
-    },
-    {
-      "item": "botania:mana_powder"
-    },
-    {
-      "item": "minecraft:cactus"
-    },
-    {
-      "item": "minecraft:rotten_flesh"
-    }
+    "botania:red_petal",
+    "botania:red_petal",
+    "botania:mana_powder",
+    "minecraft:cactus",
+    "minecraft:rotten_flesh"
   ],
   "result": {
     "id": "botanic_thaumaturge:bloodthorn",

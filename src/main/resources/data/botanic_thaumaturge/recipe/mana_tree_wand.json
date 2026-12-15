@@ -6,12 +6,8 @@
     "C  "
   ],
   "key": {
-    "C": {
-      "item": "botanic_thaumaturge:thalassite_ingot"
-    },
-    "B": {
-      "item": "botanic_thaumaturge:mana_tree_branch"
-    }
+    "C": "botanic_thaumaturge:thalassite_ingot",
+    "B": "botanic_thaumaturge:mana_tree_branch"
   },
   "result": {
     "id": "thaumaturge:wand",
@@ -21,7 +17,9 @@
         "cap": "botanic_thaumaturge:thalassite",
         "rod": "botanic_thaumaturge:mana_tree_wand"
       },
-      "minecraft:item_name": "{\"translate\":\"item.botanic_thaumaturge.mana_tree_wand\"}"
+      "minecraft:item_name": {
+        "translate": "item.botanic_thaumaturge.mana_tree_wand"
+      }
     }
   }
 }

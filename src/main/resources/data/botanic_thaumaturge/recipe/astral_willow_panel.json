@@ -6,9 +6,7 @@
     "H"
   ],
   "key": {
-    "H": {
-      "item": "botanic_thaumaturge:astral_willow_slab"
-    }
+    "H": "botanic_thaumaturge:astral_willow_slab"
   },
   "result": {
     "id": "botanic_thaumaturge:astral_willow_panel",

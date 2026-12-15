@@ -1,20 +1,14 @@
-<img src="src/main/resources/botanic_thaumaturge.png" width="112" alt="Botanic Thaumaturge">
+# Botanic Thaumaturge 0.17.0 for Minecraft 26.1.2
 
-# Botanic Thaumaturge 0.17.0
+An experimental NeoForge port connecting Botania Revived and Thaumaturge through magical flowers, hybrid breeding, aura, mana and multiblock rituals.
 
-A NeoForge 1.21.1 addon that connects Botania Revived and Thaumaturge. Grow hybrid flowers in glasshouses, encounter magical creatures, channel mana through arcane devices and infuse equipment at the Prismatic Altar.
+[Build instructions](BUILDING.md) · [Port notes](docs/releases/0.17.0-mc26.1.2.md) · [Minecraft 1.21.1 sources](https://github.com/XipePack/Botanic-Thaumaturge/tree/source/0.17.0)
 
-[Release notes](docs/releases/0.17.0.md) · [Building](BUILDING.md) · [Credits](CREDITS.md)
+This branch targets NeoForge 26.1.2.130 and Java 25. The client launch is unverified. Test in a separate instance with a new world.
 
-## Source provenance
+Report addon issues here with mod versions, the log and reproduction steps. Please do not send addon bug reports to the Botania Revived or Thaumaturge developers.
 
-This tree was recovered from the distributed 0.17.0 JAR using Vineflower 1.11.1 and Java 21. Local names and comments were lost during compilation. The Java code includes manual corrections. The 1,402 packaged resources were checked byte for byte against the original. The published checksum applies only to the original JAR.
-
-A clean build with Java 21 and Gradle 8.14.3 succeeded. The rebuilt JAR differs from the original in bytecode and manifest. It contains 132 classes instead of 133 because the separate compiler-generated ArcaneRenderer$1 switch map is absent. In-game behavior has not been verified.
-
-Please report addon bugs here with mod versions and reproduction steps. Include the structure layout for altar or greenhouse issues. The Botania Revived and Thaumaturge teams do not maintain this addon.
-
-Original addon code uses [GPLv3](LICENSE). See [license notes](LICENSE-NOTICE.md) for assets and third-party terms.
+Original code is licensed under [GPLv3](LICENSE). See [credits](CREDITS.md) and [asset terms](LICENSE-NOTICE.md).
 
 ## Credits & Acknowledgements
 

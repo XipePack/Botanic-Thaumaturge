@@ -6,24 +6,12 @@
     "ISA"
   ],
   "key": {
-    "A": {
-      "item": "botanic_thaumaturge:aurite_ingot"
-    },
-    "F": {
-      "item": "minecraft:glass_bottle"
-    },
-    "I": {
-      "item": "botanic_thaumaturge:thalassite_ingot"
-    },
-    "P": {
-      "item": "botania:mana_pearl"
-    },
-    "B": {
-      "item": "botania:mana_pool"
-    },
-    "S": {
-      "item": "thaumaturge:salis_mundus"
-    }
+    "A": "botanic_thaumaturge:aurite_ingot",
+    "F": "minecraft:glass_bottle",
+    "I": "botanic_thaumaturge:thalassite_ingot",
+    "P": "botania:mana_pearl",
+    "B": "botania:mana_pool",
+    "S": "thaumaturge:salis_mundus"
   },
   "result": {
     "id": "botanic_thaumaturge:essentia_pool",

@@ -6,18 +6,10 @@
     "M M"
   ],
   "key": {
-    "F": {
-      "item": "botanic_thaumaturge:astral_feather"
-    },
-    "E": {
-      "item": "botanic_thaumaturge:astral_essence"
-    },
-    "M": {
-      "item": "botania:manasteel_ingot"
-    },
-    "T": {
-      "item": "botanic_thaumaturge:thalassite_ingot"
-    }
+    "F": "botanic_thaumaturge:astral_feather",
+    "E": "botanic_thaumaturge:astral_essence",
+    "M": "botania:manasteel_ingot",
+    "T": "botanic_thaumaturge:thalassite_ingot"
   },
   "result": {
     "id": "botanic_thaumaturge:astral_wings",

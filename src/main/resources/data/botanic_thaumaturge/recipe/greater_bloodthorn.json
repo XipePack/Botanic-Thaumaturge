@@ -1,21 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "botanic_thaumaturge:bloodthorn"
-    },
-    {
-      "item": "botania:red_petal"
-    },
-    {
-      "item": "botania:red_petal"
-    },
-    {
-      "item": "botania:manasteel_ingot"
-    },
-    {
-      "item": "minecraft:gold_ingot"
-    }
+    "botanic_thaumaturge:bloodthorn",
+    "botania:red_petal",
+    "botania:red_petal",
+    "botania:manasteel_ingot",
+    "minecraft:gold_ingot"
   ],
   "result": {
     "id": "botanic_thaumaturge:greater_bloodthorn",

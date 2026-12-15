@@ -5,9 +5,7 @@
     "N N"
   ],
   "key": {
-    "N": {
-      "item": "botanic_thaumaturge:noctalium_ingot"
-    }
+    "N": "botanic_thaumaturge:noctalium_ingot"
   },
   "result": {
     "id": "botanic_thaumaturge:noctalium_helmet",

@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="[4,)"
+loaderVersion="[1,)"
 license="GPL-3.0-only (original code); see CREDITS.md for assets"
 [[mods]]
 modId="botanic_thaumaturge"
@@ -10,32 +10,32 @@ logoFile="botanic_thaumaturge.png"
 [[dependencies.botanic_thaumaturge]]
 modId="minecraft"
 type="required"
-versionRange="[1.21.1]"
+versionRange="[26.1.2]"
 ordering="NONE"
 side="BOTH"
 [[dependencies.botanic_thaumaturge]]
 modId="neoforge"
 type="required"
-versionRange="[21.1.230,)"
+versionRange="[26.1.2.130,)"
 ordering="NONE"
 side="BOTH"
 [[dependencies.botanic_thaumaturge]]
 modId="botania"
 type="required"
-versionRange="[3.0.3,)"
+versionRange="[3.0.6,)"
 ordering="NONE"
 side="BOTH"
 [[dependencies.botanic_thaumaturge]]
 modId="thaumaturge"
 type="required"
-versionRange="[1.1.1,)"
+versionRange="[1.1.0,)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.botanic_thaumaturge]]
 modId="curios"
 type="required"
-versionRange="[9.6.1,10)"
+versionRange="[15.0.1,16)"
 ordering="AFTER"
 side="BOTH"
 

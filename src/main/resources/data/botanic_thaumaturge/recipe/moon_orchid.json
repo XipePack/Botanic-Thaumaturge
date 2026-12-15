@@ -1,21 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:blue_orchid"
-    },
-    {
-      "item": "minecraft:quartz"
-    },
-    {
-      "item": "botania:mana_powder"
-    },
-    {
-      "item": "botania:light_blue_petal"
-    },
-    {
-      "item": "botania:light_blue_petal"
-    }
+    "minecraft:blue_orchid",
+    "minecraft:quartz",
+    "botania:mana_powder",
+    "botania:light_blue_petal",
+    "botania:light_blue_petal"
   ],
   "result": {
     "id": "botanic_thaumaturge:moon_orchid",

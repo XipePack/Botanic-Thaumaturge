@@ -9,9 +9,7 @@
     "count": 3
   },
   "key": {
-    "G": {
-      "item": "botania:mana_glass"
-    }
+    "G": "botania:mana_glass"
   },
   "type": "minecraft:crafting_shaped",
   "category": "redstone"

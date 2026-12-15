@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "botanic_thaumaturge:item/aura_compass",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 8516084
+      }
+    ]
+  }
+}

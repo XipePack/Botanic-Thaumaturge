@@ -9,7 +9,9 @@
           "cap": "botanic_thaumaturge:confluence",
           "rod": "botanic_thaumaturge:confluence_staff"
         },
-        "minecraft:item_name": "{\"translate\":\"item.botanic_thaumaturge.confluence_staff\"}"
+        "minecraft:item_name": {
+          "translate": "item.botanic_thaumaturge.confluence_staff"
+        }
       }
     },
     "title": {

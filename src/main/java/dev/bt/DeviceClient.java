@@ -1,200 +1,148 @@
 package dev.bt;
 
-import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
-import net.minecraft.client.renderer.entity.ItemRenderer;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import velrondevs.botania.api.BotaniaAPIClient;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import velrondevs.botania.api.BotaniaClientCapabilities;
 import velrondevs.botania.api.block.WandHUD;
-import velrondevs.botania.api.mana.ManaPool;
 import velrondevs.botania.client.core.helper.RenderHelper;
 import velrondevs.botania.client.gui.HUDHandler;
 import velrondevs.botania.common.item.ManaTabletItem;
 import velrondevs.botania.registry.BotaniaItems;
 
-@EventBusSubscriber(
-   modid = "botanic_thaumaturge",
-   value = {Dist.CLIENT}
-)
+@EventBusSubscriber(modid=Bridge.ID,value=Dist.CLIENT)
 public final class DeviceClient {
-   @SubscribeEvent
-   public static void register(RegisterRenderers var0) {
-      var0.registerBlockEntityRenderer(Relay.TYPE.get(), var0x -> new DeviceClient.Spreader());
-      var0.registerBlockEntityRenderer(Machines.ENGINE.get(), var0x -> new ArcaneRenderer());
-      var0.registerBlockEntityRenderer(Machines.TANK.get(), var0x -> new ArcaneRenderer());
-      var0.registerBlockEntityRenderer(Resonator.OPTICS.get(), var0x -> new FocusRenderer());
-      var0.registerBlockEntityRenderer(Resonator.TYPE.get(), var0x -> new ResonanceRenderer());
-      var0.registerBlockEntityRenderer(Nexus.TYPE.get(), var0x -> new DeviceClient.Orbit());
-   }
+    @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers event){
+        event.registerBlockEntityRenderer(Relay.TYPE.get(),context->new Spreader());
+        event.registerBlockEntityRenderer(Machines.ENGINE.get(),ctx->new ArcaneRenderer<>());
+        event.registerBlockEntityRenderer(Machines.TANK.get(),ctx->new ArcaneRenderer<>());
+        event.registerBlockEntityRenderer(Resonator.OPTICS.get(),context->new FocusRenderer());
+        event.registerBlockEntityRenderer(Resonator.TYPE.get(),context->new ResonanceRenderer());
+        event.registerBlockEntityRenderer(Nexus.TYPE.get(),context->new Orbit());
+    }
+    @SubscribeEvent public static void hud(RegisterCapabilitiesEvent event){
+        event.registerBlockEntity(BotaniaClientCapabilities.WAND_HUD,Relay.TYPE.get(),(be,side)->new SpreaderHud(be));
+        event.registerBlockEntity(BotaniaClientCapabilities.WAND_HUD,Machines.ENGINE.get(),(be,side)->new Meter(be));
+        event.registerBlockEntity(BotaniaClientCapabilities.WAND_HUD,Machines.TANK.get(),(be,side)->new Meter(be));
+    }
 
-   @SubscribeEvent
-   public static void hud(RegisterCapabilitiesEvent var0) {
-      var0.registerBlockEntity(BotaniaClientCapabilities.WAND_HUD, Relay.TYPE.get(), (var0x, var1) -> new DeviceClient.SpreaderHud(var0x));
-      var0.registerBlockEntity(BotaniaClientCapabilities.WAND_HUD, Machines.ENGINE.get(), (var0x, var1) -> new DeviceClient.Meter(var0x));
-      var0.registerBlockEntity(BotaniaClientCapabilities.WAND_HUD, Machines.TANK.get(), (var0x, var1) -> new DeviceClient.Meter(var0x));
-   }
+    private static final class Spreader implements DeviceRenderer<Relay>{
+        @Override public AABB getRenderBoundingBox(Relay relay){
+            return new AABB(relay.getBlockPos()).inflate(.2);
+        }
+        @Override public void render(Relay relay,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
+            var facing=net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING;
+            var state=relay.getBlockState();
+            var pos=relay.getBlockPos();
+            var goal=relay.destination!=null ? relay.destination : pos.relative(state.getValue(facing));
+            var d=goal.subtract(pos);
+            var aim=RelayAim.towards(d.getX(),d.getY(),d.getZ());
+            var north=state.setValue(facing,net.minecraft.core.Direction.NORTH);
+            pose.pushPose();
+            pose.translate(.5,.5,.5);
+            pose.mulPose(Axis.YP.rotation(aim.yaw()));
+            pose.mulPose(Axis.XP.rotation(aim.pitch()));
+            pose.translate(-.5,-.5,-.5);
+            block(north,pose,buffers,light,overlay);
+            pose.popPose();
+        }
+    }
 
-   private record Meter(Machines machine) implements WandHUD {
-      public void renderHUD(GuiGraphics var1, Minecraft var2) {
-         int var3 = var1.guiWidth() / 2;
-         int var4 = var1.guiHeight() / 2;
-         ItemStack var5 = new ItemStack(this.machine.getBlockState().getBlock());
-         String var6 = var5.getHoverName().getString();
-         String var7 = this.machine.getCurrentMana() + " / " + this.machine.getMaxMana();
-         boolean var8 = this.machine.kind == Machines.Kind.ESSENTIA_POOL;
-         int var9 = Math.max(54, Math.max(var2.font.width(var6), var2.font.width(var7)) / 2 + 5);
-         String var10 = "";
-         int var11 = 10196156;
-         int var12 = 0;
-         if (var8 && this.machine instanceof Machines.Reservoir var13) {
-            var12 = var13.amount;
-            if (var13.aspect != null) {
-               var11 = ((IAspect)var13.aspect.value()).color() & 16777215;
+    private record SpreaderHud(Relay relay) implements WandHUD {
+        @Override public void renderHUD(GuiGraphicsExtractor g,Minecraft mc){
+            int x=g.guiWidth()/2,y=g.guiHeight()/2;
+            String title=relay.getBlockState().getBlock().getName().getString();
+            var target=relay.destination;
+            var level=relay.getLevel();
+            var icon=ItemStack.EMPTY;
+            if(target!=null && level!=null && level.hasChunkAt(target)
+                && RelayTarget.accepts(level.getBlockEntity(target)))
+                icon=new ItemStack(level.getBlockState(target).getBlock());
+            String label=icon.isEmpty()?"":icon.getHoverName().getString();
+            int half=5+Math.max(102,Math.max(mc.font.width(title),mc.font.width(label)+20))/2;
+            RenderHelper.renderHUDBox(g,x-half,y+8,x+half,y+(icon.isEmpty()?29:49));
+            velrondevs.botania.api.BotaniaAPIClient.instance().drawSimpleManaHUD(
+                g,0x55ff55,relay.getCurrentMana(),relay.capacity(),title);
+            if(!icon.isEmpty()){
+                int start=x-(mc.font.width(label)+20)/2;
+                g.item(icon,start,y+30);
+                g.text(mc.font,label,start+20,y+34,0xff55ff55);
             }
-
-            var10 = (var13.aspect == null ? "—" : ((IAspect)var13.aspect.value()).tag()) + "  " + var12 + " / 1000";
-            var9 = Math.max(var9, var2.font.width(var10) / 2 + 5);
-         }
-
-         int var15 = var4 + (var8 ? 60 : 41);
-         RenderHelper.renderHUDBox(var1, var3 - var9, var4 + 8, var3 + var9, var15 + 19);
-         var1.drawCenteredString(var2.font, var6, var3, var4 + 10, -11416833);
-         var1.drawCenteredString(var2.font, var7, var3, var4 + 21, -1640193);
-         RenderSystem.enableBlend();
-         RenderSystem.defaultBlendFunc();
-         HUDHandler.renderManaBar(var1, var3 - 51, var4 + 32, 38399, 1.0F, this.machine.getCurrentMana(), this.machine.getMaxMana());
-         if (var8) {
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-            var1.drawCenteredString(var2.font, var10, var3, var4 + 40, -988422);
-            HUDHandler.renderManaBar(var1, var3 - 51, var4 + 51, var11, 1.0F, var12, 1000);
-         }
-
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-         RenderHelper.drawTexturedModalRect(var1, HUDHandler.manaBar, var3 - 11, var15, this.machine.output ? 22 : 0, 38, 22, 15);
-         ItemStack var16 = new ItemStack(BotaniaItems.manaTablet);
-         ManaTabletItem.setStackCreative(var16);
-         var1.renderItem(var16, var3 - 31, var15);
-         var1.renderItem(var5, var3 + 15, var15);
-         RenderSystem.disableBlend();
-      }
-   }
-
-   private static final class Orbit implements BlockEntityRenderer<Nexus> {
-      public AABB getRenderBoundingBox(Nexus var1) {
-         return new AABB(var1.getBlockPos()).inflate(0.55, 0.95, 0.55);
-      }
-
-      public void render(Nexus var1, float var2, PoseStack var3, MultiBufferSource var4, int var5, int var6) {
-         List var7 = var1.visibleInputs();
-         Level var8 = var1.getLevel();
-         if (var8 != null) {
-            float var9 = (float)(var8.getGameTime() - var1.finishTime) + var2;
-            boolean var10 = var9 >= 0.0F && var9 < 12.0F && var7.isEmpty();
-            ArcaneRenderer.altar(var1, var2, var3, var4, var6, var10 ? var9 : -1.0F);
-            if (var10) {
-               var7 = var1.finishing;
+        }
+    }
+    private record Meter(Machines machine) implements WandHUD {
+        @Override public void renderHUD(GuiGraphicsExtractor g,Minecraft mc){
+            int x=g.guiWidth()/2, y=g.guiHeight()/2;
+            var block=new ItemStack(machine.getBlockState().getBlock());
+            String title=block.getHoverName().getString();
+            String mana=machine.getCurrentMana()+" / "+machine.getMaxMana();
+            boolean basin=machine.kind==Machines.Kind.ESSENTIA_POOL;
+            int half=Math.max(54,Math.max(mc.font.width(title),mc.font.width(mana))/2+5);
+            String label="";
+            int color=0x9b94bc, amount=0;
+            if(basin && machine instanceof Machines.Reservoir tank){
+                amount=tank.amount;
+                if(tank.aspect!=null)color=tank.aspect.value().color() & 0xffffff;
+                label=(tank.aspect==null?"—":tank.aspect.value().tag())+"  "+amount+" / "+MachineRules.ESSENCE;
+                half=Math.max(half,mc.font.width(label)/2+5);
             }
-
-            if (!var7.isEmpty()) {
-               double var11 = (float)(var8.getGameTime() % 4800L) + var2;
-               ItemRenderer var13 = Minecraft.getInstance().getItemRenderer();
-
-               for (int var14 = 0; var14 < var7.size(); var14++) {
-                  double var15 = (Math.PI * 2) * var14 / var7.size();
-                  double var17 = var15 + var11 * Math.PI / 120.0;
-                  double var19 = (0.56 + 0.035 * Math.max(0, var7.size() - 3)) * (var10 ? Math.max(0.0F, 1.0F - var9 / 10.0F) : 1.0F);
-                  var3.pushPose();
-                  var3.translate(
-                     0.5 + var19 * Math.cos(var17),
-                     1.14 + 0.066 * Math.sin(var11 * Math.PI / 32.0 + var15) - (var10 ? 0.24 * Math.min(var9 / 10.0F, 1.0F) : 0.0),
-                     0.5 + var19 * Math.sin(var17)
-                  );
-                  var3.mulPose(Axis.YP.rotation((float)(-var17 + var11 * Math.PI / 60.0)));
-                  float var21 = 0.73F * (var10 ? Math.max(0.0F, 1.0F - var9 / 10.0F) : 1.0F);
-                  var3.scale(var21, var21, var21);
-                  var13.renderStatic((ItemStack)var7.get(var14), ItemDisplayContext.GROUND, var5, var6, var3, var4, var8, var14);
-                  var3.popPose();
-               }
+            int arrowY=y+(basin?60:41);
+            RenderHelper.renderHUDBox(g,x-half,y+8,x+half,arrowY+19);
+            g.centeredText(mc.font,title,x,y+10,0xff51caff);
+            g.centeredText(mc.font,mana,x,y+21,0xffe6f8ff);
+            HUDHandler.renderManaBar(g,x-51,y+32,0x0095ff,1f,machine.getCurrentMana(),machine.getMaxMana());
+            if(basin){
+                g.centeredText(mc.font,label,x,y+40,0xfff0eafa);
+                HUDHandler.renderManaBar(g,x-51,y+51,color,1f,amount,MachineRules.ESSENCE);
             }
-         }
-      }
-   }
+            RenderHelper.drawTexturedModalRect(g,HUDHandler.manaBar,x-11,arrowY,machine.output?22:0,38,22,15);
+            var tablet=new ItemStack(BotaniaItems.manaTablet);
+            ManaTabletItem.setStackCreative(tablet);
+            g.item(tablet,x-31,arrowY);
+            g.item(block,x+15,arrowY);
+        }
+    }
 
-   private static final class Spreader implements BlockEntityRenderer<Relay> {
-      public AABB getRenderBoundingBox(Relay var1) {
-         return new AABB(var1.getBlockPos()).inflate(0.2);
-      }
-
-      public void render(Relay var1, float var2, PoseStack var3, MultiBufferSource var4, int var5, int var6) {
-         DirectionProperty var7 = BlockStateProperties.FACING;
-         BlockState var8 = var1.getBlockState();
-         BlockPos var9 = var1.getBlockPos();
-         BlockPos var10 = var1.destination != null ? var1.destination : var9.relative((Direction)var8.getValue(var7));
-         BlockPos var11 = var10.subtract(var9);
-         RelayAim var12 = RelayAim.towards(var11.getX(), var11.getY(), var11.getZ());
-         BlockState var13 = (BlockState)var8.setValue(var7, Direction.NORTH);
-         BlockRenderDispatcher var14 = Minecraft.getInstance().getBlockRenderer();
-         BakedModel var15 = var14.getBlockModel(var13);
-         var3.pushPose();
-         var3.translate(0.5, 0.5, 0.5);
-         var3.mulPose(Axis.YP.rotation(var12.yaw()));
-         var3.mulPose(Axis.XP.rotation(var12.pitch()));
-         var3.translate(-0.5, -0.5, -0.5);
-         var14.getModelRenderer()
-            .renderModel(
-               var3.last(), var4.getBuffer(Sheets.cutoutBlockSheet()), var13, var15, 1.0F, 1.0F, 1.0F, var5, var6, ModelData.EMPTY, RenderType.cutout()
-            );
-         var3.popPose();
-      }
-   }
-
-   private record SpreaderHud(Relay relay) implements WandHUD {
-      public void renderHUD(GuiGraphics var1, Minecraft var2) {
-         int var3 = var1.guiWidth() / 2;
-         int var4 = var1.guiHeight() / 2;
-         String var5 = this.relay.getBlockState().getBlock().getName().getString();
-         BlockPos var6 = this.relay.destination;
-         Level var7 = this.relay.getLevel();
-         ItemStack var8 = ItemStack.EMPTY;
-         if (var6 != null && var7 != null && var7.hasChunkAt(var6) && var7.getBlockEntity(var6) instanceof ManaPool) {
-            var8 = new ItemStack(var7.getBlockState(var6).getBlock());
-         }
-
-         String var9 = var8.isEmpty() ? "" : var8.getHoverName().getString();
-         int var10 = 5 + Math.max(102, Math.max(var2.font.width(var5), var2.font.width(var9) + 20)) / 2;
-         RenderHelper.renderHUDBox(var1, var3 - var10, var4 + 8, var3 + var10, var4 + (var8.isEmpty() ? 29 : 49));
-         BotaniaAPIClient.instance().drawSimpleManaHUD(var1, 5635925, this.relay.getCurrentMana(), this.relay.capacity(), var5);
-         if (!var8.isEmpty()) {
-            int var11 = var3 - (var2.font.width(var9) + 20) / 2;
-            var1.renderItem(var8, var11, var4 + 30);
-            var1.drawString(var2.font, var9, var11 + 20, var4 + 34, -11141291);
-         }
-      }
-   }
+    private static final class Orbit implements DeviceRenderer<Nexus> {
+        @Override public AABB getRenderBoundingBox(Nexus altar){
+            return new AABB(altar.getBlockPos()).inflate(.55,.95,.55);
+        }
+        @Override public void render(Nexus altar,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
+            var inputs=altar.visibleInputs();
+            var level=altar.getLevel();
+            if(level==null)return;
+            float age=level.getGameTime()-altar.finishTime+partial;
+            boolean finish=age>=0 && age<12 && inputs.isEmpty();
+            ArcaneRenderer.altar(altar,partial,pose,buffers,overlay,finish?age:-1);
+            if(finish)inputs=altar.finishing;
+            if(inputs.isEmpty())return;
+            double ticks=(level.getGameTime()%4800+partial);
+            for(int i=0;i<inputs.size();i++){
+                double phase=2*Math.PI*i/inputs.size();
+                double angle=phase+ticks*Math.PI/120;
+                double radius=(.56+.035*Math.max(0,inputs.size()-3))*(finish?Math.max(0,1-age/10):1);
+                pose.pushPose();
+                pose.translate(.5+radius*Math.cos(angle),1.14+.066*Math.sin(ticks*Math.PI/32+phase)-(finish?.24*Math.min(age/10,1):0),
+                    .5+radius*Math.sin(angle));
+                pose.mulPose(Axis.YP.rotation((float)(-angle+ticks*Math.PI/60)));
+                float scale=.73f*(finish?Math.max(0,1-age/10):1); pose.scale(scale,scale,scale);
+                item(inputs.get(i),ItemDisplayContext.GROUND,light,overlay,pose,buffers,level,i);
+                pose.popPose();
+            }
+        }
+    }
 }
+
+

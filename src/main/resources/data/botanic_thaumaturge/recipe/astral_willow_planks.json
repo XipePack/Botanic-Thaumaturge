@@ -5,9 +5,7 @@
     "L"
   ],
   "key": {
-    "L": {
-      "item": "botanic_thaumaturge:astral_willow_log"
-    }
+    "L": "botanic_thaumaturge:astral_willow_log"
   },
   "result": {
     "id": "botanic_thaumaturge:astral_willow_planks",

@@ -6,18 +6,10 @@
     "IMI"
   ],
   "key": {
-    "I": {
-      "item": "botanic_thaumaturge:aurite_ingot"
-    },
-    "M": {
-      "item": "botania:mana_pearl"
-    },
-    "B": {
-      "item": "botanic_thaumaturge:mana_tree_branch"
-    },
-    "S": {
-      "item": "botania:mana_spreader"
-    }
+    "I": "botanic_thaumaturge:aurite_ingot",
+    "M": "botania:mana_pearl",
+    "B": "botanic_thaumaturge:mana_tree_branch",
+    "S": "botania:mana_spreader"
   },
   "result": {
     "id": "botanic_thaumaturge:aurite_spreader",

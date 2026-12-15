@@ -2,7 +2,6 @@
   "type": "botanic_thaumaturge:staff_fusion",
   "ingredients": [
     {
-      "type": "neoforge:components",
       "items": "thaumaturge:wand",
       "components": {
         "thaumaturge:wand_parts": {
@@ -10,10 +9,10 @@
           "rod": "botanic_thaumaturge:aurite_staff"
         }
       },
-      "strict": false
+      "strict": false,
+      "neoforge:ingredient_type": "neoforge:components"
     },
     {
-      "type": "neoforge:components",
       "items": "thaumaturge:wand",
       "components": {
         "thaumaturge:wand_parts": {
@@ -21,17 +20,12 @@
           "rod": "botanic_thaumaturge:thalassite_staff"
         }
       },
-      "strict": false
+      "strict": false,
+      "neoforge:ingredient_type": "neoforge:components"
     },
-    {
-      "item": "botania:dragonstone"
-    },
-    {
-      "item": "botanic_thaumaturge:aurite_nugget"
-    },
-    {
-      "item": "botanic_thaumaturge:thalassite_nugget"
-    }
+    "botania:dragonstone",
+    "botanic_thaumaturge:aurite_nugget",
+    "botanic_thaumaturge:thalassite_nugget"
   ],
   "result": {
     "id": "thaumaturge:wand",
@@ -41,7 +35,9 @@
         "cap": "botanic_thaumaturge:confluence",
         "rod": "botanic_thaumaturge:confluence_staff"
       },
-      "minecraft:item_name": "{\"translate\":\"item.botanic_thaumaturge.confluence_staff\"}"
+      "minecraft:item_name": {
+        "translate": "item.botanic_thaumaturge.confluence_staff"
+      }
     }
   }
 }

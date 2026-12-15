@@ -6,9 +6,7 @@
     "PP"
   ],
   "key": {
-    "P": {
-      "item": "botanic_thaumaturge:aurite_bricks"
-    }
+    "P": "botanic_thaumaturge:aurite_bricks"
   },
   "result": {
     "id": "botanic_thaumaturge:aurite_relief",

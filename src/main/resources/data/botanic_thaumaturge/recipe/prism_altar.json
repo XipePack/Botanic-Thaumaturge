@@ -6,24 +6,12 @@
     "LLL"
   ],
   "key": {
-    "C": {
-      "item": "botanic_thaumaturge:cuprium_ingot"
-    },
-    "D": {
-      "item": "botania:mana_diamond"
-    },
-    "Q": {
-      "item": "minecraft:quartz_block"
-    },
-    "T": {
-      "item": "botania:terrasteel_ingot"
-    },
-    "E": {
-      "item": "botanic_thaumaturge:essentia"
-    },
-    "L": {
-      "item": "botania:livingrock"
-    }
+    "C": "botanic_thaumaturge:cuprium_ingot",
+    "D": "botania:mana_diamond",
+    "Q": "minecraft:quartz_block",
+    "T": "botania:terrasteel_ingot",
+    "E": "botanic_thaumaturge:essentia",
+    "L": "botania:livingrock"
   },
   "result": {
     "id": "botanic_thaumaturge:prism_altar",

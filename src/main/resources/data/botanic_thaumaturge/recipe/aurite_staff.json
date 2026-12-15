@@ -1,33 +1,15 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "thaumaturge:staff_rod_primal"
-    },
-    {
-      "item": "thaumaturge:primal_charm"
-    },
-    {
-      "item": "botania:mana_diamond"
-    },
-    {
-      "item": "botanic_thaumaturge:aurite_ingot"
-    },
-    {
-      "item": "botanic_thaumaturge:aurite_ingot"
-    },
-    {
-      "item": "botanic_thaumaturge:aurite_nugget"
-    },
-    {
-      "item": "botanic_thaumaturge:aurite_nugget"
-    },
-    {
-      "item": "botanic_thaumaturge:aurite_nugget"
-    },
-    {
-      "item": "botanic_thaumaturge:aurite_nugget"
-    }
+    "thaumaturge:staff_rod_primal",
+    "thaumaturge:primal_charm",
+    "botania:mana_diamond",
+    "botanic_thaumaturge:aurite_ingot",
+    "botanic_thaumaturge:aurite_ingot",
+    "botanic_thaumaturge:aurite_nugget",
+    "botanic_thaumaturge:aurite_nugget",
+    "botanic_thaumaturge:aurite_nugget",
+    "botanic_thaumaturge:aurite_nugget"
   ],
   "result": {
     "id": "thaumaturge:wand",
@@ -37,7 +19,9 @@
         "cap": "botanic_thaumaturge:aurite",
         "rod": "botanic_thaumaturge:aurite_staff"
       },
-      "minecraft:item_name": "{\"translate\":\"item.botanic_thaumaturge.aurite_staff\"}"
+      "minecraft:item_name": {
+        "translate": "item.botanic_thaumaturge.aurite_staff"
+      }
     }
   }
 }

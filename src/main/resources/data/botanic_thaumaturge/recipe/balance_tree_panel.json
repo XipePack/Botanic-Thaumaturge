@@ -6,9 +6,7 @@
     "H"
   ],
   "key": {
-    "H": {
-      "item": "botanic_thaumaturge:balance_tree_slab"
-    }
+    "H": "botanic_thaumaturge:balance_tree_slab"
   },
   "result": {
     "id": "botanic_thaumaturge:balance_tree_panel",

@@ -1,13 +1,9 @@
 package dev.bt;
-
 import java.util.Map;
 import java.util.WeakHashMap;
 
-final class LinkSelections<P, S> {
-   private final Map<P, S> client = new WeakHashMap<>();
-   private final Map<P, S> server = new WeakHashMap<>();
-
-   Map<P, S> side(boolean var1) {
-      return var1 ? this.client : this.server;
-   }
+// Entity.equals compares only IDs, shared by both sides of an integrated game.
+final class LinkSelections<P,S> {
+    private final Map<P,S> client=new WeakHashMap<>(),server=new WeakHashMap<>();
+    Map<P,S> side(boolean clientSide){return clientSide?client:server;}
 }

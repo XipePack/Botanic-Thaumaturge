@@ -1,21 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "botanic_thaumaturge:essentia"
-    },
-    {
-      "item": "botania:mana_powder"
-    },
-    {
-      "item": "minecraft:glass_bottle"
-    },
-    {
-      "item": "botania:magenta_petal"
-    },
-    {
-      "item": "botania:magenta_petal"
-    }
+    "botanic_thaumaturge:essentia",
+    "botania:mana_powder",
+    "minecraft:glass_bottle",
+    "botania:magenta_petal",
+    "botania:magenta_petal"
   ],
   "result": {
     "id": "botanic_thaumaturge:essentiaria",

@@ -4,24 +4,24 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
-final class ArcaneRenderer<T extends Machines> implements BlockEntityRenderer<T> {
-   static final ResourceLocation WHITE = texture("white");
-   static final ResourceLocation SKY = block("galaxy");
-   static final ResourceLocation PRISM = block("prism");
-   static final ResourceLocation IVORY = block("ivory");
+final class ArcaneRenderer<T extends Machines> implements DeviceRenderer<T> {
+   static final Identifier WHITE = texture("white");
+   static final Identifier SKY = block("galaxy");
+   static final Identifier PRISM = block("prism");
+   static final Identifier IVORY = block("ivory");
    static final int[] ASPECT = new int[]{16774268, 6873087, 16737598, 6347865, 16709115, 11694591};
    static final double TAU = Math.PI * 2;
 
-   static ResourceLocation block(String var0) {
-      return ResourceLocation.fromNamespaceAndPath("botanic_thaumaturge", "textures/block/arcane_" + var0 + ".png");
+   static Identifier block(String var0) {
+      return Identifier.fromNamespaceAndPath("botanic_thaumaturge", "textures/block/arcane_" + var0 + ".png");
    }
 
-   static ResourceLocation texture(String var0) {
-      return ResourceLocation.fromNamespaceAndPath("botanic_thaumaturge", "textures/effect/" + var0 + ".png");
+   static Identifier texture(String var0) {
+      return Identifier.fromNamespaceAndPath("botanic_thaumaturge", "textures/effect/" + var0 + ".png");
    }
 
    static void altar(Nexus var0, float var1, PoseStack var2, MultiBufferSource var3, int var4, float var5) {
@@ -49,7 +49,7 @@ final class ArcaneRenderer<T extends Machines> implements BlockEntityRenderer<T>
       }
 
       void plain() {
-         this.v = this.buffers.getBuffer(RenderType.entityCutoutNoCull(ArcaneRenderer.WHITE));
+         this.v = this.buffers.getBuffer(net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(ArcaneRenderer.WHITE));
       }
 
       void point(double var1, double var3, double var5, int var7, double var8, double var10, double var12) {
@@ -120,8 +120,8 @@ final class ArcaneRenderer<T extends Machines> implements BlockEntityRenderer<T>
          }
       }
 
-      void surface(ResourceLocation var1) {
-         this.v = this.buffers.getBuffer(RenderType.entityCutoutNoCull(var1));
+      void surface(Identifier var1) {
+         this.v = this.buffers.getBuffer(net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(var1));
       }
 
       void petal(double var1, double var3) {

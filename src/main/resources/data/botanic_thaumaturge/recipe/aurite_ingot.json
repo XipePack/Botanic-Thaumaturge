@@ -1,1 +1,32 @@
-{"type":"thaumaturge:infusion","catalyst":{"item":"botania:elementium_ingot"},"components":[{"item":"thaumaturge:ingot_thaumium"},{"item":"botania:pixie_dust"},{"item":"botanic_thaumaturge:essentia"},{"item":"botania:pixie_dust"}],"aspects":[{"aspect":"thaumaturge:metallum","amount":12},{"aspect":"thaumaturge:ordo","amount":16},{"aspect":"thaumaturge:auram","amount":12}],"research":{"entry":"thaumaturge:infusion"},"instability":5,"result":{"id":"botanic_thaumaturge:aurite_ingot","count":1}}
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": "botania:elementium_ingot",
+  "components": [
+    "thaumaturge:ingot_thaumium",
+    "botania:pixie_dust",
+    "botanic_thaumaturge:essentia",
+    "botania:pixie_dust"
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 12
+    }
+  ],
+  "research": {
+    "entry": "thaumaturge:infusion"
+  },
+  "instability": 5,
+  "result": {
+    "id": "botanic_thaumaturge:aurite_ingot",
+    "count": 1
+  }
+}

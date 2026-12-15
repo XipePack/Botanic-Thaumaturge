@@ -1,1 +1,28 @@
-{"type":"thaumaturge:infusion","aspects":[{"aspect":"thaumaturge:potentia","amount":12},{"aspect":"thaumaturge:auram","amount":6}],"catalyst":{"item":"thaumaturge:ingot_thaumium"},"components":[{"item":"botania:elementium_ingot"},{"item":"botania:mana_diamond"},{"item":"botania:elementium_ingot"},{"item":"botania:mana_pearl"}],"instability":5,"research":{"entry":"thaumaturge:infusion"},"result":{"id":"botanic_thaumaturge:elementium_gauntlet","count":1}}
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 6
+    }
+  ],
+  "catalyst": "thaumaturge:ingot_thaumium",
+  "components": [
+    "botania:elementium_ingot",
+    "botania:mana_diamond",
+    "botania:elementium_ingot",
+    "botania:mana_pearl"
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "thaumaturge:infusion"
+  },
+  "result": {
+    "id": "botanic_thaumaturge:elementium_gauntlet",
+    "count": 1
+  }
+}

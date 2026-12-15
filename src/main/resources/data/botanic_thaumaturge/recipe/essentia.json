@@ -1,1 +1,26 @@
-{"type":"thaumaturge:infusion","aspects":[{"aspect":"thaumaturge:ignis","amount":8},{"aspect":"thaumaturge:aer","amount":8}],"catalyst":{"item":"botania:mana_powder"},"components":[{"item":"botania:red_petal"},{"item":"botania:red_petal"}],"instability":2,"research":{"entry":"thaumaturge:infusion"},"result":{"id":"botanic_thaumaturge:essentia","count":1}}
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 8
+    }
+  ],
+  "catalyst": "botania:mana_powder",
+  "components": [
+    "botania:red_petal",
+    "botania:red_petal"
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumaturge:infusion"
+  },
+  "result": {
+    "id": "botanic_thaumaturge:essentia",
+    "count": 1
+  }
+}

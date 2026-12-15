@@ -7,9 +7,7 @@
     "PPP"
   ],
   "key": {
-    "P": {
-      "item": "botanic_thaumaturge:astral_willow_planks"
-    }
+    "P": "botanic_thaumaturge:astral_willow_planks"
   },
   "result": {
     "id": "botanic_thaumaturge:astral_willow_stairs",

@@ -1,26 +1,23 @@
 package dev.bt;
 
 final class BloomRules {
-   static final int CAPACITY = 1000000;
-   static final int LIFE = 12000;
-
-   static int orbs(int var0, int var1, long var2) {
-      return var2 <= 0L ? 0 : (int)Math.min((long)var1, (1000000 - var0) / var2);
-   }
-
-   static boolean minute(long var0) {
-      return var0 > 0L && var0 <= 12000L && var0 % 1200L == 0L;
-   }
-
-   static boolean breedingTime(long var0, boolean var2) {
-      return minute(var0) || var2 && var0 > 0L && var0 <= 12000L && var0 % 1200L == 600L;
-   }
-
-   static boolean ownsRoll(long var0, long var2, long var4, boolean var6) {
-      return var2 >= 0L && var4 - var2 <= 12000L && (var0 > var2 || var0 == var2 && var6);
-   }
-
-   static int multiplier(boolean var0, boolean var1) {
-      return (var0 ? 2 : 1) * (var1 ? 2 : 1);
-   }
+    static final int CAPACITY=1_000_000;
+    static int orbs(int stored,int count,long value) {
+        return value<=0 ? 0 : (int)Math.min(count,(CAPACITY-stored)/value);
+    }
+    static final int LIFE=12000;
+    static boolean minute(long age) {
+        return age>0 && age<=LIFE && age%1200==0;
+    }
+    static boolean breedingTime(long age,boolean boosted) {
+        return minute(age) || boosted && age>0 && age<=LIFE && age%1200==600;
+    }
+    static boolean ownsRoll(long born,long mate,long now,boolean blood) {
+        return mate>=0 && now-mate<=LIFE && (born>mate || (born==mate && blood));
+    }
+    static int multiplier(boolean large,boolean hybrid) {
+        return (large?2:1)*(hybrid?2:1);
+    }
 }
+
+

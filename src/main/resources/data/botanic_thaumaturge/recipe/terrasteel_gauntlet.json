@@ -1,1 +1,28 @@
-{"type":"thaumaturge:infusion","catalyst":{"item":"botanic_thaumaturge:elementium_gauntlet"},"components":[{"item":"botania:terrasteel_ingot"},{"item":"botania:mana_diamond"},{"item":"botania:terrasteel_ingot"},{"item":"botania:mana_pearl"}],"aspects":[{"aspect":"thaumaturge:potentia","amount":16},{"aspect":"thaumaturge:ordo","amount":12}],"research":{"entry":"thaumaturge:infusion"},"result":{"id":"botanic_thaumaturge:terrasteel_gauntlet","count":1},"instability":6}
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": "botanic_thaumaturge:elementium_gauntlet",
+  "components": [
+    "botania:terrasteel_ingot",
+    "botania:mana_diamond",
+    "botania:terrasteel_ingot",
+    "botania:mana_pearl"
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 12
+    }
+  ],
+  "research": {
+    "entry": "thaumaturge:infusion"
+  },
+  "result": {
+    "id": "botanic_thaumaturge:terrasteel_gauntlet",
+    "count": 1
+  },
+  "instability": 6
+}

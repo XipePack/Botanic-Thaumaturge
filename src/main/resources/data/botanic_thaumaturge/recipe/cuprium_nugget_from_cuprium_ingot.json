@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "botanic_thaumaturge:cuprium_ingot"
-    }
+    "botanic_thaumaturge:cuprium_ingot"
   ],
   "result": {
     "id": "botanic_thaumaturge:cuprium_nugget",

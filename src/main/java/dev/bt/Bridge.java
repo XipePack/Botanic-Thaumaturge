@@ -1,513 +1,334 @@
 package dev.bt;
 
-import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.api.infusion.InfusionCraftedEvent;
-import com.leclowndu93150.thaumaturge.api.spell.event.SpellCastEvent.Pre;
+import com.leclowndu93150.thaumaturge.api.wands.*;
+import com.leclowndu93150.thaumaturge.content.wands.*;
+import com.leclowndu93150.thaumaturge.registry.TTItems;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.crafting.*;
+import java.util.List;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import com.leclowndu93150.thaumaturge.api.taint.ITaintBlock;
-import com.leclowndu93150.thaumaturge.api.wands.WandCap;
-import com.leclowndu93150.thaumaturge.api.wands.WandRod;
-import com.leclowndu93150.thaumaturge.api.wands.WandVis;
+import com.leclowndu93150.thaumaturge.api.spell.event.SpellCastEvent;
 import com.leclowndu93150.thaumaturge.content.essentia.item.ComponentEssentia;
 import com.leclowndu93150.thaumaturge.content.item.PhialItem;
-import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
-import com.leclowndu93150.thaumaturge.content.wands.WandRodPrimalOnUpdate;
-import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
-import com.leclowndu93150.thaumaturge.registry.TTItems;
-import com.leclowndu93150.thaumaturge.registry.TTWandParts;
 import com.mojang.serialization.MapCodec;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map.Entry;
-import java.util.function.Supplier;
-import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.Direction.Plane;
-import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.*;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.*;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item.Properties;
-import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.ShapelessRecipe;
-import net.minecraft.world.item.crafting.ShapelessRecipe.Serializer;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraft.world.phys.shapes.*;
+import net.neoforged.bus.api.*;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.DeferredRegister.Blocks;
-import net.neoforged.neoforge.registries.DeferredRegister.Items;
-import velrondevs.botania.api.mana.ManaItemHandler;
-import velrondevs.botania.api.mana.ManaPool;
+import velrondevs.botania.api.mana.*;
 
-@Mod("botanic_thaumaturge")
+@Mod(Bridge.ID)
 public final class Bridge {
-   static final String ID = "botanic_thaumaturge";
-   static final Blocks BLOCKS = DeferredRegister.createBlocks("botanic_thaumaturge");
-   static final Items ITEMS = DeferredRegister.createItems("botanic_thaumaturge");
-   static final DeferredRegister<WandCap> CAPS = DeferredRegister.create(WandCap.REGISTRY_KEY, "botanic_thaumaturge");
-   static final DeferredRegister<WandRod> RODS = DeferredRegister.create(WandRod.REGISTRY_KEY, "botanic_thaumaturge");
-   static final DeferredRegister<RecipeSerializer<?>> RECIPES = DeferredRegister.create(Registries.RECIPE_SERIALIZER, "botanic_thaumaturge");
-   static final Supplier<RecipeSerializer<Bridge.Fusion>> FUSION = RECIPES.register("staff_fusion", Bridge.FusionSerializer::new);
-   static final List<String> STAFF_NAMES = List.of("aurite", "thalassite", "confluence");
-   static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "botanic_thaumaturge");
-   static final DeferredItem<Item> GLOVE = ITEMS.registerSimpleItem("elementium_gauntlet", new Properties().stacksTo(1));
-   static final DeferredItem<Item> TERRA_GLOVE = ITEMS.registerSimpleItem("terrasteel_gauntlet", new Properties().stacksTo(1));
-   static final DeferredItem<Item> ESSENCE = ITEMS.registerSimpleItem("essentia");
-   static final Supplier<Item> COMPASS = ITEMS.register("aura_compass", () -> new Bridge.AuraTool(false));
-   static final Supplier<Item> SEED = ITEMS.register("vis_seed", () -> new Bridge.AuraTool(true));
+    static final String ID = "botanic_thaumaturge";
+    static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
+    static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
+    static final DeferredRegister<WandCap> CAPS = DeferredRegister.create(WandCap.REGISTRY_KEY, ID);
+    static final DeferredRegister<WandRod> RODS = DeferredRegister.create(WandRod.REGISTRY_KEY, ID);
+    static final DeferredRegister<RecipeSerializer<?>> RECIPES = DeferredRegister.create(Registries.RECIPE_SERIALIZER, ID);
+    static final java.util.function.Supplier<RecipeSerializer<Fusion>> FUSION =
+        RECIPES.register("staff_fusion", () -> new RecipeSerializer<>(ShapelessRecipe.MAP_CODEC.xmap(Fusion::new, value->value), ShapelessRecipe.STREAM_CODEC.map(Fusion::new,value->value)));
+    static final List<String> STAFF_NAMES = List.of("aurite","thalassite","confluence");
+    static Identifier texture(String part) {
+        return Identifier.fromNamespaceAndPath("thaumaturge","textures/models/wand_"+part+".png");
+    }
+    // Research icons need the same cap and rod components as the playable items.
+    public static Object researchArt(String key, Object fallback) {
+        if (key == null || !key.startsWith("item.botanic_thaumaturge.")) return fallback;
+        String id = key.substring("item.botanic_thaumaturge.".length());
+        if (id.endsWith("_wand")) {
+            for (var tree : Grove.values()) if (id.equals(tree.id+"_wand")) return tree.wand();
+        } else if (id.endsWith("_staff")) {
+            for (String material : STAFF_NAMES) if (id.equals(material+"_staff")) return staff(material);
+        }
+        return fallback;
+    }
+    static ItemStack staff(String name) {
+        var stack = ItemWand.create(TTItems.WAND.get(),
+            com.leclowndu93150.thaumaturge.registry.TTWandParts.caps().getValue(Identifier.fromNamespaceAndPath(ID,name)),
+            com.leclowndu93150.thaumaturge.registry.TTWandParts.rods().getValue(Identifier.fromNamespaceAndPath(ID,name+"_staff")),false);
+        stack.set(net.minecraft.core.component.DataComponents.ITEM_NAME,
+            Component.translatable("item." + ID + "." + name + "_staff"));
+        return stack;
+    }
+    static final DeferredRegister<CreativeModeTab> TABS =
+        DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
+    static final net.neoforged.neoforge.registries.DeferredItem<Item> GLOVE =
+        ITEMS.registerSimpleItem("elementium_gauntlet", ()->new Item.Properties().stacksTo(1));
+    static final net.neoforged.neoforge.registries.DeferredItem<Item> TERRA_GLOVE =
+        ITEMS.registerSimpleItem("terrasteel_gauntlet", ()->new Item.Properties().stacksTo(1));
 
-   static ResourceLocation texture(String var0) {
-      return ResourceLocation.fromNamespaceAndPath("thaumaturge", "textures/models/wand_" + var0 + ".png");
-   }
+    static final net.neoforged.neoforge.registries.DeferredItem<Item> ESSENCE =
+        ITEMS.registerSimpleItem("essentia");
+    static final java.util.function.Supplier<Item> COMPASS =
+        ITEMS.registerItem("aura_compass", pr -> new AuraTool(pr,false));
+    static final java.util.function.Supplier<Item> SEED =
+        ITEMS.registerItem("vis_seed", pr -> new AuraTool(pr,true));
 
-   public static Object researchArt(String var0, Object var1) {
-      if (var0 != null && var0.startsWith("item.botanic_thaumaturge.")) {
-         String var2 = var0.substring("item.botanic_thaumaturge.".length());
-         if (var2.endsWith("_wand")) {
-            for (Grove var6 : Grove.values()) {
-               if (var2.equals(var6.id + "_wand")) {
-                  return var6.wand();
-               }
-            }
-         } else if (var2.endsWith("_staff")) {
-            for (String var8 : STAFF_NAMES) {
-               if (var2.equals(var8 + "_staff")) {
-                  return staff(var8);
-               }
-            }
-         }
-
-         return var1;
-      } else {
-         return var1;
-      }
-   }
-
-   static ItemStack staff(String var0) {
-      ItemStack var1 = ItemWand.create(
-         (Item)TTItems.WAND.get(),
-         (WandCap)TTWandParts.caps().get(ResourceLocation.fromNamespaceAndPath("botanic_thaumaturge", var0)),
-         (WandRod)TTWandParts.rods().get(ResourceLocation.fromNamespaceAndPath("botanic_thaumaturge", var0 + "_staff")),
-         false
-      );
-      var1.set(DataComponents.ITEM_NAME, Component.translatable("item.botanic_thaumaturge." + var0 + "_staff"));
-      return var1;
-   }
-
-   public Bridge(IEventBus var1) {
-      Nexus.register(var1);
-      Resonator.register();
-      Machines.register(var1);
-      Relay.register(var1);
-      NoctArmor.register(var1);
-      Grove.register();
-      GlassDoors.register();
-      Architecture.register();
-      Wildflowers.register(var1);
-      ManaBloom.register(var1);
-      NoctTools.register();
-      Spirits.register(var1);
-      Fauna.register(var1);
-      Relics.register(var1);
-      SpiritBlade.register(var1);
-
-      for (String var3 : List.of("aurite", "thalassite")) {
-         ITEMS.registerSimpleItem(var3 + "_ingot");
-         ITEMS.registerSimpleItem(var3 + "_nugget");
-      }
-
-      for (String var11 : STAFF_NAMES) {
-         boolean var4 = var11.equals("aurite");
-         boolean var5 = var11.equals("thalassite");
-         CAPS.register(var11, () -> new WandCap(var5 ? 0.8F : 0.5F, List.of(), 0.0F, 10, texture(var4 ? "cap_copper" : (var5 ? "cap_silver" : "cap_gold"))));
-         RODS.register(
-            var11 + "_staff",
-            () -> new WandRod(
-               var4 ? 250 : 500,
-               32,
-               texture(var4 ? "rod_blaze" : (var5 ? "rod_ice" : "rod_primal")),
-               new WandRodPrimalOnUpdate(),
-               true,
-               true,
-               true,
-               ResourceLocation.fromNamespaceAndPath("thaumaturge", "staff_primal")
-            )
-         );
-      }
-
-      CAPS.register(var1);
-      RODS.register(var1);
-      RECIPES.register(var1);
-
-      for (String var18 : new String[]{"aspectbloom", "taintthistle"}) {
-         DeferredBlock var6 = BLOCKS.registerBlock(
-            var18, Bridge.Bloom::new, net.minecraft.world.level.block.state.BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.POPPY)
-         );
-         ITEMS.registerSimpleBlockItem(var6);
-      }
-
-      BLOCKS.register(var1);
-
-      for (Fauna var19 : Fauna.values()) {
-         ITEMS.registerSimpleItem("portrait_" + var19.id);
-      }
-
-      for (Spirits var20 : Spirits.values()) {
-         ITEMS.registerSimpleItem("portrait_" + var20.id);
-      }
-
-      ITEMS.register(var1);
-      TABS.register(
-         "main",
-         () -> CreativeModeTab.builder()
+    public Bridge(IEventBus bus) {
+        Nexus.register(bus);
+        Resonator.register();
+        Machines.register(bus);
+        Relay.register(bus);
+        NoctArmor.register(bus);
+        Grove.register();
+        GlassDoors.register();
+        Architecture.register();
+        Wildflowers.register(bus);
+        ManaBloom.register(bus);
+        NoctTools.register();
+        Spirits.register(bus);
+        Fauna.register(bus);
+        Relics.register(bus);
+        SpiritBlade.register(bus);
+        for (String material : List.of("aurite","thalassite")) {
+            ITEMS.registerSimpleItem(material+"_ingot");
+            ITEMS.registerSimpleItem(material+"_nugget");
+        }
+        for (String name : STAFF_NAMES) {
+            boolean pink = name.equals("aurite"), teal = name.equals("thalassite");
+            CAPS.register(name, () -> new WandCap(teal ? .8f : .5f, List.of(), 0f, 10,
+                texture(pink ? "cap_copper" : teal ? "cap_silver" : "cap_gold")));
+            RODS.register(name+"_staff", () -> new WandRod(pink ? 250 : 500, 32,
+                texture(pink ? "rod_blaze" : teal ? "rod_ice" : "rod_primal"),
+                new WandRodPrimalOnUpdate(), true, true, true,
+                Identifier.fromNamespaceAndPath("thaumaturge","staff_primal")));
+        }
+        CAPS.register(bus);
+        RODS.register(bus);
+        RECIPES.register(bus);
+        for (String id : new String[]{"aspectbloom","taintthistle"}) {
+            var block = BLOCKS.registerBlock(id, Bloom::new, ()->Block.Properties.ofFullCopy(Blocks.POPPY));
+            ITEMS.registerSimpleBlockItem(block);
+        }
+        BLOCKS.register(bus);
+        // Plain item icons are understood by both book renderers, including spotlight pages.
+        for(var mob:Fauna.values())ITEMS.registerSimpleItem("portrait_"+mob.id);
+        for(var mob:Spirits.values())ITEMS.registerSimpleItem("portrait_"+mob.id);
+        ITEMS.register(bus);
+        TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("botanic_thaumaturge.category.title"))
-            .icon(() -> new ItemStack((ItemLike)Bridge.BuiltIn.BLOOM.get()))
-            .displayItems(
-               (var0, var1x) -> {
-                  ITEMS.getEntries()
-                     .stream()
-                     .filter(var0x -> !var0x.getId().getPath().startsWith("portrait_"))
-                     .forEach(var1xx -> var1x.accept((ItemLike)var1xx.get()));
-                  STAFF_NAMES.forEach(var1xx -> var1x.accept(staff(var1xx)));
+            .icon(() -> new ItemStack(BuiltIn.BLOOM.get()))
+            .displayItems((params, output) -> {
+                ITEMS.getEntries().stream().filter(item -> !item.getId().getPath().startsWith("portrait_")).forEach(item -> output.accept(item.get()));
+                STAFF_NAMES.forEach(name -> output.accept(staff(name)));
+                for(var tree:Grove.values()) output.accept(tree.wand());
+            })
+            .build());
+        TABS.register(bus);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Bridge::cast);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Bridge::infused);
+    }
 
-                  for (Grove var5x : Grove.values()) {
-                     var1x.accept(var5x.wand());
-                  }
-               }
-            )
-            .build()
-      );
-      TABS.register(var1);
-      NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Bridge::cast);
-      NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Bridge::infused);
-   }
-
-   private static void infused(InfusionCraftedEvent var0) {
-      ServerPlayer var1 = var0.getPlayer();
-      if (var1 != null && !var0.getResult().isEmpty()) {
-         ResourceLocation var2 = BuiltInRegistries.ITEM.getKey(var0.getResult().getItem());
-         String var4 = var2.toString();
-
-         String var3 = switch (var4) {
-            case "botanic_thaumaturge:essentia", "botanic_thaumaturge:elementium_gauntlet", "botanic_thaumaturge:terrasteel_gauntlet" -> var2.getPath();
-            case "botanic_thaumaturge:aurite_ingot", "botanic_thaumaturge:thalassite_ingot" -> var2.getPath();
+    // Keep the native wand stack so socketing, rendering and vis storage stay in Thaumaturge.
+    static final class Fusion extends ShapelessRecipe {
+        Fusion(ShapelessRecipe base) {
+            super(new Recipe.CommonInfo(base.showNotification()),new CraftingRecipe.CraftingBookInfo(base.category(),base.group()),base.result(),base.placementInfo().ingredients());
+        }
+        @Override public RecipeSerializer<ShapelessRecipe> getSerializer() { return (RecipeSerializer)FUSION.get(); }
+        @Override public boolean matches(CraftingInput input, Level level) {
+            if (!super.matches(input,level)) return false;
+            for (int i=0;i<input.size();i++) {
+                ItemStack stack = input.getItem(i);
+                if (stack.getItem() instanceof ItemWand wand && !wand.getFocusStack(stack).isEmpty()) return false;
+            }
+            return true;
+        }
+        @Override public ItemStack assemble(CraftingInput input) {
+            ItemStack result = super.assemble(input);
+            int limit = WandVisHelper.capacityOf(result);
+            WandVis total = WandVis.EMPTY;
+            for (int i=0;i<input.size();i++) {
+                ItemStack stack = input.getItem(i);
+                if (!(stack.getItem() instanceof ItemWand)) continue;
+                for (var entry : WandVisHelper.chargeOf(stack).centivis().entrySet()) {
+                    var key = entry.getKey();
+                    total = total.with(key,(int)Math.min(limit,(long)total.amount(key)+entry.getValue()));
+                }
+            }
+            WandVisHelper.writeCharge(result,total);
+            return result;
+        }
+    }
+    private static void infused(InfusionCraftedEvent event) {
+        ServerPlayer player = event.getPlayer();
+        if (player == null || event.getResult().isEmpty()) return;
+        var result = BuiltInRegistries.ITEM.getKey(event.getResult().getItem());
+        String path = switch (result.toString()) {
+            case ID + ":essentia", ID + ":elementium_gauntlet", ID + ":terrasteel_gauntlet" -> result.getPath();
+            case ID + ":aurite_ingot", ID + ":thalassite_ingot" -> result.getPath();
             case "thaumaturge:wand_cap_thaumium" -> "mana_cap";
             case "thaumaturge:wand_rod_silverwood" -> "terra_rod";
             default -> null;
-         };
-         if (var3 != null) {
-            AdvancementHolder var6 = var0.getLevel()
-               .getServer()
-               .getAdvancements()
-               .get(ResourceLocation.fromNamespaceAndPath("botanic_thaumaturge", "craft/" + var3));
-            if (var6 != null) {
-               var1.getAdvancements().award(var6, "crafted");
+        };
+        if (path == null) return;
+        var advancement = event.getLevel().getServer().getAdvancements().get(
+            Identifier.fromNamespaceAndPath(ID,"craft/" + path));
+        if (advancement != null) player.getAdvancements().award(advancement,"crafted");
+    }
+
+    private static final class AuraTool extends Item {
+        private final boolean seed;
+        AuraTool(Properties pr, boolean seed) {
+            super(pr.stacksTo(seed ? 16 : 1));
+            this.seed = seed;
+        }
+        @Override public InteractionResult use(Level level, Player user, InteractionHand hand) {
+            var stack = user.getItemInHand(hand);
+            if (!(level instanceof ServerLevel world)) return InteractionResult.SUCCESS;
+            var pos = user.blockPosition();
+            if (seed) {
+                if (!AuraHelper.canAcceptVis(world,pos,5)) {
+                    user.sendOverlayMessage(Component.translatable("bt.aura.full"));
+                    return InteractionResult.FAIL;
+                }
+                if (!user.isCreative() && !ManaItemHandler.instance().requestManaExact(stack,user,500,true)) {
+                    user.sendOverlayMessage(Component.translatable("bt.aura.mana"));
+                    return InteractionResult.FAIL;
+                }
+                AuraHelper.addVis(world,pos,5);
+                if (!user.isCreative()) stack.shrink(1);
+                user.getCooldowns().addCooldown(stack,20);
+                world.sendParticles(ParticleTypes.END_ROD,user.getX(),user.getY()+1,user.getZ(),16,.5,.5,.5,.03);
             }
-         }
-      }
-   }
+            user.sendOverlayMessage(Component.translatable("bt.aura.reading",
+                String.format(java.util.Locale.ROOT,"%.1f",AuraHelper.getVis(world,pos)),
+                AuraHelper.getAuraBase(world,pos),
+                String.format(java.util.Locale.ROOT,"%.1f",AuraHelper.getFlux(world,pos))));
+            return InteractionResult.CONSUME;
+        }
+    }
 
-   private static void cast(Pre var0) {
-      if (var0.caster() instanceof ServerPlayer var1 && !var1.isCreative() && !var0.isCanceled() && !(var0.visCost() <= 0.0F)) {
-         ItemStack var3 = var1.getOffhandItem();
-         if (var3.is((Item)TERRA_GLOVE.get())) {
-            if (ManaItemHandler.instance().requestManaExact(var3, var1, 100, true)) {
-               var0.setVisCost(var0.visCost() * 0.5F);
+    private static void cast(SpellCastEvent.Pre event) {
+        if (!(event.caster() instanceof ServerPlayer player) || player.isCreative()
+                || event.isCanceled() || event.visCost() <= 0) return;
+        var glove = player.getOffhandItem();
+        if (glove.is(TERRA_GLOVE.get())) {
+            if (ManaItemHandler.instance().requestManaExact(glove, player, 100, true))
+                event.setVisCost(event.visCost() * 0.5f);
+            return;
+        }
+        if (glove.is(GLOVE.get()) && player.getRandom().nextBoolean()
+                && ManaItemHandler.instance().requestManaExact(glove, player, 200, true))
+            event.setVisCost(0);
+    }
+
+    public static final class Bloom extends BushBlock {
+        static final MapCodec<Bloom> CODEC = simpleCodec(Bloom::new);
+        Bloom(Properties props) { super(props); }
+        @Override public void animateTick(BlockState s,Level l,BlockPos p,RandomSource random) {
+            if(random.nextBoolean()) FlowerDust.idle(l,p,random,this==BuiltIn.BLOOM.get()?0x4fefff:0xc697ff,false);
+        }
+        public MapCodec<BushBlock> codec() { return (MapCodec)CODEC; }
+        protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+            return box(3,0,3,13,14,13);
+        }
+        protected void onPlace(BlockState s, Level l, BlockPos p, BlockState old, boolean moved) {
+            super.onPlace(s,l,p,old,moved);
+            if (!l.isClientSide()) l.scheduleTick(p,this,20);
+        }
+        protected void tick(BlockState s, ServerLevel l, BlockPos p, RandomSource random) {
+            l.scheduleTick(p,this,20);
+            if (l.hasNeighborSignal(p)) return;
+            boolean generate = this == BuiltIn.BLOOM.get();
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                BlockPos q = p.relative(d);
+                if (!l.hasChunkAt(q) || !(l.getBlockEntity(q) instanceof ManaPool pool)) continue;
+                if (generate ? fuel(l,p,pool) : cleanse(l,p,pool)) {
+                    l.getBlockEntity(q).setChanged();
+                    l.sendParticles(FlowerDust.dust(generate?0x4fefff:0xc697ff,.8f),
+                        p.getX()+.5,p.getY()+.65,p.getZ()+.5,1,.15,.15,.15,.01);
+                    return;
+                }
             }
-         } else {
-            if (var3.is((Item)GLOVE.get()) && var1.getRandom().nextBoolean() && ManaItemHandler.instance().requestManaExact(var3, var1, 200, true)) {
-               var0.setVisCost(0.0F);
+        }
+        private boolean cleanse(ServerLevel l, BlockPos p, ManaPool pool) {
+            if (pool.getCurrentMana()<500) return false;
+            if (pool.getCurrentMana() >= 1000) {
+                for (BlockPos cursor : BlockPos.withinManhattan(p,4,2,4)) {
+                    if (cursor.distSqr(p)>16 || !l.hasChunkAt(cursor)) continue;
+                    var state = l.getBlockState(cursor);
+                    if (!(state.getBlock() instanceof ITaintBlock taint) || state.hasBlockEntity()) continue;
+                    var target = cursor.immutable();
+                    taint.decay(l,target,state);
+                    if (l.getBlockState(target) == state) continue;
+                    pool.receiveMana(-1000);
+                    l.sendParticles(ParticleTypes.HAPPY_VILLAGER, target.getX()+.5,
+                        target.getY()+1.1,target.getZ()+.5,8,.25,.1,.25,.03);
+                    return true;
+                }
             }
-         }
-      }
-   }
-
-   private static final class AuraTool extends Item {
-      private final boolean seed;
-
-      AuraTool(boolean var1) {
-         super(new Properties().stacksTo(var1 ? 16 : 1));
-         this.seed = var1;
-      }
-
-      public InteractionResultHolder<ItemStack> use(Level var1, Player var2, InteractionHand var3) {
-         ItemStack var4 = var2.getItemInHand(var3);
-         if (var1 instanceof ServerLevel var5) {
-            BlockPos var6 = var2.blockPosition();
-            if (this.seed) {
-               if (!AuraHelper.canAcceptVis(var5, var6, 5.0F)) {
-                  var2.displayClientMessage(Component.translatable("bt.aura.full"), true);
-                  return InteractionResultHolder.fail(var4);
-               }
-
-               if (!var2.isCreative() && !ManaItemHandler.instance().requestManaExact(var4, var2, 500, true)) {
-                  var2.displayClientMessage(Component.translatable("bt.aura.mana"), true);
-                  return InteractionResultHolder.fail(var4);
-               }
-
-               AuraHelper.addVis(var5, var6, 5.0F);
-               if (!var2.isCreative()) {
-                  var4.shrink(1);
-               }
-
-               var2.getCooldowns().addCooldown(this, 20);
-               var5.sendParticles(ParticleTypes.END_ROD, var2.getX(), var2.getY() + 1.0, var2.getZ(), 16, 0.5, 0.5, 0.5, 0.03);
-            }
-
-            var2.displayClientMessage(
-               Component.translatable(
-                  "bt.aura.reading",
-                  new Object[]{
-                     String.format(Locale.ROOT, "%.1f", AuraHelper.getVis(var5, var6)),
-                     AuraHelper.getAuraBase(var5, var6),
-                     String.format(Locale.ROOT, "%.1f", AuraHelper.getFlux(var5, var6))
-                  }
-               ),
-               true
-            );
-            return InteractionResultHolder.consume(var4);
-         } else {
-            return InteractionResultHolder.success(var4);
-         }
-      }
-   }
-
-   public static final class Bloom extends BushBlock {
-      static final MapCodec<Bridge.Bloom> CODEC = simpleCodec(Bridge.Bloom::new);
-
-      Bloom(net.minecraft.world.level.block.state.BlockBehaviour.Properties var1) {
-         super(var1);
-      }
-
-      public void animateTick(BlockState var1, Level var2, BlockPos var3, RandomSource var4) {
-         if (var4.nextBoolean()) {
-            FlowerDust.idle(var2, var3, var4, this == Bridge.BuiltIn.BLOOM.get() ? 5238783 : 13015039, false);
-         }
-      }
-
-      protected MapCodec<Bridge.Bloom> codec() {
-         return CODEC;
-      }
-
-      protected VoxelShape getShape(BlockState var1, BlockGetter var2, BlockPos var3, CollisionContext var4) {
-         return box(3.0, 0.0, 3.0, 13.0, 14.0, 13.0);
-      }
-
-      protected void onPlace(BlockState var1, Level var2, BlockPos var3, BlockState var4, boolean var5) {
-         super.onPlace(var1, var2, var3, var4, var5);
-         if (!var2.isClientSide) {
-            var2.scheduleTick(var3, this, 20);
-         }
-      }
-
-      protected void tick(BlockState var1, ServerLevel var2, BlockPos var3, RandomSource var4) {
-         var2.scheduleTick(var3, this, 20);
-         if (!var2.hasNeighborSignal(var3)) {
-            boolean var5 = this == Bridge.BuiltIn.BLOOM.get();
-
-            for (Direction var7 : Plane.HORIZONTAL) {
-               BlockPos var8 = var3.relative(var7);
-               if (var2.hasChunkAt(var8)
-                  && var2.getBlockEntity(var8) instanceof ManaPool var9
-                  && (var5 ? this.fuel(var2, var3, var9) : this.cleanse(var2, var3, var9))) {
-                  var2.getBlockEntity(var8).setChanged();
-                  var2.sendParticles(
-                     FlowerDust.dust(var5 ? 5238783 : 13015039, 0.8F), var3.getX() + 0.5, var3.getY() + 0.65, var3.getZ() + 0.5, 1, 0.15, 0.15, 0.15, 0.01
-                  );
-                  return;
-               }
-            }
-         }
-      }
-
-      private boolean cleanse(ServerLevel var1, BlockPos var2, ManaPool var3) {
-         if (var3.getCurrentMana() < 500) {
-            return false;
-         } else {
-            if (var3.getCurrentMana() >= 1000) {
-               for (BlockPos var5 : BlockPos.withinManhattan(var2, 4, 2, 4)) {
-                  if (!(var5.distSqr(var2) > 16.0) && var1.hasChunkAt(var5)) {
-                     BlockState var6 = var1.getBlockState(var5);
-                     if (var6.getBlock() instanceof ITaintBlock var7 && !var6.hasBlockEntity()) {
-                        BlockPos var9 = var5.immutable();
-                        var7.decay(var1, var9, var6);
-                        if (var1.getBlockState(var9) != var6) {
-                           var3.receiveMana(-1000);
-                           var1.sendParticles(ParticleTypes.HAPPY_VILLAGER, var9.getX() + 0.5, var9.getY() + 1.1, var9.getZ() + 0.5, 8, 0.25, 0.1, 0.25, 0.03);
-                           return true;
-                        }
-                     }
-                  }
-               }
-            }
-
-            if (AuraHelper.drainFlux(var1, var2, 1.0F, true) < 1.0F) {
-               return false;
-            } else if (AuraHelper.drainFlux(var1, var2, 1.0F, false) <= 0.0F) {
-               return false;
-            } else {
-               var3.receiveMana(-500);
-               return true;
-            }
-         }
-      }
-
-      private boolean fuel(ServerLevel var1, BlockPos var2, ManaPool var3) {
-         if (var3.isFull()) {
-            return false;
-         } else {
-            for (ItemEntity var5 : var1.getEntitiesOfClass(ItemEntity.class, new AABB(var2).inflate(0.5))) {
-               ItemStack var6 = var5.getItem();
-               if (var6.is((Item)Bridge.ESSENCE.get()) && var3.getMaxMana() - var3.getCurrentMana() >= 2000) {
-                  if (var6.getCount() == 1) {
-                     var5.discard();
-                  } else {
-                     var5.setItem(var6.copyWithCount(var6.getCount() - 1));
-                  }
-
-                  var3.receiveMana(2000);
-                  return true;
-               }
-
-               if (var6.getItem() instanceof PhialItem) {
-                  long var7 = 0L;
-
-                  for (AspectInstance var10 : ComponentEssentia.phial(var6).getAspects().entries()) {
-                     String var11 = var10.aspect().unwrapKey().map(var0 -> var0.location().getPath()).orElse("");
-                     long var10001 = Math.max(0, var10.amount());
-
-                     var7 += var10001 * switch (var11) {
+            if (AuraHelper.drainFlux(l,p,1,true)<1) return false;
+            if (AuraHelper.drainFlux(l,p,1,false)<=0) return false;
+            pool.receiveMana(-500);
+            return true;
+        }
+        private boolean fuel(ServerLevel l, BlockPos p, ManaPool pool) {
+            if (pool.isFull()) return false;
+            for (var entity : l.getEntitiesOfClass(ItemEntity.class,new AABB(p).inflate(.5))) {
+                var stack = entity.getItem();
+                if (stack.is(ESSENCE.get()) && pool.getMaxMana()-pool.getCurrentMana()>=2000) {
+                    if (stack.getCount()==1) entity.discard();
+                    else entity.setItem(stack.copyWithCount(stack.getCount()-1));
+                    pool.receiveMana(2000);
+                    return true;
+                }
+                if (!(stack.getItem() instanceof PhialItem)) continue;
+                long mana = 0;
+                for (var entry : ComponentEssentia.phial(stack).getAspects().entries()) {
+                    String key = entry.aspect().unwrapKey().map(k -> k.identifier().getPath()).orElse("");
+                    mana += (long)Math.max(0,entry.amount()) * switch(key) {
                         case "ignis" -> 150;
                         case "aer" -> 100;
                         default -> 75;
-                     };
-                  }
-
-                  if (var7 > 0L && var7 <= var3.getMaxMana() - var3.getCurrentMana()) {
-                     ItemStack var14 = new ItemStack(var6.getItem());
-                     if (var6.getCount() == 1) {
-                        var5.setItem(var14);
-                     } else {
-                        var5.setItem(var6.copyWithCount(var6.getCount() - 1));
-                        Block.popResource(var1, var2, var14);
-                     }
-
-                     var3.receiveMana((int)var7);
-                     return true;
-                  }
-               }
+                    };
+                }
+                if (mana<=0 || mana>pool.getMaxMana()-pool.getCurrentMana()) continue;
+                var empty = new ItemStack(stack.getItem());
+                if (stack.getCount()==1) entity.setItem(empty);
+                else {
+                    entity.setItem(stack.copyWithCount(stack.getCount()-1));
+                    Block.popResource(l,p,empty);
+                }
+                pool.receiveMana((int)mana);
+                return true;
             }
-
             return false;
-         }
-      }
-   }
-
-   private static class BuiltIn {
-      static final Supplier<Block> BLOOM = () -> (Block)BuiltInRegistries.BLOCK
-         .get(ResourceLocation.fromNamespaceAndPath("botanic_thaumaturge", "aspectbloom"));
-   }
-
-   @EventBusSubscriber(
-      modid = "botanic_thaumaturge",
-      value = {Dist.CLIENT}
-   )
-   public static final class CompassColors {
-      @SubscribeEvent
-      public static void register(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item var0) {
-         var0.register((var0x, var1) -> var1 == 0 ? -26257 : -1, new ItemLike[]{(ItemLike)Architecture.INGOT.get()});
-         var0.register((var0x, var1) -> var1 == 0 ? -36029 : -1, new ItemLike[]{(ItemLike)Architecture.NUGGET.get()});
-         var0.register((var0x, var1) -> var1 == 0 ? -8261132 : -1, new ItemLike[]{(ItemLike)Bridge.COMPASS.get()});
-      }
-   }
-
-   static final class Fusion extends ShapelessRecipe {
-      Fusion(ShapelessRecipe var1) {
-         super(var1.getGroup(), var1.category(), var1.getResultItem(null), var1.getIngredients());
-      }
-
-      public RecipeSerializer<?> getSerializer() {
-         return Bridge.FUSION.get();
-      }
-
-      public boolean matches(CraftingInput var1, Level var2) {
-         if (!super.matches(var1, var2)) {
-            return false;
-         } else {
-            for (int var3 = 0; var3 < var1.size(); var3++) {
-               ItemStack var4 = var1.getItem(var3);
-               if (var4.getItem() instanceof ItemWand var5 && !var5.socketedFocus(var4).isEmpty()) {
-                  return false;
-               }
-            }
-
-            return true;
-         }
-      }
-
-      public ItemStack assemble(CraftingInput var1, Provider var2) {
-         ItemStack var3 = super.assemble(var1, var2);
-         int var4 = WandVisHelper.getMaxVis(var3);
-         WandVis var5 = WandVis.EMPTY;
-
-         for (int var6 = 0; var6 < var1.size(); var6++) {
-            ItemStack var7 = var1.getItem(var6);
-            if (var7.getItem() instanceof ItemWand) {
-               for (Entry var9 : WandVisHelper.getAllVis(var7).centivis().entrySet()) {
-                  ResourceKey var10 = (ResourceKey)var9.getKey();
-                  var5 = var5.with(var10, (int)Math.min((long)var4, (long)var5.amount(var10) + ((Integer)var9.getValue()).intValue()));
-               }
-            }
-         }
-
-         WandVisHelper.setAllVis(var3, var5);
-         return var3;
-      }
-   }
-
-   static final class FusionSerializer implements RecipeSerializer<Bridge.Fusion> {
-      private final Serializer base = new Serializer();
-
-      public MapCodec<Bridge.Fusion> codec() {
-         return this.base.codec().xmap(Bridge.Fusion::new, var0 -> var0);
-      }
-
-      public StreamCodec<RegistryFriendlyByteBuf, Bridge.Fusion> streamCodec() {
-         return this.base.streamCodec().map(Bridge.Fusion::new, var0 -> var0);
-      }
-   }
+        }
+    }
+    private static class BuiltIn {
+        static final java.util.function.Supplier<Block> BLOOM = () ->
+            net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath(ID,"aspectbloom"));
+    }
 }
+
+
+
+
+
+
+
+
+
+

@@ -1,175 +1,98 @@
 package dev.bt;
+import net.minecraft.world.level.gamerules.GameRules;
 
-import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.Difficulty;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.EntityType.Builder;
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.*;
+import net.minecraft.world.*;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Item.Properties;
-import net.minecraft.world.level.GameRules;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.*;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.DeferredSpawnEggItem;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.common.*;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent.Post;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
+import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 
 enum Spirits {
-   FAIRY("flower_fairy", 10, 0.45F, 0.68F, 7452512, 16745919),
-   STAG("astral_deer", 36, 1.15F, 1.92F, 2433619, 8973567),
-   DRAKE("mana_dragon", 26, 0.8F, 0.86F, 1202295, 6750169),
-   MITE("flux_parasite", 24, 1.1F, 0.68F, 3744576, 13587455),
-   EYE("void_watcher", 52, 0.95F, 1.55F, 1381159, 14782463);
-
-   final String id;
-   final int hp;
-   final int base;
-   final int spot;
-   final float w;
-   final float h;
-   DeferredHolder<EntityType<?>, ? extends EntityType<? extends Mob>> type;
-   static final Holder<MobEffect> LOCK = Fauna.EFFECTS.register("vis_lock", () -> new MobEffect(MobEffectCategory.HARMFUL, 9197269) {});
-   static final DeferredItem<Item> ANTLER = Bridge.ITEMS.registerSimpleItem("astral_antler");
-   static final DeferredItem<Item> FLUX = Bridge.ITEMS.registerSimpleItem("concentrated_flux");
-   static final DeferredItem<Item> ORB = Bridge.ITEMS.registerSimpleItem("void_eye");
-
-   private Spirits(String nullxx, int nullxxx, float nullxxxx, float nullxxxxx, int nullxxxxxx, int nullxxxxxxx) {
-      this.id = nullxx;
-      this.hp = nullxxx;
-      this.w = nullxxxx;
-      this.h = nullxxxxx;
-      this.base = nullxxxxxx;
-      this.spot = nullxxxxxxx;
-   }
-
-   boolean hostile() {
-      return this == MITE || this == EYE;
-   }
-
-   static void register(IEventBus var0) {
-      for (Spirits var4 : values()) {
-         var4.type = Fauna.TYPES
-            .register(
-               var4.id,
-               () -> (var4.hostile()
-                     ? Builder.<Menace>of((var1, var2) -> new Menace(var1, var2, var4), MobCategory.MONSTER)
-                     : Builder.<Familiar>of((var1, var2) -> new Familiar(var1, var2, var4), MobCategory.CREATURE))
-                  .sized(var4.w, var4.h)
-                  .clientTrackingRange(9)
-                  .build("botanic_thaumaturge:" + var4.id)
-            );
-         Bridge.ITEMS.register(var4.id + "_spawn_egg", () -> new DeferredSpawnEggItem(var4.type, var4.base, var4.spot, new Properties()));
-      }
-
-      var0.addListener(Spirits::attributes);
-      NeoForge.EVENT_BUS.addListener(Spirits::attempt);
-      NeoForge.EVENT_BUS.addListener(VisLock::tick);
-   }
-
-   static void attributes(EntityAttributeCreationEvent var0) {
-      for (Spirits var4 : values()) {
-         var0.put(
-            (EntityType)var4.type.get(),
-            Mob.createMobAttributes()
-               .add(Attributes.MAX_HEALTH, var4.hp)
-               .add(Attributes.MOVEMENT_SPEED, var4 == STAG ? 0.31 : 0.28)
-               .add(Attributes.FLYING_SPEED, 0.36)
-               .add(Attributes.FOLLOW_RANGE, 24.0)
-               .add(Attributes.ATTACK_DAMAGE, var4 == EYE ? 6.0 : 4.0)
-               .add(Attributes.STEP_HEIGHT, var4 == STAG ? 1.1 : 0.6)
-               .build()
-         );
-      }
-   }
-
-   static void attempt(Post var0) {
-      if (var0.getEntity() instanceof ServerPlayer var1 && !var1.isSpectator() && var1.isAlive()) {
-         ServerLevel var6 = var1.serverLevel();
-         if ((var6.getGameTime() + var1.getId()) % 1200L == 600L && var6.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) {
-            int var3 = var6.random.nextInt(1000);
-            BlockPos var4 = var1.blockPosition();
-            if (var3 < 50 && var6.isNight() && var6.dimension() == Level.OVERWORLD) {
-               BlockPos var7 = Fauna.willow(var6, var4);
-               if (var7 != null) {
-                  STAG.spawn(var6, var7);
-               }
-            } else if (var3 >= 50 && var3 < 80) {
-               BlockPos var5 = Fauna.pool(var6, var4, 24, true);
-               if (var5 != null) {
-                  DRAKE.spawn(var6, var5);
-               }
-            } else if (!var1.isCreative() && var6.getDifficulty() != Difficulty.PEACEFUL) {
-               if (var3 >= 80 && var3 < 100 && AuraHelper.getFlux(var6, var4) >= 80.0F) {
-                  MITE.spawn(var6, var4);
-               }
-
-               if (var3 >= 100 && var3 < 115 && var6.dimension() == Level.END) {
-                  EYE.spawn(var6, var4);
-               }
+    FAIRY("flower_fairy",10,.45f,.68f,0x71b760,0xff85bf),
+    STAG("astral_deer",36,1.15f,1.92f,0x252253,0x88ecff),
+    DRAKE("mana_dragon",26,.8f,.86f,0x125877,0x66ffd9),
+    MITE("flux_parasite",24,1.1f,.68f,0x392340,0xcf53ff),
+    EYE("void_watcher",52,.95f,1.55f,0x151327,0xe18fff);
+    final String id;
+    final int hp,base,spot;
+    final float w,h;
+    DeferredHolder<EntityType<?>,? extends EntityType<? extends Mob>> type;
+    Spirits(String id,int hp,float w,float h,int base,int spot){
+        this.id=id;this.hp=hp;this.w=w;this.h=h;this.base=base;this.spot=spot;
+    }
+    boolean hostile(){return this==MITE||this==EYE;}
+    static final Holder<MobEffect> LOCK=Fauna.EFFECTS.register("vis_lock",()->new MobEffect(MobEffectCategory.HARMFUL,0x8c56d5){});
+    static final net.neoforged.neoforge.registries.DeferredItem<Item> ANTLER=Bridge.ITEMS.registerSimpleItem("astral_antler"),
+        FLUX=Bridge.ITEMS.registerSimpleItem("concentrated_flux"), ORB=Bridge.ITEMS.registerSimpleItem("void_eye");
+    static void register(IEventBus bus){
+        for(var f:values()){
+            f.type=Fauna.TYPES.register(f.id,()->(f.hostile()?EntityType.Builder.<Menace>of((type,l)->new Menace(type,l,f),MobCategory.MONSTER):EntityType.Builder.<Familiar>of((type,l)->new Familiar(type,l,f),MobCategory.CREATURE)).sized(f.w,f.h).clientTrackingRange(9).build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE,net.minecraft.resources.Identifier.fromNamespaceAndPath(Bridge.ID,f.id))));
+            Bridge.ITEMS.registerItem(f.id+"_spawn_egg",pr->new net.minecraft.world.item.SpawnEggItem(pr.spawnEgg(f.type.get())));
+        }
+        bus.addListener(Spirits::attributes);
+        NeoForge.EVENT_BUS.addListener(Spirits::attempt);
+        NeoForge.EVENT_BUS.addListener(VisLock::tick);
+    }
+    static void attributes(EntityAttributeCreationEvent e){
+        for(var f:values())e.put(f.type.get(),Mob.createMobAttributes().add(Attributes.MAX_HEALTH,f.hp)
+            .add(Attributes.MOVEMENT_SPEED,f==STAG?.31:.28).add(Attributes.FLYING_SPEED,.36)
+            .add(Attributes.FOLLOW_RANGE,24).add(Attributes.ATTACK_DAMAGE,f==EYE?6:4)
+            .add(Attributes.STEP_HEIGHT,f==STAG?1.1:.6).build());
+    }
+    static void attempt(PlayerTickEvent.Post event){
+        if(!(event.getEntity() instanceof ServerPlayer p)||p.isSpectator()||!p.isAlive())return;
+        var l=p.level();
+        if((l.getGameTime()+p.getId())%1200!=600||!l.getGameRules().get(GameRules.SPAWN_MOBS))return;
+        int n=l.getRandom().nextInt(1000);
+        var at=p.blockPosition();
+        if(n<50&&MagicRules.night(l.getOverworldClockTime())&&l.dimension()==Level.OVERWORLD){
+            var q=Fauna.willow(l,at);if(q!=null)STAG.spawn(l,q);
+        }else if(n>=50&&n<80){
+            var q=Fauna.pool(l,at,24,true);if(q!=null)DRAKE.spawn(l,q);
+        }else if(!p.isCreative()&&l.getDifficulty()!=Difficulty.PEACEFUL){
+            if(n>=80&&n<100&&AuraHelper.getFlux(l,at)>=80)MITE.spawn(l,at);
+            if(n>=100&&n<115&&l.dimension()==Level.END)EYE.spawn(l,at);
+        }
+    }
+    void spawn(ServerLevel l,BlockPos origin){
+        if(!l.getGameRules().get(GameRules.SPAWN_MOBS)
+            ||!l.getEntitiesOfClass(Mob.class,new AABB(origin).inflate(hostile()?64:32),m->m.getType()==type.get()).isEmpty())return;
+        for(int i=0;i<14;i++){
+            double a=l.getRandom().nextDouble()*6.283185;
+            int r=hostile()?17+l.getRandom().nextInt(9):2+l.getRandom().nextInt(5);
+            var col=origin.offset((int)Math.round(r*Math.sin(a)),0,(int)Math.round(r*Math.cos(a)));
+            if(!l.hasChunkAt(col)||!l.getWorldBorder().isWithinBounds(col))continue;
+            for(int y=4;y>=-4;y--){
+                var q=col.above(y);
+                if(!l.isEmptyBlock(q)||!l.getBlockState(q.below()).isFaceSturdy(l,q.below(),Direction.UP))continue;
+                if(this==MITE&&AuraHelper.getFlux(l,q)<80)continue;
+                if(l.hasNearbyAlivePlayer(q.getX()+.5,q.getY(),q.getZ()+.5,hostile()?16:1))continue;
+                var m=type.get().create(l,net.minecraft.world.entity.EntitySpawnReason.EVENT);if(m==null)return;
+                m.snapTo(q.getX()+.5,q.getY(),q.getZ()+.5,l.getRandom().nextFloat()*360,0);
+                if(!l.noCollision(m)||l.containsAnyLiquid(m.getBoundingBox())||!m.checkSpawnObstruction(l))continue;
+                net.neoforged.neoforge.event.EventHooks.finalizeMobSpawn(m,l,l.getCurrentDifficultyAt(q),EntitySpawnReason.NATURAL,null);
+                if(!m.isSpawnCancelled())l.addFreshEntity(m);
+                return;
             }
-         }
-      }
-   }
-
-   void spawn(ServerLevel var1, BlockPos var2) {
-      if (var1.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)
-         && var1.getEntitiesOfClass(Mob.class, new AABB(var2).inflate(this.hostile() ? 64.0 : 32.0), var1x -> var1x.getType() == this.type.get()).isEmpty()) {
-         for (int var3 = 0; var3 < 14; var3++) {
-            double var4 = var1.random.nextDouble() * 6.283185;
-            int var6 = this.hostile() ? 17 + var1.random.nextInt(9) : 2 + var1.random.nextInt(5);
-            BlockPos var7 = var2.offset((int)Math.round(var6 * Math.sin(var4)), 0, (int)Math.round(var6 * Math.cos(var4)));
-            if (var1.hasChunkAt(var7) && var1.getWorldBorder().isWithinBounds(var7)) {
-               for (int var8 = 4; var8 >= -4; var8--) {
-                  BlockPos var9 = var7.above(var8);
-                  if (var1.isEmptyBlock(var9)
-                     && var1.getBlockState(var9.below()).isFaceSturdy(var1, var9.below(), Direction.UP)
-                     && (this != MITE || !(AuraHelper.getFlux(var1, var9) < 80.0F))
-                     && !var1.hasNearbyAlivePlayer(var9.getX() + 0.5, var9.getY(), var9.getZ() + 0.5, this.hostile() ? 16.0 : 1.0)) {
-                     Mob var10 = (Mob)((EntityType)this.type.get()).create(var1);
-                     if (var10 == null) {
-                        return;
-                     }
-
-                     var10.moveTo(var9.getX() + 0.5, var9.getY(), var9.getZ() + 0.5, var1.random.nextFloat() * 360.0F, 0.0F);
-                     if (var1.noCollision(var10) && !var1.containsAnyLiquid(var10.getBoundingBox()) && var10.checkSpawnObstruction(var1)) {
-                        EventHooks.finalizeMobSpawn(var10, var1, var1.getCurrentDifficultyAt(var9), MobSpawnType.NATURAL, null);
-                        if (!var10.isSpawnCancelled()) {
-                           var1.addFreshEntity(var10);
-                        }
-
-                        return;
-                     }
-                  }
-               }
-            }
-         }
-      }
-   }
-
-   static void garden(ServerLevel var0, BlockPos var1) {
-      if (var0.random.nextInt(100) == 0 && var0.hasNearbyAlivePlayer(var1.getX(), var1.getY(), var1.getZ(), 32.0)) {
-         if (Greenhouse.multiplier(var0, var1, var1) > 1) {
-            FAIRY.spawn(var0, var1);
-         }
-      }
-   }
-
-   static boolean blessing(Level var0, BlockPos var1) {
-      return !var0.getEntitiesOfClass(Familiar.class, new AABB(var1).inflate(6.0), var0x -> var0x.kind == FAIRY && var0x.isTame() && var0x.isAlive()).isEmpty();
-   }
+        }
+    }
+    static void garden(ServerLevel l,BlockPos p){
+        if(l.getRandom().nextInt(100)!=0||!l.hasNearbyAlivePlayer(p.getX(),p.getY(),p.getZ(),32))return;
+        if(Greenhouse.multiplier(l,p,p)>1)FAIRY.spawn(l,p);
+    }
+    static boolean blessing(Level l,BlockPos p){
+        return !l.getEntitiesOfClass(Familiar.class,new AABB(p).inflate(6),m->m.kind==FAIRY&&m.isTame()&&m.isAlive()).isEmpty();
+    }
 }

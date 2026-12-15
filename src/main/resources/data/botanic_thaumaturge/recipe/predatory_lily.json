@@ -1,28 +1,14 @@
 {
   "type": "botania:petal_apothecary",
   "ingredients": [
-    {
-      "item": "botanic_thaumaturge:predator_seed"
-    },
-    {
-      "item": "botanic_thaumaturge:blood_petal"
-    },
-    {
-      "item": "botanic_thaumaturge:blood_petal"
-    },
-    {
-      "tag": "botania:petals/red"
-    },
-    {
-      "tag": "botania:petals/red"
-    },
-    {
-      "tag": "botania:petals/black"
-    }
+    "botanic_thaumaturge:predator_seed",
+    "botanic_thaumaturge:blood_petal",
+    "botanic_thaumaturge:blood_petal",
+    "#botania:petals/red",
+    "#botania:petals/red",
+    "#botania:petals/black"
   ],
-  "reagent": {
-    "tag": "botania:seed_apothecary_reagent"
-  },
+  "reagent": "#botania:seed_apothecary_reagent",
   "output": {
     "id": "botanic_thaumaturge:predatory_lily",
     "count": 1

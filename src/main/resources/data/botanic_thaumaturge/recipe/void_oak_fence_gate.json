@@ -6,12 +6,8 @@
     "SPS"
   ],
   "key": {
-    "S": {
-      "item": "minecraft:stick"
-    },
-    "P": {
-      "item": "botanic_thaumaturge:void_oak_planks"
-    }
+    "S": "minecraft:stick",
+    "P": "botanic_thaumaturge:void_oak_planks"
   },
   "result": {
     "id": "botanic_thaumaturge:void_oak_fence_gate",

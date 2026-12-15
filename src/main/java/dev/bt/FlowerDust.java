@@ -8,57 +8,45 @@ import net.minecraft.world.level.Level;
 import org.joml.Vector3f;
 
 final class FlowerDust {
-   static int palette(ManaBloom.Kind var0, boolean var1) {
-      return switch (var0) {
-         case BLOOD -> var1 ? 16737392 : 12984901;
-         case XP -> var1 ? 15531894 : 10216240;
-         case BOTH -> var1 ? 13103948 : 15546971;
-         case VIS -> var1 ? 5828351 : 12015356;
-         case ESSENTIA -> var1 ? 16749140 : 13854969;
-         case FLUX -> var1 ? 12053543 : 10046184;
-         case CHRONO -> var1 ? 16762160 : 16286742;
-         case MOON -> var1 ? 15005439 : 9484031;
-         case VOID -> var1 ? 14890414 : 9455566;
-         case REVIVAL -> var1 ? 16759926 : 16741275;
-         case STAR -> var1 ? 16774847 : 16763976;
-         case ICE -> var1 ? 15728639 : 9035775;
-         case PURE -> var1 ? 10906111 : 15593471;
-         case RED -> var1 ? 16720196 : 4395564;
-         case LILY -> var1 ? 12448838 : 16760097;
-         case HEART -> var1 ? 16749245 : 2152594;
-         case ECLIPSE -> var1 ? 16765534 : 3490717;
-         case ROSE -> var1 ? 6678015 : 15822253;
-         case ANCIENT -> var1 ? 4325343 : 11038975;
-         case PREDATOR -> var1 ? 16726111 : 10174583;
-         case SNOW -> var1 ? 16056319 : 8577023;
-      };
-   }
-
-   static DustParticleOptions dust(int var0, float var1) {
-      return new DustParticleOptions(new Vector3f((var0 >> 16) / 255.0F, (var0 >> 8 & 0xFF) / 255.0F, (var0 & 0xFF) / 255.0F), var1);
-   }
-
-   static void idle(Level var0, BlockPos var1, RandomSource var2, int var3, boolean var4) {
-      boolean var5 = var0.getBlockState(var1).getBlock() instanceof ManaBloom.Plant var6
-         && (var6.kind == ManaBloom.Kind.LILY || var6.kind == ManaBloom.Kind.ANCIENT || var6.kind == ManaBloom.Kind.ECLIPSE);
-      double var10 = var5 ? var0.getGameTime() * 0.068 : var2.nextDouble() * 2.0 * Math.PI;
-      double var8 = var5 ? 0.32 : 0.12 + 0.21 * var2.nextDouble();
-      var0.addParticle(
-         dust(var3, var4 ? 0.78F : 0.66F),
-         var1.getX() + 0.5 + var8 * Math.cos(var10),
-         var1.getY() + (var5 ? 0.75 : 0.42 + 0.48 * var2.nextDouble()),
-         var1.getZ() + 0.5 + var8 * Math.sin(var10),
-         0.0,
-         0.022,
-         0.0
-      );
-   }
-
-   static void active(ServerLevel var0, BlockPos var1) {
-      if (var0.getBlockState(var1).getBlock() instanceof ManaBloom.Plant var2) {
-         var0.sendParticles(
-            dust(palette(var2.kind, var0.random.nextBoolean()), 0.8F), var1.getX() + 0.5, var1.getY() + 0.72, var1.getZ() + 0.5, 1, 0.14, 0.12, 0.14, 0.012
-         );
-      }
-   }
+    static int palette(ManaBloom.Kind kind,boolean second) {
+        return switch(kind) {
+            case BLOOD -> second?0xff6470:0xc62245;
+            case XP -> second?0xecff76:0x9be330;
+            case BOTH -> second?0xc7f34c:0xed3a5b;
+            case VIS -> second?0x58eeff:0xb756fc;
+            case ESSENTIA -> second?0xff9254:0xd368f9;
+            case FLUX -> second?0xb7ec27:0x994ae8;
+            case CHRONO -> second?0xffc530:0xf88416;
+            case MOON -> second?0xe4f6ff:0x90b6ff;
+            case VOID -> second?0xe335ae:0x9047ce;
+            case REVIVAL -> second?0xffbc76:0xff739b;
+            case STAR -> second?0xfff6bf:0xffcc48;
+            case ICE -> second?0xefffff:0x89dfff;
+            case PURE -> second?0xa669ff:0xedefff;
+            case RED -> second?0xff2144:0x43122c;
+            case LILY -> second?0xbdf446:0xffbd21;
+            case HEART -> second?0xff92bd:0x20d892;
+            case ECLIPSE -> second?0xffd25e:0x35439d;
+            case ROSE -> second?0x65e5ff:0xf16dad;
+            case ANCIENT -> second?0x41ffdf:0xa870ff;
+            case PREDATOR -> second?0xff385f:0x9b4077;
+            case SNOW -> second?0xf4ffff:0x82dfff;
+        };
+    }
+    static DustParticleOptions dust(int rgb,float size) {
+        return new DustParticleOptions(rgb,size);
+    }
+    static void idle(Level l,BlockPos p,RandomSource random,int rgb,boolean large) {
+        boolean orbit=l.getBlockState(p).getBlock() instanceof ManaBloom.Plant f && (f.kind==ManaBloom.Kind.LILY || f.kind==ManaBloom.Kind.ANCIENT || f.kind==ManaBloom.Kind.ECLIPSE);
+        double angle=orbit?l.getGameTime()*.068:random.nextDouble()*2*Math.PI;
+        double radius=orbit?.32:.12+.21*random.nextDouble();
+        l.addParticle(dust(rgb,large?.78f:.66f),p.getX()+.5+radius*Math.cos(angle),
+            p.getY()+(orbit?.75:.42+.48*random.nextDouble()),p.getZ()+.5+radius*Math.sin(angle),0,.022,0);
+    }
+    static void active(ServerLevel l,BlockPos p) {
+        if(l.getBlockState(p).getBlock() instanceof ManaBloom.Plant plant)
+            l.sendParticles(dust(palette(plant.kind,l.getRandom().nextBoolean()),.8f),
+                p.getX()+.5,p.getY()+.72,p.getZ()+.5,1,.14,.12,.14,.012);
+    }
 }
+

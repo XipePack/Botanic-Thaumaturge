@@ -6,18 +6,10 @@
     "IMI"
   ],
   "key": {
-    "I": {
-      "item": "botanic_thaumaturge:noctalium_ingot"
-    },
-    "M": {
-      "item": "botania:mana_pearl"
-    },
-    "B": {
-      "item": "botanic_thaumaturge:balance_tree_branch"
-    },
-    "S": {
-      "item": "botania:mana_spreader"
-    }
+    "I": "botanic_thaumaturge:noctalium_ingot",
+    "M": "botania:mana_pearl",
+    "B": "botanic_thaumaturge:balance_tree_branch",
+    "S": "botania:mana_spreader"
   },
   "result": {
     "id": "botanic_thaumaturge:noctalium_spreader",

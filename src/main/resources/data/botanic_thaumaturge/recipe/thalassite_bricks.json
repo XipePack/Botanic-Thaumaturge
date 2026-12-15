@@ -7,12 +7,8 @@
     "BBB"
   ],
   "key": {
-    "B": {
-      "item": "minecraft:stone_bricks"
-    },
-    "N": {
-      "item": "botanic_thaumaturge:thalassite_nugget"
-    }
+    "B": "minecraft:stone_bricks",
+    "N": "botanic_thaumaturge:thalassite_nugget"
   },
   "result": {
     "id": "botanic_thaumaturge:thalassite_bricks",

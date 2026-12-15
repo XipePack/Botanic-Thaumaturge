@@ -5,9 +5,7 @@
     "L"
   ],
   "key": {
-    "L": {
-      "item": "botanic_thaumaturge:void_oak_log"
-    }
+    "L": "botanic_thaumaturge:void_oak_log"
   },
   "result": {
     "id": "botanic_thaumaturge:void_oak_branch",

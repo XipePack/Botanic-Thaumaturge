@@ -4,3 +4,10 @@ libs/
 run/
 .idea/
 *.iml
+
+*.class
+*.jar
+compiled/
+checked/
+__pycache__/
+*.log

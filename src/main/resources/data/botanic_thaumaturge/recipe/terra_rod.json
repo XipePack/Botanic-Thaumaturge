@@ -30,22 +30,12 @@
       "aspect": "thaumaturge:praecantatio"
     }
   ],
-  "catalyst": {
-    "tag": "thaumaturge:silverwood_logs"
-  },
+  "catalyst": "#thaumaturge:silverwood_logs",
   "components": [
-    {
-      "item": "thaumaturge:salis_mundus"
-    },
-    {
-      "item": "botania:terrasteel_ingot"
-    },
-    {
-      "item": "botania:mana_diamond"
-    },
-    {
-      "item": "botania:terrasteel_ingot"
-    }
+    "thaumaturge:salis_mundus",
+    "botania:terrasteel_ingot",
+    "botania:mana_diamond",
+    "botania:terrasteel_ingot"
   ],
   "instability": 5,
   "research": {

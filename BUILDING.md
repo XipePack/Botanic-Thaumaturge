@@ -1,13 +1,27 @@
-# Build 0.17.0
+# Botanic Thaumaturge 0.17.0 for Minecraft 26.1.2
 
-Use JDK 21. Place the following NeoForge 1.21.1 mod JARs in a local `libs/` folder. These dependencies are excluded from Git and from the output JAR.
+Experimental NeoForge port, Java 25. This build has not been tested inside Minecraft.
+Resources were migrated from 0.17.0. The source combines the local development tree with reconstructed renderer and relay code from that JAR.
 
-- Botania Revived 3.0.3
-- Thaumaturge 1.1.1
-- Curios 9.6.1
-- Jade 15.10.6
-- JEI 19.76.1.482
+## Local build on Windows
+Use Prism Launcher with Minecraft 26.1.2 and NeoForge 26.1.2.130 already installed and launched. The scripts use the Prism java-runtime-epsilon JDK 25 and the library cache under %APPDATA%/PrismLauncher. Python 3.11 or newer is required.
+Place the following five NeoForge JARs in libs/ (not redistributed):
+- Botania Revived 3.0.6
+- Thaumaturge 1.1.0
+- Curios 15.0.1
+- Jade 26.1.12
+- JEI 29.54.0.123
 
-Jade and JEI provide compile-time APIs for optional integrations. Keep unrelated mods out of this directory.
+From a clean source directory run these commands in PowerShell.
 
-Run `./gradlew clean build` on Linux or macOS, or `.\gradlew.bat clean build` in Windows PowerShell. Gradle downloads the NeoForge toolchain on first use. Check `build/libs/` for the output. Test with a new world before using existing saves.
+```powershell
+$jdk = "$env:APPDATA/PrismLauncher/java/java-runtime-epsilon/bin"
+& "$jdk/javac.exe" CompilePort.java CompileTests.java CheckClasses.java
+python package.py
+python check.py
+```
+
+For gameplay also install the dependencies of those mods, including Patchouli 26.1-94, Lithostitched 1.8.1 and Mezz Config 0.7.4 for JEI.
+Test in a new world. Do not mix the 1.21.1 and 26.1.2 editions in one instance.
+
+The JAR is written to the project root. Use a fresh checkout for a clean build.

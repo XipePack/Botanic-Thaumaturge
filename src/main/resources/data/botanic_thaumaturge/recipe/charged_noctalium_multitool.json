@@ -1,1 +1,13 @@
-{"type":"minecraft:crafting_shapeless","ingredients":[{"item":"botanic_thaumaturge:charged_noctalium_pickaxe"},{"item":"botanic_thaumaturge:charged_noctalium_shovel"},{"item":"botanic_thaumaturge:charged_noctalium_axe"},{"item":"botanic_thaumaturge:charged_noctalium_sword"}],"result":{"id":"botanic_thaumaturge:charged_noctalium_multitool","count":1}}
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "botanic_thaumaturge:charged_noctalium_pickaxe",
+    "botanic_thaumaturge:charged_noctalium_shovel",
+    "botanic_thaumaturge:charged_noctalium_axe",
+    "botanic_thaumaturge:charged_noctalium_sword"
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:charged_noctalium_multitool",
+    "count": 1
+  }
+}

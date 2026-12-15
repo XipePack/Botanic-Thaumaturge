@@ -1,21 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "botanic_thaumaturge:essentia"
-    },
-    {
-      "item": "minecraft:fermented_spider_eye"
-    },
-    {
-      "item": "botania:mana_powder"
-    },
-    {
-      "item": "botania:lime_petal"
-    },
-    {
-      "item": "botania:lime_petal"
-    }
+    "botanic_thaumaturge:essentia",
+    "minecraft:fermented_spider_eye",
+    "botania:mana_powder",
+    "botania:lime_petal",
+    "botania:lime_petal"
   ],
   "result": {
     "id": "botanic_thaumaturge:flux_eater",

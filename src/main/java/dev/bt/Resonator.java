@@ -1,337 +1,158 @@
 package dev.bt;
 
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
-import java.util.function.Supplier;
-import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.BlockEntityType.Builder;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.*;
+import net.minecraft.world.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
-import net.minecraft.world.level.material.PushReaction;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.phys.shapes.*;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import java.util.*;
+import static dev.bt.ResonanceRules.*;
 
 final class Resonator extends BlockEntity {
-   static final DeferredBlock<Resonator.Stand> ALTAR = stand("prism_altar", true);
-   static final DeferredBlock<Resonator.Stand> BASE = stand("prism_pedestal", false);
-   static final DeferredBlock<Block> GUIDE = focus("prism_link");
-   static final DeferredBlock<Block> GEM = focus("awakened_vis_crystal");
-   static final Supplier<BlockEntityType<Resonator>> TYPE = Machines.TYPES
-      .register("prism_altar", () -> Builder.of(Resonator::new, new Block[]{(Block)ALTAR.get(), (Block)BASE.get()}).build(null));
-   static final Supplier<BlockEntityType<PrismFocus>> OPTICS = Machines.TYPES
-      .register("prism_optics", () -> Builder.of(PrismFocus::new, new Block[]{(Block)GUIDE.get(), (Block)GEM.get()}).build(null));
-   ItemStack item = ItemStack.EMPTY;
-   boolean charging;
-   boolean active;
-   int progress;
-   int phase;
-   int ticks;
-   UUID owner;
+    static DeferredBlock<Stand> stand(String id,boolean center){
+        var b=Bridge.BLOCKS.registerBlock(id,p->new Stand(p,center),()->Block.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK)
+            .noOcclusion().strength(3,8).lightLevel(s->6).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK));
+        Bridge.ITEMS.registerSimpleBlockItem(b);
+        return b;
+    }
+    static DeferredBlock<Block> focus(String id){
+        DeferredBlock<Block> b=Bridge.BLOCKS.registerBlock(id,PrismFocus.Housing::new,()->Block.Properties.ofFullCopy(Blocks.GLASS).strength(2).noOcclusion().lightLevel(s->13));
+        Bridge.ITEMS.registerSimpleBlockItem(b);
+        return b;
+    }
+    static final DeferredBlock<Stand> ALTAR=stand("prism_altar",true),BASE=stand("prism_pedestal",false);
+    static final DeferredBlock<Block> GUIDE=focus("prism_link"),GEM=focus("awakened_vis_crystal");
+    static final java.util.function.Supplier<BlockEntityType<Resonator>> TYPE=Machines.TYPES.register("prism_altar",
+        ()->new BlockEntityType<>(Resonator::new,ALTAR.get(),BASE.get()));
+    static final java.util.function.Supplier<BlockEntityType<PrismFocus>> OPTICS=Machines.TYPES.register("prism_optics",
+        ()->new BlockEntityType<>(PrismFocus::new,GUIDE.get(),GEM.get()));
+    static void register(){NeoForge.EVENT_BUS.addListener(Resonator::click);}
+    static final class Stand extends Block implements EntityBlock {
+        final boolean center;
+        Stand(Properties p,boolean c){super(p);center=c;}
+        public BlockEntity newBlockEntity(BlockPos pos,BlockState s){return new Resonator(pos,s);}
+        protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){
+            return center?box(0,0,0,16,13,16):box(2,0,2,14,16,14);
+        }
+        public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level l,BlockState s,BlockEntityType<T> type){
+            if(!center||l.isClientSide()||type!=TYPE.get())return null;
+            return (level,pos,state,be)->((Resonator)be).tick((ServerLevel)level);
+        }
 
-   static DeferredBlock<Resonator.Stand> stand(String var0, boolean var1) {
-      DeferredBlock var2 = Bridge.BLOCKS
-         .registerBlock(
-            var0,
-            var1x -> new Resonator.Stand(var1x, var1),
-            Properties.ofFullCopy(Blocks.QUARTZ_BLOCK).noOcclusion().strength(3.0F, 8.0F).lightLevel(var0x -> 6).pushReaction(PushReaction.BLOCK)
-         );
-      Bridge.ITEMS.registerSimpleBlockItem(var2);
-      return var2;
-   }
-
-   static DeferredBlock<Block> focus(String var0) {
-      DeferredBlock var1 = Bridge.BLOCKS
-         .registerBlock(var0, PrismFocus.Housing::new, Properties.ofFullCopy(Blocks.GLASS).strength(2.0F).noOcclusion().lightLevel(var0x -> 13));
-      Bridge.ITEMS.registerSimpleBlockItem(var1);
-      return var1;
-   }
-
-   static void register() {
-      NeoForge.EVENT_BUS.addListener(Resonator::click);
-   }
-
-   Resonator(BlockPos var1, BlockState var2) {
-      super(TYPE.get(), var1, var2);
-   }
-
-   void sync() {
-      this.setChanged();
-      this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
-   }
-
-   void stop() {
-      this.active = false;
-      this.progress = this.ticks = 0;
-      this.owner = null;
-      this.sync();
-   }
-
-   static void click(RightClickBlock var0) {
-      Player var1 = var0.getEntity();
-      if (!var1.isSpectator() && var0.getHand() == InteractionHand.MAIN_HAND && var0.getLevel().getBlockEntity(var0.getPos()) instanceof Resonator var2) {
-         var0.setCancellationResult(InteractionResult.sidedSuccess(var0.getLevel().isClientSide));
-         var0.setCanceled(true);
-         if (var1 instanceof ServerPlayer var7 && var7.mayBuild() && var0.getLevel().mayInteract(var7, var0.getPos())) {
-            ItemStack var4 = var0.getItemStack();
-            boolean var5 = var2.getBlockState().is((Block)ALTAR.get());
-            if (var5 && var4.getItem() instanceof ItemWand) {
-               if (var7.isShiftKeyDown()) {
-                  var2.charging = !var2.charging;
-                  var2.stop();
-                  tell(var7, var2.charging ? "charge" : "craft");
-               } else if (var2.active) {
-                  tell(var7, var2.charging ? "power" : "busy", VisWings.charge(var2.item));
-               } else {
-                  List var8 = var2.ring();
-                  if (var8 == null) {
-                     tell(var7, "structure");
-                  } else if (var2.charging) {
-                     tell(var7, var2.item.is((Item)Relics.CRYSTAL.get()) ? "power" : "fragile", VisWings.charge(var2.item));
-                  } else if (var2.recipe(var8) == null) {
-                     tell(var7, "parts");
-                  } else {
-                     var2.owner = var7.getUUID();
-                     var2.active = true;
-                     var2.sync();
-                     tell(var7, "start");
-                  }
-               }
-            } else {
-               if (var4.isEmpty()) {
-                  if (!var2.item.isEmpty()) {
-                     ItemStack var6 = var2.item;
-                     var2.item = ItemStack.EMPTY;
-                     var2.stop();
-                     var7.getInventory().placeItemBackInInventory(var6);
-                  } else if (var5) {
-                     tell(var7, var2.charging ? "charge" : "craft");
-                  }
-               } else if (var2.item.isEmpty()) {
-                  if (var5 && var2.charging && !var4.is((Item)Relics.CRYSTAL.get())) {
-                     tell(var7, "fragile");
-                     return;
-                  }
-
-                  if (var5 && !var2.charging && ResonanceRules.RITES.stream().noneMatch(var1x -> var1x.base().equals(id(var4)))) {
-                     tell(var7, "craft");
-                     return;
-                  }
-
-                  if (!var5 && ResonanceRules.RITES.stream().noneMatch(var1x -> var1x.parts().contains(id(var4)))) {
-                     tell(var7, "parts");
-                     return;
-                  }
-
-                  var2.item = var4.split(1);
-                  var2.stop();
-                  if (var5 && var2.charging && var2.ring() == null) {
-                     tell(var7, "structure");
-                  }
-               }
+    }
+    ItemStack item=ItemStack.EMPTY;
+    boolean charging,active;
+    int progress,phase,ticks;
+    UUID owner;
+    Resonator(BlockPos p,BlockState s){super(TYPE.get(),p,s);}
+    void sync(){
+        setChanged();
+        level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);
+    }
+    void stop(){active=false;progress=ticks=0;owner=null;sync();}
+    static void click(PlayerInteractEvent.RightClickBlock e){
+        var player=e.getEntity();
+        if(player.isSpectator()||e.getHand()!=InteractionHand.MAIN_HAND||!(e.getLevel().getBlockEntity(e.getPos()) instanceof Resonator r))return;
+        e.setCancellationResult(InteractionResult.SUCCESS);
+        e.setCanceled(true);
+        if(!(player instanceof ServerPlayer p)||!p.mayBuild()||!e.getLevel().mayInteract(p,e.getPos()))return;
+        var stack=e.getItemStack();
+        boolean center=r.getBlockState().is(ALTAR.get());
+        if(center&&stack.getItem() instanceof ItemWand){
+            if(p.isShiftKeyDown()){
+                r.charging=!r.charging;r.stop();
+                tell(p,r.charging?"charge":"craft");return;
             }
-         }
-      }
-   }
-
-   static void tell(ServerPlayer var0, String var1, Object... var2) {
-      var0.displayClientMessage(Component.translatable("bt.res." + var1, var2), true);
-   }
-
-   static String id(ItemStack var0) {
-      return BuiltInRegistries.ITEM.getKey(var0.getItem()).toString();
-   }
-
-   List<Resonator> ring() {
-      BlockPos var1 = this.worldPosition;
-      if (this.level.hasChunksAt(var1.offset(-5, 0, -5), var1.offset(5, 4, 5)) && this.level.getBlockState(var1.above(4)).is((Block)GUIDE.get())) {
-         for (int var2 = 1; var2 <= 3; var2++) {
-            if (!this.level.isEmptyBlock(var1.above(var2))) {
-               return null;
-            }
-         }
-
-         for (int[] var5 : ResonanceRules.TOWERS) {
-            BlockPos var6 = var1.offset(var5[0], 0, var5[1]);
-            if (!this.level.getBlockState(var6).is(Blocks.QUARTZ_BRICKS)
-               || !this.level.getBlockState(var6.above()).is(Blocks.QUARTZ_PILLAR)
-               || !this.level.getBlockState(var6.above(2)).is(Blocks.QUARTZ_PILLAR)
-               || !this.level.getBlockState(var6.above(3)).is((Block)GEM.get())) {
-               return null;
-            }
-         }
-
-         ArrayList var10 = new ArrayList();
-
-         for (int[] var14 : ResonanceRules.RING) {
-            if (!(this.level.getBlockEntity(var1.offset(var14[0], 0, var14[1])) instanceof Resonator var7) || !var7.getBlockState().is((Block)BASE.get())) {
-               return null;
-            }
-
-            var10.add(var7);
-         }
-
-         return var10;
-      } else {
-         return null;
-      }
-   }
-
-   ResonanceRules.Rite recipe(List<Resonator> var1) {
-      List var2 = var1.stream().map(var0 -> id(var0.item)).toList();
-      return ResonanceRules.RITES.stream().filter(var2x -> var2x.accepts(id(this.item), var2)).findFirst().orElse(null);
-   }
-
-   void tick(ServerLevel var1) {
-      if (this.active || this.charging && this.item.is((Item)Relics.CRYSTAL.get()) && VisWings.charge(this.item) < 1000000) {
-         if (++this.ticks >= 10) {
-            this.ticks = 0;
-            var var2 = this.ring();
-            if (var2 == null) {
-               if (this.active) {
-                  this.stop();
-               }
-            } else if (!this.charging) {
-               ResonanceRules.Rite var7 = this.recipe(var2);
-               if (var7 == null || this.owner == null) {
-                  this.stop();
-               } else if (++this.progress < 40) {
-                  this.setChanged();
-               } else {
-                  ServerPlayer var4 = var1.getServer().getPlayerList().getPlayer(this.owner);
-                  if (var4 == null) {
-                     this.stop();
-                  } else {
-                     for (Resonator var6 : var2) {
-                        var6.item = ItemStack.EMPTY;
-                        var6.sync();
-                     }
-
-                     this.item = new ItemStack((ItemLike)BuiltInRegistries.ITEM.get(ResourceLocation.parse(var7.result())));
-                     this.stop();
-                     AdvancementHolder var8 = var1.getServer()
-                        .getAdvancements()
-                        .get(ResourceLocation.fromNamespaceAndPath("botanic_thaumaturge", "craft/prismatic_wings"));
-                     if (this.item.is((Item)Relics.CRYSTAL.get()) && var8 != null) {
-                        var4.getAdvancements().award(var8, "ritual");
-                     }
-
-                     var1.sendParticles(
-                        ParticleTypes.END_ROD,
-                        this.worldPosition.getX() + 0.5,
-                        this.worldPosition.getY() + 1.3,
-                        this.worldPosition.getZ() + 0.5,
-                        60,
-                        0.35,
-                        0.4,
-                        0.35,
-                        0.12
-                     );
-                  }
-               }
-            } else if (!this.item.is((Item)Relics.CRYSTAL.get())) {
-               this.stop();
-            } else {
-               int var3 = Math.min(1000000, VisWings.charge(this.item) + ResonanceRules.gain(this.phase));
-               this.phase = (this.phase + 1) % 3;
-               VisWings.set(this.item, var3);
-               this.active = var3 < 1000000;
-               this.sync();
-            }
-         }
-      }
-   }
-
-   protected void saveAdditional(CompoundTag var1, Provider var2) {
-      super.saveAdditional(var1, var2);
-      if (!this.item.isEmpty()) {
-         var1.put("Held", this.item.save(var2));
-      }
-
-      var1.putBoolean("Charging", this.charging);
-      var1.putBoolean("Active", this.active);
-      var1.putInt("Progress", this.progress);
-      var1.putInt("Phase", this.phase);
-      if (this.owner != null) {
-         var1.putUUID("Owner", this.owner);
-      }
-   }
-
-   protected void loadAdditional(CompoundTag var1, Provider var2) {
-      super.loadAdditional(var1, var2);
-      this.item = ItemStack.parseOptional(var2, var1.getCompound("Held"));
-      this.charging = var1.getBoolean("Charging");
-      this.active = var1.getBoolean("Active");
-      this.progress = var1.getInt("Progress");
-      this.phase = var1.getInt("Phase");
-      this.owner = var1.hasUUID("Owner") ? var1.getUUID("Owner") : null;
-   }
-
-   public CompoundTag getUpdateTag(Provider var1) {
-      return this.saveWithoutMetadata(var1);
-   }
-
-   public ClientboundBlockEntityDataPacket getUpdatePacket() {
-      return ClientboundBlockEntityDataPacket.create(this);
-   }
-
-   static final class Stand extends Block implements EntityBlock {
-      final boolean center;
-
-      Stand(Properties var1, boolean var2) {
-         super(var1);
-         this.center = var2;
-      }
-
-      public BlockEntity newBlockEntity(BlockPos var1, BlockState var2) {
-         return new Resonator(var1, var2);
-      }
-
-      protected VoxelShape getShape(BlockState var1, BlockGetter var2, BlockPos var3, CollisionContext var4) {
-         return this.center ? box(0.0, 0.0, 0.0, 16.0, 13.0, 16.0) : box(2.0, 0.0, 2.0, 14.0, 16.0, 14.0);
-      }
-
-      public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level var1, BlockState var2, BlockEntityType<T> var3) {
-         return this.center && !var1.isClientSide && var3 == Resonator.TYPE.get()
-            ? (var0, var1x, var2x, var3x) -> ((Resonator)var3x).tick((ServerLevel)var0)
-            : null;
-      }
-
-      protected void onRemove(BlockState var1, Level var2, BlockPos var3, BlockState var4, boolean var5) {
-         if (!var4.is(this) && !var2.isClientSide && var2.getBlockEntity(var3) instanceof Resonator var6) {
-            Block.popResource(var2, var3, var6.item);
-            var6.item = ItemStack.EMPTY;
-         }
-
-         super.onRemove(var1, var2, var3, var4, var5);
-      }
-   }
+            if(r.active){tell(p,r.charging?"power":"busy",VisWings.charge(r.item));return;}
+            var ring=r.ring();
+            if(ring==null){tell(p,"structure");return;}
+            if(r.charging){tell(p,r.item.is(Relics.CRYSTAL.get())?"power":"fragile",VisWings.charge(r.item));return;}
+            if(r.recipe(ring)==null){tell(p,"parts");return;}
+            r.owner=p.getUUID();r.active=true;r.sync();tell(p,"start");return;
+        }
+        if(stack.isEmpty()){
+            if(!r.item.isEmpty()){
+                var out=r.item;r.item=ItemStack.EMPTY;r.stop();p.getInventory().placeItemBackInInventory(out);
+            }else if(center)tell(p,r.charging?"charge":"craft");
+        }else if(r.item.isEmpty()){
+            if(center&&r.charging&&!stack.is(Relics.CRYSTAL.get())){tell(p,"fragile");return;}
+            if(center&&!r.charging&&RITES.stream().noneMatch(recipe->recipe.base().equals(id(stack)))){tell(p,"craft");return;}
+            if(!center&&RITES.stream().noneMatch(recipe->recipe.parts().contains(id(stack)))){tell(p,"parts");return;}
+            r.item=stack.split(1);r.stop();
+            if(center&&r.charging&&r.ring()==null)tell(p,"structure");
+        }
+    }
+    static void tell(ServerPlayer p,String key,Object...args){p.sendOverlayMessage(Component.translatable("bt.res."+key,args));}
+    static String id(ItemStack s){return BuiltInRegistries.ITEM.getKey(s.getItem()).toString();}
+    List<Resonator> ring(){
+        var o=worldPosition;
+        if(!level.hasChunksAt(o.offset(-5,0,-5),o.offset(5,4,5))||!level.getBlockState(o.above(4)).is(GUIDE.get()))return null;
+        for(int i=1;i<=3;i++)if(!level.isEmptyBlock(o.above(i)))return null;
+        for(var d:TOWERS){
+            var p=o.offset(d[0],0,d[1]);
+            if(!level.getBlockState(p).is(Blocks.QUARTZ_BRICKS)||!level.getBlockState(p.above()).is(Blocks.QUARTZ_PILLAR)
+                ||!level.getBlockState(p.above(2)).is(Blocks.QUARTZ_PILLAR)||!level.getBlockState(p.above(3)).is(GEM.get()))return null;
+        }
+        var result=new ArrayList<Resonator>();
+        for(var d:RING){
+            if(!(level.getBlockEntity(o.offset(d[0],0,d[1])) instanceof Resonator r)||!r.getBlockState().is(BASE.get()))return null;
+            result.add(r);
+        }
+        return result;
+    }
+    Rite recipe(List<Resonator> ring){
+        var items=ring.stream().map(r->id(r.item)).toList();
+        return RITES.stream().filter(recipe->recipe.accepts(id(item),items)).findFirst().orElse(null);
+    }
+    void tick(ServerLevel l){
+        if(!active&&(!charging||!item.is(Relics.CRYSTAL.get())||VisWings.charge(item)>=VisWings.CAP))return;
+        if(++ticks<10)return;
+        ticks=0;
+        var ring=ring();
+        if(ring==null){if(active)stop();return;}
+        if(charging){
+            if(!item.is(Relics.CRYSTAL.get())){stop();return;}
+            int next=Math.min(VisWings.CAP,VisWings.charge(item)+gain(phase));
+            phase=(phase+1)%3;VisWings.set(item,next);active=next<VisWings.CAP;sync();return;
+        }
+        var rite=recipe(ring);
+        if(rite==null||owner==null){stop();return;}
+        if(++progress<40){setChanged();return;}
+        var p=l.getServer().getPlayerList().getPlayer(owner);
+        if(p==null){stop();return;}
+        for(var r:ring){r.item=ItemStack.EMPTY;r.sync();}
+        item=new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(rite.result())));stop();
+        var adv=l.getServer().getAdvancements().get(Identifier.fromNamespaceAndPath(Bridge.ID,"craft/prismatic_wings"));
+        if(item.is(Relics.CRYSTAL.get())&&adv!=null)p.getAdvancements().award(adv,"ritual");
+        l.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,worldPosition.getX()+.5,worldPosition.getY()+1.3,worldPosition.getZ()+.5,60,.35,.4,.35,.12);
+    }
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput t){
+        super.saveAdditional(t);
+        if(!item.isEmpty())t.store("Held",ItemStack.CODEC,item);
+        t.putBoolean("Charging",charging);t.putBoolean("Active",active);t.putInt("Progress",progress);t.putInt("Phase",phase);
+        if(owner!=null)t.store("Owner",net.minecraft.core.UUIDUtil.CODEC,owner);
+    }
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput t){
+        super.loadAdditional(t);
+        item=t.read("Held",ItemStack.CODEC).orElse(ItemStack.EMPTY);charging=t.getBooleanOr("Charging",false);active=t.getBooleanOr("Active",false);
+        progress=t.getIntOr("Progress",0);phase=t.getIntOr("Phase",0);owner=t.read("Owner",net.minecraft.core.UUIDUtil.CODEC).orElse(null);
+    }
+    public CompoundTag getUpdateTag(HolderLookup.Provider a){return saveWithoutMetadata(a);}
+    public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket(){
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+    @Override public void preRemoveSideEffects(BlockPos pos,BlockState state){if(level!=null&&!level.isClientSide()){Block.popResource(level,worldPosition,item); item=ItemStack.EMPTY;}super.preRemoveSideEffects(pos,state);}
 }
+

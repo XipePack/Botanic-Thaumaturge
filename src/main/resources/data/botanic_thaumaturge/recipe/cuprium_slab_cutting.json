@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "botanic_thaumaturge:cuprium_bricks"
-  },
+  "ingredient": "botanic_thaumaturge:cuprium_bricks",
   "result": {
     "id": "botanic_thaumaturge:cuprium_slab",
     "count": 2

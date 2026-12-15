@@ -1,8 +1,9 @@
 package dev.bt;
 
+// The aperture of the unrotated block model points north (-Z).
 record RelayAim(float yaw, float pitch) {
-   static RelayAim towards(double var0, double var2, double var4) {
-      double var6 = Math.hypot(var0, var4);
-      return new RelayAim(var6 == 0.0 ? 0.0F : (float)Math.atan2(-var0, -var4), (float)Math.atan2(var2, var6));
-   }
+    static RelayAim towards(double dx,double dy,double dz){
+        double flat=Math.hypot(dx,dz);
+        return new RelayAim(flat==0?0:(float)Math.atan2(-dx,-dz),(float)Math.atan2(dy,flat));
+    }
 }

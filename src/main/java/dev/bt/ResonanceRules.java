@@ -1,81 +1,33 @@
 package dev.bt;
-
-import java.util.ArrayList;
-import java.util.List;
-
+import java.util.*;
 final class ResonanceRules {
-   static final int EYE_DELAY = 300;
-   static final int AURA_DELAY = 100;
-   static final int AURA_YIELD = 50;
-   static final int[][] RING = new int[][]{{3, 0}, {2, 2}, {0, 3}, {-2, 2}, {-3, 0}, {-2, -2}, {0, -3}, {2, -2}};
-   static final int[][] TOWERS = new int[][]{{5, 0}, {0, 5}, {-5, 0}, {0, -5}};
-   static final List<String> PARTS = List.of(
-      "botanic_thaumaturge:noctalium_ingot",
-      "botanic_thaumaturge:noctalium_ingot",
-      "botanic_thaumaturge:astral_antler",
-      "botanic_thaumaturge:astral_antler",
-      "botanic_thaumaturge:void_eye",
-      "botanic_thaumaturge:ancient_ender_pearl",
-      "minecraft:nether_star",
-      "botania:terrasteel_ingot"
-   );
-   static final String NS = "botanic_thaumaturge:";
-   static final String BASE_SWORD = "botanic_thaumaturge:noctalium_sword";
-   static final List<ResonanceRules.Rite> RITES = List.of(
-      new ResonanceRules.Rite("minecraft:elytra", "botanic_thaumaturge:prismatic_wings", PARTS),
-      new ResonanceRules.Rite(
-         "botanic_thaumaturge:noctalium_sword",
-         "botanic_thaumaturge:long_sword",
-         List.of(
-            "botanic_thaumaturge:noctalium_ingot",
-            "botanic_thaumaturge:noctalium_ingot",
-            "botanic_thaumaturge:astral_antler",
-            "botanic_thaumaturge:astral_antler",
-            "botanic_thaumaturge:void_eye",
-            "botanic_thaumaturge:devourer_core",
-            "botania:terrasteel_ingot",
-            "minecraft:nether_star"
-         )
-      ),
-      new ResonanceRules.Rite(
-         "botanic_thaumaturge:noctalium_sword",
-         "botanic_thaumaturge:short_sword",
-         List.of(
-            "botanic_thaumaturge:blood_petal",
-            "botanic_thaumaturge:blood_petal",
-            "botanic_thaumaturge:void_fabric",
-            "botanic_thaumaturge:void_fabric",
-            "botanic_thaumaturge:aurite_ingot",
-            "botanic_thaumaturge:thalassite_ingot",
-            "botanic_thaumaturge:ancient_ender_pearl",
-            "botania:dragonstone"
-         )
-      )
-   );
-
-   static int auraWait(long var0, long var2) {
-      return (int)Math.clamp(var2 - var0, 0L, 100L);
-   }
-
-   static boolean matches(List<String> var0) {
-      ArrayList var1 = new ArrayList<>(PARTS);
-
-      for (String var3 : var0) {
-         if (!var1.remove(var3)) {
-            return false;
-         }
-      }
-
-      return var1.isEmpty();
-   }
-
-   static int gain(int var0) {
-      return (var0 + 1) * 500 / 3 - var0 * 500 / 3;
-   }
-
-   record Rite(String base, String result, List<String> parts) {
-      boolean accepts(String var1, List<String> var2) {
-         return this.base.equals(var1) && this.parts.stream().sorted().toList().equals(var2.stream().sorted().toList());
-      }
-   }
+    static final int EYE_DELAY=300, AURA_DELAY=100, AURA_YIELD=50;
+    static int auraWait(long now,long ready){
+        return (int)Math.clamp(ready-now,0L,(long)AURA_DELAY);
+    }
+    static final int[][] RING={{3,0},{2,2},{0,3},{-2,2},{-3,0},{-2,-2},{0,-3},{2,-2}};
+    static final int[][] TOWERS={{5,0},{0,5},{-5,0},{0,-5}};
+    static final List<String> PARTS=List.of("botanic_thaumaturge:noctalium_ingot","botanic_thaumaturge:noctalium_ingot",
+        "botanic_thaumaturge:astral_antler","botanic_thaumaturge:astral_antler","botanic_thaumaturge:void_eye",
+        "botanic_thaumaturge:ancient_ender_pearl","minecraft:nether_star","botania:terrasteel_ingot");
+    static final String NS="botanic_thaumaturge:",BASE_SWORD=NS+"noctalium_sword";
+    record Rite(String base,String result,List<String> parts){
+        boolean accepts(String input,List<String> items){
+            return base.equals(input)&&parts.stream().sorted().toList().equals(items.stream().sorted().toList());
+        }
+    }
+    static final List<Rite> RITES=List.of(
+        new Rite("minecraft:elytra",NS+"prismatic_wings",PARTS),
+        new Rite(BASE_SWORD,NS+"long_sword",List.of(NS+"noctalium_ingot",NS+"noctalium_ingot",NS+"astral_antler",NS+"astral_antler",
+            NS+"void_eye",NS+"devourer_core","botania:terrasteel_ingot","minecraft:nether_star")),
+        new Rite(BASE_SWORD,NS+"short_sword",List.of(NS+"blood_petal",NS+"blood_petal",NS+"void_fabric",NS+"void_fabric",
+            NS+"aurite_ingot",NS+"thalassite_ingot",NS+"ancient_ender_pearl","botania:dragonstone")));
+    static boolean matches(List<String> items){
+        var needed=new ArrayList<>(PARTS);
+        for(String id:items)if(!needed.remove(id))return false;
+        return needed.isEmpty();
+    }
+    // One step per ten game ticks, carrying thirds without rounding loss.
+    static int gain(int step){return (step+1)*500/3-step*500/3;}
 }
+

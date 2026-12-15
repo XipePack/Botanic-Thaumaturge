@@ -2,9 +2,9 @@
   "required": true,
   "minVersion": "0.8",
   "package": "dev.bt.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "ManaPaymentMixin"
+    "ManaPaymentMixin","OrbCount"
   ],
   "client": ["MysticalFlowersMixin", "ResearchArtMixin", "CreativeSectionsMixin"],
   "injectors": {
