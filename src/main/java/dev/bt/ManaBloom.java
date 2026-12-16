@@ -83,7 +83,7 @@ final class ManaBloom extends BlockEntity {
             if(kind==Kind.SNOW && (ground.is(Blocks.SNOW_BLOCK) || ground.is(Blocks.PACKED_ICE)
                 || ground.is(Blocks.ICE) || ground.is(Blocks.BLUE_ICE))) return true;
             return kind==Kind.BOTH ? !ground.isAir() && !(ground.getBlock() instanceof LiquidBlock)
-                : ground.is(net.minecraft.tags.BlockTags.DIRT) || ground.is(Blocks.FARMLAND);
+                : ground.is(net.minecraft.tags.BlockTags.SUBSTRATE_OVERWORLD) || ground.is(Blocks.FARMLAND);
         }
         @Override protected BlockState updateShape(BlockState s,LevelReader l,net.minecraft.world.level.ScheduledTickAccess ticks,BlockPos p,Direction side,BlockPos q,BlockState neighbor,net.minecraft.util.RandomSource random) {
             return side==Direction.DOWN && !s.canSurvive(l,p) ? Blocks.AIR.defaultBlockState() : s;

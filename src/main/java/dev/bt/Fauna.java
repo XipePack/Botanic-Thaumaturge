@@ -126,7 +126,7 @@ enum Fauna {
                 var q=col.above(dy);
                 var soil=l.getBlockState(q.below());
                 if(!soil.isFaceSturdy(l,q.below(),Direction.UP)||!l.isEmptyBlock(q))continue;
-                if(f==FLOWER && (!soil.is(net.minecraft.tags.BlockTags.DIRT)||Greenhouse.multiplier(l,q,q)>1))continue;
+                if(f==FLOWER && (!soil.is(net.minecraft.tags.BlockTags.SUBSTRATE_OVERWORLD)||Greenhouse.multiplier(l,q,q)>1))continue;
                 if(f==ENT && AuraHelper.getFlux(l,q)<50)continue;
                 if(f==VOID && l.dimension()!=Level.END&&!l.getBiome(q).is(Grove.TAINT)&&!Grove.VOID.tainted(soil))continue;
                 if(!l.getWorldBorder().isWithinBounds(q)||l.hasNearbyAlivePlayer(q.getX()+.5,q.getY(),q.getZ()+.5,anchored?8:16))continue;

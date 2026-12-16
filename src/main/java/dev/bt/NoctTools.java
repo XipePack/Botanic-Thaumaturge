@@ -188,7 +188,7 @@ final class NoctTools extends Item {
                 if(!world.hasChunkAt(q) || !world.getWorldBorder().isWithinBounds(q) || !world.mayInteract(p,q))continue;
                 var st=world.getBlockState(q);
                 if(st.isAir() || st.hasBlockEntity() || st.getDestroySpeed(world,q)<0 ||
-                   !job.tool.isCorrectToolForDrops(st) || (job.tree && !st.is(job.initial.getBlock())))continue;
+                   !(job.tool.isCorrectToolForDrops(st) || (job.tree && !st.requiresCorrectToolForDrops())) || (job.tree && !st.is(job.initial.getBlock())))continue;
                 if(!tool.charged && !p.isCreative() &&
                    !ManaItemHandler.instance().requestManaExact(job.tool,p,BLOCK_COST,false))return;
                 p.gameMode.destroyBlock(q);

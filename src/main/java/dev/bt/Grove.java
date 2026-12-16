@@ -74,8 +74,8 @@ enum Grove {
     boolean tainted(BlockState s){return s.getBlock() instanceof com.leclowndu93150.thaumaturge.content.taint.block.BlockTaintSoil;}
     boolean soil(LevelReader l,BlockPos p){
         var s=l.getBlockState(p.below());
-        if(this==VOID)return tainted(s) || s.is(BlockTags.DIRT) && l.getBiome(p).is(TAINT);
-        return s.is(BlockTags.DIRT) && !l.getBiome(p).is(TAINT);
+        if(this==VOID)return tainted(s) || s.is(BlockTags.SUBSTRATE_OVERWORLD) && l.getBiome(p).is(TAINT);
+        return s.is(BlockTags.SUBSTRATE_OVERWORLD) && !l.getBiome(p).is(TAINT);
     }
     boolean grow(WorldGenLevel l,BlockPos p,RandomSource r){
         if(p.getY()<=l.getMinY() || !soil(l,p) || p.getY()+10>=l.getMaxY())return false;

@@ -1,8 +1,8 @@
-# Botanic Thaumaturge 0.17.0 for Minecraft 26.1.2
+# Botanic Thaumaturge 0.17.2 for Minecraft 26.1.2
 
 An experimental NeoForge port connecting Botania Revived and Thaumaturge through magical flowers, hybrid breeding, aura, mana and multiblock rituals.
 
-[Build instructions](BUILDING.md) · [Port notes](docs/releases/0.17.0-mc26.1.2.md) · [Minecraft 1.21.1 sources](https://github.com/XipePack/Botanic-Thaumaturge/tree/source/0.17.0)
+[Build instructions](BUILDING.md) · [Port notes](docs/releases/0.17.2-mc26.1.2.md) · [Minecraft 1.21.1 sources](https://github.com/XipePack/Botanic-Thaumaturge/tree/source/0.17.0)
 
 This branch targets NeoForge 26.1.2.130 and Java 25. The client launch is unverified. Test in a separate instance with a new world.
 
