@@ -1,0 +1,22 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "block.botanic_thaumaturge.gold_mine",
+  "parents": [
+    "botanic_thaumaturge:fractured_herald"
+  ],
+  "column": 20,
+  "row": -4,
+  "icons": [
+    "botanic_thaumaturge:gold_mine"
+  ],
+  "stages": [
+    {
+      "text": "bt.herald.work_fractured",
+      "recipes": [
+        "botanic_thaumaturge:moon_bricks",
+        "botanic_thaumaturge:gold_mine"
+      ]
+    }
+  ],
+  "complexity": 1
+}

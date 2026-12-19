@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.pocket_watch",
+  "icons": [
+    "botanic_thaumaturge:pocket_watch"
+  ],
+  "parents": [
+    "botanic_thaumaturge:prism_altar"
+  ],
+  "column": 7,
+  "row": 6,
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.art.pocket_watch.research",
+      "recipes": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "category": "botania:bt_fauna",
+  "name": "entity.botanic_thaumaturge.lunar_queen",
+  "icon": "botanic_thaumaturge:portrait_lunar_queen",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:portrait_lunar_queen",
+      "text": "bt.court.moonbook"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:orchid_crown",
+      "text": "bt.court.orchid"
+    }
+  ]
+}

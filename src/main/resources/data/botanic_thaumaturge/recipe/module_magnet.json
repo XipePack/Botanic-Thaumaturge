@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "MCM",
+    " G "
+  ],
+  "key": {
+    "R": {
+      "item": "botanic_thaumaturge:plate_manasteel"
+    },
+    "M": {
+      "item": "botanic_thaumaturge:thalassite_ingot"
+    },
+    "C": {
+      "item": "botania:mana_pearl"
+    },
+    "G": {
+      "item": "thaumaturge:mechanism_complex"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:module_magnet",
+    "count": 1
+  }
+}

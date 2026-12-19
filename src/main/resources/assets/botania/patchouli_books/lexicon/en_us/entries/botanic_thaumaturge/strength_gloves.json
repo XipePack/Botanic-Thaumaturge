@@ -1,0 +1,20 @@
+{
+  "category": "botania:baubles",
+  "name": "item.botanic_thaumaturge.strength_gloves",
+  "icon": "botanic_thaumaturge:strength_gloves",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:strength_gloves",
+      "text": "bt.art.strength_gloves.story"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.art.strength_gloves.use"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.art.strength_gloves.recipe"
+    }
+  ]
+}

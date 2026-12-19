@@ -23,6 +23,11 @@
     {
       "type": "patchouli:text",
       "text": "bt.blade.long_sword.recipe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:strength_gloves",
+      "text": "bt.art.strength_gloves.use"
     }
   ]
 }

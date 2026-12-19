@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "MCM",
+    " G "
+  ],
+  "key": {
+    "R": {
+      "item": "botanic_thaumaturge:vis_seed"
+    },
+    "M": {
+      "item": "botanic_thaumaturge:plate_terrasteel"
+    },
+    "C": {
+      "item": "thaumaturge:vis_resonator"
+    },
+    "G": {
+      "item": "thaumaturge:mechanism_complex"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:module_vis_repair",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "entity.botanic_thaumaturge.dream_herald",
+  "parents": [
+    "botanic_thaumaturge:heralds"
+  ],
+  "column": 17,
+  "row": -8,
+  "icons": [
+    "botanic_thaumaturge:portrait_dream_herald"
+  ],
+  "stages": [
+    {
+      "text": "bt.herald.field_dream",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

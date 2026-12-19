@@ -1,0 +1,66 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "botanic_thaumaturge:block/moonstone",
+        "y": 0,
+        "weight": 5
+      },
+      {
+        "model": "botanic_thaumaturge:block/moonstone",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "botanic_thaumaturge:block/moonstone",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "botanic_thaumaturge:block/moonstone",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "botanic_thaumaturge:block/moonstone_pale",
+        "y": 0,
+        "weight": 2
+      },
+      {
+        "model": "botanic_thaumaturge:block/moonstone_pale",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "botanic_thaumaturge:block/moonstone_pale",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "botanic_thaumaturge:block/moonstone_pale",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "botanic_thaumaturge:block/moonstone_dark",
+        "y": 0,
+        "weight": 2
+      },
+      {
+        "model": "botanic_thaumaturge:block/moonstone_dark",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "botanic_thaumaturge:block/moonstone_dark",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "botanic_thaumaturge:block/moonstone_dark",
+        "y": 270,
+        "weight": 2
+      }
+    ]
+  }
+}

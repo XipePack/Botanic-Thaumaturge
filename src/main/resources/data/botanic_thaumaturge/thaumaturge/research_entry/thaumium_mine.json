@@ -1,0 +1,22 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "block.botanic_thaumaturge.thaumium_mine",
+  "icons": [
+    "botanic_thaumaturge:thaumium_mine"
+  ],
+  "parents": [
+    "botanic_thaumaturge:dark_herald"
+  ],
+  "column": 16,
+  "row": -16,
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.lunar.research.thaumium_mine",
+      "recipes": [
+        "botanic_thaumaturge:moon_bricks",
+        "botanic_thaumaturge:thaumium_mine"
+      ]
+    }
+  ]
+}

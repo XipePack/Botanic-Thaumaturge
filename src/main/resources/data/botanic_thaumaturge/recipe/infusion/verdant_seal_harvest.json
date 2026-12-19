@@ -1,0 +1,42 @@
+{
+  "type": "thaumaturge:infusion",
+  "research": {
+    "entry": "botanic_thaumaturge:verdant_seal_harvest"
+  },
+  "catalyst": {
+    "item": "thaumaturge:seal_harvest"
+  },
+  "components": [
+    {
+      "item": "botania:rune_water"
+    },
+    {
+      "item": "thaumaturge:plate_thaumium"
+    },
+    {
+      "item": "botanic_thaumaturge:aurite_ingot"
+    },
+    {
+      "item": "botania:manasteel_ingot"
+    }
+  ],
+  "instability": 1,
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 10
+    }
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:verdant_seal_harvest",
+    "count": 1
+  }
+}

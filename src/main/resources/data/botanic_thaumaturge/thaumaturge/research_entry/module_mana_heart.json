@@ -1,0 +1,21 @@
+{
+  "name": "item.botanic_thaumaturge.module_mana_heart",
+  "category": "thaumaturge:botanical_golemancy",
+  "column": -3,
+  "row": 6,
+  "parents": [
+    "botanic_thaumaturge:module_elementium_wings"
+  ],
+  "icons": [
+    "botanic_thaumaturge:module_mana_heart"
+  ],
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.module.mana_heart",
+      "recipes": [
+        "botanic_thaumaturge:module_mana_heart"
+      ]
+    }
+  ]
+}

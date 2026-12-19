@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.05
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "botanic_thaumaturge:sun_aster",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botanic_thaumaturge:sun_poppy",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

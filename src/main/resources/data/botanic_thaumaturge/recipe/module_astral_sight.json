@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "MCM",
+    " G "
+  ],
+  "key": {
+    "R": {
+      "item": "botania:mana_pearl"
+    },
+    "M": {
+      "item": "botanic_thaumaturge:aurite_ingot"
+    },
+    "C": {
+      "item": "botanic_thaumaturge:astral_essence"
+    },
+    "G": {
+      "item": "thaumaturge:mechanism_complex"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:module_astral_sight",
+    "count": 1
+  }
+}

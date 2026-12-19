@@ -1,0 +1,12 @@
+{
+  "name": "block.botanic_thaumaturge.oblivion_bloom",
+  "category": "botania:bt_hybrids",
+  "icon": "botanic_thaumaturge:oblivion_bloom",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:oblivion_bloom",
+      "text": "bt.flowers.oblivion_bloom"
+    }
+  ]
+}

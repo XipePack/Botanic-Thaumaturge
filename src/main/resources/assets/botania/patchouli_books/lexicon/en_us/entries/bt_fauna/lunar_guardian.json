@@ -1,0 +1,42 @@
+{
+  "category": "botania:bt_fauna",
+  "name": "bt.lunar.name",
+  "icon": "botanic_thaumaturge:portrait_lunar_guardian",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:resonance_block",
+      "text": "bt.lunar.make"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.lunar.ritual"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "bt.lunar.fight",
+      "item": "botanic_thaumaturge:portrait_lunar_guardian"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.lunar.roll"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "bt.lunar.dark",
+      "item": "botanic_thaumaturge:portrait_dark_herald"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.lunar.work"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.dark.affection"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.dark.guard"
+    }
+  ]
+}

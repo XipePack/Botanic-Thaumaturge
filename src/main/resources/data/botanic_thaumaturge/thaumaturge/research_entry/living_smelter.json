@@ -1,0 +1,25 @@
+{
+  "category": "thaumaturge:alchemy",
+  "name": "bt.furnace.title",
+  "column": 16,
+  "row": 0,
+  "parents": [
+    "thaumaturge:essentia_smelter_void"
+  ],
+  "icons": [
+    "botanic_thaumaturge:living_smelter"
+  ],
+  "stages": [
+    {
+      "text": "bt.furnace.living_smelter",
+      "recipes": [
+        "botanic_thaumaturge:dust_trigger/living_smelter",
+        "botanic_thaumaturge:living_alembic",
+        "botanic_thaumaturge:living_construct",
+        "botanic_thaumaturge:living_housing",
+        "botanic_thaumaturge:living_smelter"
+      ]
+    }
+  ],
+  "complexity": 2
+}

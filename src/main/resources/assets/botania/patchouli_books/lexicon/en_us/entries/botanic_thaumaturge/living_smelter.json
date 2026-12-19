@@ -1,0 +1,27 @@
+{
+  "name": "bt.furnace.title",
+  "icon": "botanic_thaumaturge:living_smelter",
+  "category": "botania:botanic_thaumaturge",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:living_smelter",
+      "text": "bt.furnace.lexicon"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:plate_manasteel",
+      "recipe2": "botanic_thaumaturge:plate_terrasteel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:living_alembic",
+      "recipe2": "botanic_thaumaturge:living_construct"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:living_housing",
+      "recipe2": "botanic_thaumaturge:living_smelter"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
+  "children": {
+    "core": {
+      "parent": "botanic_thaumaturge:block/living_alembic"
+    },
+    "0": {
+      "parent": "botanic_thaumaturge:block/living_alembic_pane",
+      "transform": {
+        "origin": "center",
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "90": {
+      "parent": "botanic_thaumaturge:block/living_alembic_pane",
+      "transform": {
+        "origin": "center",
+        "rotation": [
+          0,
+          -90,
+          0
+        ]
+      }
+    },
+    "180": {
+      "parent": "botanic_thaumaturge:block/living_alembic_pane",
+      "transform": {
+        "origin": "center",
+        "rotation": [
+          0,
+          -180,
+          0
+        ]
+      }
+    },
+    "270": {
+      "parent": "botanic_thaumaturge:block/living_alembic_pane",
+      "transform": {
+        "origin": "center",
+        "rotation": [
+          0,
+          -270,
+          0
+        ]
+      }
+    }
+  }
+}

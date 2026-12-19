@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "botanic_thaumaturge:solid_luminarium"
+  },
+  "result": {
+    "id": "botanic_thaumaturge:luminarium",
+    "count": 1
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

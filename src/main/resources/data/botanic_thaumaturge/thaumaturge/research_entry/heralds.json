@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "bt.herald.name",
+  "parents": [
+    "botanic_thaumaturge:magical_creatures"
+  ],
+  "column": 13,
+  "row": -7,
+  "icons": [
+    "botanic_thaumaturge:portrait_crystal_herald"
+  ],
+  "stages": [
+    {
+      "text": "bt.herald.study",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

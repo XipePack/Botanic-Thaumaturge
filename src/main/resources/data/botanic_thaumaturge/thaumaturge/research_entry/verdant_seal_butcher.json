@@ -1,0 +1,22 @@
+{
+  "category": "thaumaturge:botanical_golemancy",
+  "name": "bt.golem.verdant_seal_butcher.name",
+  "column": 9,
+  "row": 4,
+  "parents": [
+    "botanic_thaumaturge:verdant_seal_guard",
+    "thaumaturge:seal_butcher"
+  ],
+  "icons": [
+    "botanic_thaumaturge:verdant_seal_butcher"
+  ],
+  "stages": [
+    {
+      "text": "bt.golem.verdant_seal_butcher.text",
+      "recipes": [
+        "botanic_thaumaturge:infusion/verdant_seal_butcher"
+      ]
+    }
+  ],
+  "complexity": 1
+}

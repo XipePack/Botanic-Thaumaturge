@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "bt.lunar.name",
+  "icons": [
+    "botanic_thaumaturge:portrait_lunar_guardian"
+  ],
+  "parents": [
+    "botanic_thaumaturge:resonance_block"
+  ],
+  "column": 13,
+  "row": -13,
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.lunar.research.lunar_guardian",
+      "recipes": []
+    }
+  ]
+}

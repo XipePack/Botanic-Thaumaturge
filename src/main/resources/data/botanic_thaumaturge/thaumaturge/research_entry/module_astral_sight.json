@@ -1,0 +1,21 @@
+{
+  "name": "item.botanic_thaumaturge.module_astral_sight",
+  "category": "thaumaturge:botanical_golemancy",
+  "column": 3,
+  "row": 6,
+  "parents": [
+    "botanic_thaumaturge:module_elementium_wings"
+  ],
+  "icons": [
+    "botanic_thaumaturge:module_astral_sight"
+  ],
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.module.astral_sight",
+      "recipes": [
+        "botanic_thaumaturge:module_astral_sight"
+      ]
+    }
+  ]
+}

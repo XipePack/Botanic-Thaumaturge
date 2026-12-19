@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "bt.event.crimson_eclipse",
+  "icons": [
+    "botanic_thaumaturge:blood_moon"
+  ],
+  "parents": [
+    "botanic_thaumaturge:world_events"
+  ],
+  "column": -10,
+  "row": -4,
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.event.crimson_eclipse.study",
+      "recipes": []
+    }
+  ]
+}

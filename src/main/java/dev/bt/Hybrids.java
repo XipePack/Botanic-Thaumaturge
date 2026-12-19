@@ -1,271 +1,161 @@
 package dev.bt;
 
-import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.phys.AABB;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.AbstractBlockEntityJar;
-import java.util.ArrayList;
-import java.util.List;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
-import net.minecraft.core.Direction.Plane;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.entity.ExperienceOrb;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.animal.horse.AbstractHorse;
-import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
+import dev.bt.ManaBloom.Kind;
+import static dev.bt.ManaBloom.Kind.*;
 
 final class Hybrids {
-   static final List<Hybrids.Pair> pairs = List.of(
-      new Hybrids.Pair(ManaBloom.Kind.SNOW, ManaBloom.Kind.MOON, ManaBloom.Kind.ICE, 50),
-      new Hybrids.Pair(ManaBloom.Kind.VIS, ManaBloom.Kind.FLUX, ManaBloom.Kind.PURE, 30),
-      new Hybrids.Pair(ManaBloom.Kind.BLOOD, ManaBloom.Kind.VOID, ManaBloom.Kind.RED, 30),
-      new Hybrids.Pair(ManaBloom.Kind.CHRONO, ManaBloom.Kind.XP, ManaBloom.Kind.LILY, 30),
-      new Hybrids.Pair(ManaBloom.Kind.REVIVAL, ManaBloom.Kind.XP, ManaBloom.Kind.HEART, 10),
-      new Hybrids.Pair(ManaBloom.Kind.MOON, ManaBloom.Kind.VOID, ManaBloom.Kind.ECLIPSE, 50),
-      new Hybrids.Pair(ManaBloom.Kind.ESSENTIA, ManaBloom.Kind.VIS, ManaBloom.Kind.ROSE, 10),
-      new Hybrids.Pair(ManaBloom.Kind.STAR, ManaBloom.Kind.BOTH, ManaBloom.Kind.ANCIENT, 5)
-   );
+    record Pair(Kind a,Kind b,Kind child,int perThousand){}
+    static final List<Pair> pairs=List.of(
+        new Pair(SNOW,MOON,ICE,50),
+        new Pair(VIS,FLUX,PURE,30),
+        new Pair(BLOOD,VOID,RED,30),
+        new Pair(CHRONO,XP,LILY,30),
+        new Pair(REVIVAL,XP,HEART,10),
+        new Pair(MOON,VOID,ECLIPSE,50),
+        new Pair(ESSENTIA,VIS,ROSE,10),
+        new Pair(STAR,BOTH,ANCIENT,5),
+        new Pair(BLOOD,MOON,SCARLET,40),
+        new Pair(SNOW,XP,WINTER,40),
+        new Pair(LILY,ECLIPSE,ETERNAL,10),
+        new Pair(BOTH,DEVOUR,OBLIVION,10));
 
-   static void cross(ManaBloom var0, ServerLevel var1, BlockPos var2, ManaBloom.Plant var3) {
-      for (Direction var5 : Plane.HORIZONTAL) {
-         BlockPos var6 = var2.relative(var5);
-         if (var1.hasChunkAt(var6)
-            && !var1.hasNeighborSignal(var6)
-            && var1.getBlockEntity(var6) instanceof ManaBloom var7
-            && var7.born >= 0L
-            && var7.getBlockState().getBlock() instanceof ManaBloom.Plant var8) {
-            for (Hybrids.Pair var10 : pairs) {
-               if ((var3.kind == var10.a || var3.kind == var10.b)
-                  && (var3.kind == var10.a ? var10.b : var10.a) == var8.kind
-                  && var0.born >= var7.born
-                  && (var0.born != var7.born || var3.kind == var10.a)
-                  && (var10.child != ManaBloom.Kind.ANCIENT || Math.max(var0.balanceUntil, var7.balanceUntil) > var1.getGameTime())
-                  && Greenhouse.roll(var1, var2, var6, var10.perThousand)) {
-                  BlockState var11 = ManaBloom.plants
-                     .stream()
-                     .map(var0x -> (ManaBloom.Plant)var0x.get())
-                     .filter(var1x -> var1x.kind == var10.child)
-                     .findFirst()
-                     .orElseThrow()
-                     .defaultBlockState();
-                  ArrayList var12 = new ArrayList();
-
-                  for (BlockPos var14 : BlockPos.betweenClosed(var2.offset(-1, 0, -1), var2.offset(1, 0, 1))) {
-                     if (var1.hasChunkAt(var14) && var1.isEmptyBlock(var14) && var11.canSurvive(var1, var14)) {
-                        var12.add(var14.immutable());
-                     }
-                  }
-
-                  if (!var12.isEmpty()) {
-                     BlockPos var17 = (BlockPos)var12.get(var1.random.nextInt(var12.size()));
-                     if (var1.setBlockAndUpdate(var17, var11)) {
-                        FlowerDust.active(var1, var17);
-                     }
-                  }
-               }
+    static void cross(ManaBloom flower,ServerLevel l,BlockPos p,ManaBloom.Plant plant){
+        for(var d:Direction.Plane.HORIZONTAL){
+            var q=p.relative(d);
+            if(!l.hasChunkAt(q)||l.hasNeighborSignal(q)||!(l.getBlockEntity(q) instanceof ManaBloom mate)
+                || mate.born<0 || !(mate.getBlockState().getBlock() instanceof ManaBloom.Plant other))continue;
+            for(var pair:pairs){
+                if(plant.kind!=pair.a && plant.kind!=pair.b)continue;
+                if((plant.kind==pair.a?pair.b:pair.a)!=other.kind)continue;
+                // The younger parent rolls, with the first listed parent breaking ties.
+                if(flower.born<mate.born || flower.born==mate.born && plant.kind!=pair.a)continue;
+                if(pair.child==ANCIENT && Math.max(flower.balanceUntil,mate.balanceUntil)<=l.getGameTime())continue;
+                if(!Greenhouse.roll(l,p,q,pair.perThousand))continue;
+                var state=ManaBloom.plants.stream().map(b->b.get()).filter(b->b.kind==pair.child).findFirst().orElseThrow().defaultBlockState();
+                var spots=new ArrayList<BlockPos>();
+                for(var pos:BlockPos.betweenClosed(p.offset(-1,0,-1),p.offset(1,0,1)))
+                    if(l.hasChunkAt(pos)&&l.isEmptyBlock(pos)&&state.canSurvive(l,pos))spots.add(pos.immutable());
+                if(spots.isEmpty())continue;
+                var at=spots.get(l.random.nextInt(spots.size()));
+                if(l.setBlockAndUpdate(at,state))FlowerDust.active(l,at);
             }
-         }
-      }
-   }
+        }
+    }
 
-   static int tick(ManaBloom var0, ServerLevel var1, BlockPos var2, ManaBloom.Kind var3, int var4) {
-      boolean var5 = var1.dimensionType().hasSkyLight() && !var1.dimensionType().hasFixedTime() && MagicRules.night(var1.getDayTime());
-      AABB var6 = new AABB(var2).inflate(4.0, 2.0, 4.0);
-      switch (var3) {
-         case ICE:
-            if (var1.dimensionType().hasSkyLight() && !var1.dimensionType().hasFixedTime()) {
-               boolean var20 = var1.isRaining() && var1.canSeeSky(var2) && ((Biome)var1.getBiome(var2).value()).coldEnoughToSnow(var2);
-               int var25 = var20 ? 600 : 300;
-               if (var5 && var1.canSeeSky(var2)) {
-                  var0.moonlight = Math.min(600000, var0.moonlight + var25);
-                  var0.setChanged();
-                  return 0;
-               }
-
-               if (!var1.isDay()) {
-                  return 0;
-               }
-
-               int var30 = Math.min(var0.moonlight, Math.min(var4, var25));
-               var0.moonlight -= var30;
-               return var30;
+    static int tick(ManaBloom f,ServerLevel l,BlockPos p,Kind k,int room){
+        boolean night=l.dimensionType().hasSkyLight()&&!l.dimensionType().hasFixedTime()&&MagicRules.night(l.getDayTime());
+        var area=new AABB(p).inflate(4,2,4);
+        switch(k){
+            case ICE -> {
+                if(!l.dimensionType().hasSkyLight()||l.dimensionType().hasFixedTime())return 0;
+                boolean snow=l.isRaining()&&l.canSeeSky(p)&&l.getBiome(p).value().coldEnoughToSnow(p);
+                int rate=snow?600:300;
+                if(night && l.canSeeSky(p)){
+                    f.moonlight=Math.min(600000,f.moonlight+rate);
+                    f.setChanged();
+                    return 0;
+                }
+                if(!l.isDay())return 0;
+                int n=Math.min(f.moonlight,Math.min(room,rate));
+                f.moonlight-=n;
+                return n;
             }
-
-            return 0;
-         case PURE:
-            if (var4 >= 200 && !(AuraHelper.getFlux(var1, var2) < 1.0F)) {
-               float var19 = AuraHelper.drainFlux(var1, var2, 1.0F, false);
-               if (var19 > 0.0F && AuraHelper.canAcceptVis(var1, var2, 0.5F)) {
-                  AuraHelper.addVis(var1, var2, var19 * 0.5F);
-               }
-
-               return (int)(var19 * 200.0F);
+            case PURE -> {
+                if(room<200||AuraHelper.getFlux(l,p)<1)return 0;
+                float taken=AuraHelper.drainFlux(l,p,1,false);
+                if(taken>0 && AuraHelper.canAcceptVis(l,p,.5f))AuraHelper.addVis(l,p,taken*.5f);
+                return (int)(taken*200);
             }
-
-            return 0;
-         case ECLIPSE:
-            int var18 = var1.getMoonPhase() % 4;
-            return var5 && var1.canSeeSky(var2) ? Math.min(var4, var18 == 0 ? 450 : (var18 == 2 ? 150 : 225)) : 0;
-         case ROSE:
-            if (var4 < 300) {
-               return 0;
-            } else {
-               for (Direction var34 : Direction.values()) {
-                  BlockPos var11 = var2.relative(var34);
-                  if (var1.hasChunkAt(var11) && var1.getBlockEntity(var11) instanceof AbstractBlockEntityJar var12 && var12.amount() >= 1) {
-                     for (Holder var14 : var12.getContents(var1.registryAccess()).aspects()) {
-                        if (var12.drain(var14, 1)) {
-                           var12.setChanged();
-                           if (AuraHelper.canAcceptVis(var1, var2, 1.0F)) {
-                              AuraHelper.addVis(var1, var2, 1.0F);
-                           }
-
-                           var1.sendParticles(
-                              FlowerDust.dust(((IAspect)var14.value()).color() & 16777215, 0.85F),
-                              var2.getX() + 0.5,
-                              var2.getY() + 0.8,
-                              var2.getZ() + 0.5,
-                              3,
-                              0.18,
-                              0.1,
-                              0.18,
-                              0.01
-                           );
-                           return 300;
+            case ECLIPSE -> {
+                int phase=l.getMoonPhase()%4;
+                return night&&l.canSeeSky(p)?Math.min(room,phase==0?450:phase==2?150:225):0;
+            }
+            case ROSE -> {
+                if(room<300)return 0;
+                for(var d:Direction.values()){
+                    var q=p.relative(d);
+                    if(!l.hasChunkAt(q)||!(l.getBlockEntity(q) instanceof AbstractBlockEntityJar jar)||jar.amount()<1)continue;
+                    for(var a:jar.getContents(l.registryAccess()).aspects())if(jar.drain(a,1)){
+                        jar.setChanged();
+                        if(AuraHelper.canAcceptVis(l,p,1))AuraHelper.addVis(l,p,1);
+                        l.sendParticles(FlowerDust.dust(a.value().color()&0xffffff,.85f),p.getX()+.5,p.getY()+.8,p.getZ()+.5,3,.18,.1,.18,.01);
+                        return 300;
+                    }
+                }
+            }
+            case HEART,LILY -> {
+                if(k==LILY && room<50 || !fuel(f,l,area,room>=100||k==LILY))return 0;
+                if(k==HEART){
+                    for(var e:l.getEntitiesOfClass(LivingEntity.class,area)){
+                        if(!e.isAlive()||e.isSpectator()||!(e instanceof ServerPlayer || e instanceof TamableAnimal pet && pet.isTame() || e instanceof net.minecraft.world.entity.animal.horse.AbstractHorse h && h.isTamed()))continue;
+                        var bad=e.getActiveEffects().stream().map(m->m.getEffect()).filter(m->m.value().getCategory()==MobEffectCategory.HARMFUL).toList();
+                        if(bad.isEmpty()&&e.getHealth()>=e.getMaxHealth())continue;
+                        bad.forEach(e::removeEffect);
+                        e.heal(4);
+                        f.xpReserve--;f.setChanged();FlowerDust.active(l,p);
+                        return 0;
+                    }
+                    if(room<100)return 0;
+                }else{
+                    for(var q:BlockPos.betweenClosed(p.offset(-2,-2,-2),p.offset(2,2,2)))
+                        if(l.hasChunkAt(q)&&l.getBlockEntity(q) instanceof Machines machine&&!l.hasNeighborSignal(q)
+                            && machine.boostTick!=l.getGameTime()/20){
+                            machine.boostTick=l.getGameTime()/20;
+                            machine.run(l,q.immutable());
                         }
-                     }
-                  }
-               }
+                }
+                f.xpReserve--;f.setChanged();
+                return k==LILY?50:100;
             }
-         default:
-            return 0;
-         case HEART:
-         case LILY:
-            if ((var3 != ManaBloom.Kind.LILY || var4 >= 50) && fuel(var0, var1, var6, var4 >= 100 || var3 == ManaBloom.Kind.LILY)) {
-               if (var3 != ManaBloom.Kind.HEART) {
-                  for (BlockPos var23 : BlockPos.betweenClosed(var2.offset(-2, -2, -2), var2.offset(2, 2, 2))) {
-                     if (var1.hasChunkAt(var23)
-                        && var1.getBlockEntity(var23) instanceof Machines var28
-                        && !var1.hasNeighborSignal(var23)
-                        && var28.boostTick != var1.getGameTime() / 20L) {
-                        var28.boostTick = var1.getGameTime() / 20L;
-                        var28.run(var1, var23.immutable());
-                     }
-                  }
-               } else {
-                  for (LivingEntity var22 : var1.getEntitiesOfClass(LivingEntity.class, var6)) {
-                     if (var22.isAlive()
-                        && !var22.isSpectator()
-                        && (
-                           var22 instanceof ServerPlayer
-                              || var22 instanceof TamableAnimal var26 && var26.isTame()
-                              || var22 instanceof AbstractHorse var32 && var32.isTamed()
-                        )) {
-                        var var27 = var22.getActiveEffects()
-                           .stream()
-                           .map(var0x -> var0x.getEffect())
-                           .filter(var0x -> ((MobEffect)var0x.value()).getCategory() == MobEffectCategory.HARMFUL)
-                           .toList();
-                        if (!var27.isEmpty() || !(var22.getHealth() >= var22.getMaxHealth())) {
-                           var27.forEach(var22::removeEffect);
-                           var22.heal(4.0F);
-                           var0.xpReserve--;
-                           var0.setChanged();
-                           FlowerDust.active(var1, var2);
-                           return 0;
-                        }
-                     }
-                  }
-
-                  if (var4 < 100) {
-                     return 0;
-                  }
-               }
-
-               var0.xpReserve--;
-               var0.setChanged();
-               return var3 == ManaBloom.Kind.LILY ? 50 : 100;
+            case RED,ANCIENT -> {
+                int n=0;
+                if(k==ANCIENT){
+                    if(AuraHelper.canAcceptVis(l,p,1))AuraHelper.addVis(l,p,1);
+                    if(night)n=Math.min(room,300);
+                    if(room-n>=150 && fuel(f,l,area,true)){
+                        int used=Math.min(10,Math.min(f.xpReserve,(room-n)/150));
+                        f.xpReserve-=used;n+=used*150;
+                    }
+                }
+                for(var e:l.getEntitiesOfClass(Mob.class,area)){
+                    if(room-n<200)break;
+                    if(!(e instanceof Enemy)||!e.isAlive()||e instanceof TamableAnimal pet&&pet.isTame())continue;
+                    if(k==RED){
+                        var pull=p.getCenter().subtract(e.position()).normalize().scale(.28);
+                        e.push(pull.x,0,pull.z);
+                    }
+                    if(e.hurt(l.damageSources().magic(),k==RED?3:4))n+=k==RED&&!e.isAlive()?800:200;
+                }
+                return Math.min(room,n);
             }
-
-            return 0;
-         case RED:
-         case ANCIENT:
-            int var7 = 0;
-            if (var3 == ManaBloom.Kind.ANCIENT) {
-               if (AuraHelper.canAcceptVis(var1, var2, 1.0F)) {
-                  AuraHelper.addVis(var1, var2, 1.0F);
-               }
-
-               if (var5) {
-                  var7 = Math.min(var4, 300);
-               }
-
-               if (var4 - var7 >= 150 && fuel(var0, var1, var6, true)) {
-                  int var8 = Math.min(10, Math.min(var0.xpReserve, (var4 - var7) / 150));
-                  var0.xpReserve -= var8;
-                  var7 += var8 * 150;
-               }
-            }
-
-            for (Mob var9 : var1.getEntitiesOfClass(Mob.class, var6)) {
-               if (var4 - var7 < 200) {
-                  break;
-               }
-
-               if (var9 instanceof Enemy && var9.isAlive() && !(var9 instanceof TamableAnimal var10 && var10.isTame())) {
-                  if (var3 == ManaBloom.Kind.RED) {
-                     Vec3 var31 = var2.getCenter().subtract(var9.position()).normalize().scale(0.28);
-                     var9.push(var31.x, 0.0, var31.z);
-                  }
-
-                  if (var9.hurt(var1.damageSources().magic(), var3 == ManaBloom.Kind.RED ? 3.0F : 4.0F)) {
-                     var7 += var3 == ManaBloom.Kind.RED && !var9.isAlive() ? 800 : 200;
-                  }
-               }
-            }
-
-            return Math.min(var4, var7);
-      }
-   }
-
-   static boolean fuel(ManaBloom var0, ServerLevel var1, AABB var2, boolean var3) {
-      if (var0.xpReserve > 0) {
-         return true;
-      } else if (!var3) {
-         return false;
-      } else {
-         for (ExperienceOrb var5 : var1.getEntitiesOfClass(ExperienceOrb.class, var2)) {
-            if (var5.isAlive() && var5.getValue() >= 1) {
-               CompoundTag var6 = var5.saveWithoutId(new CompoundTag());
-               int var7 = var6.getInt("Count");
-               var0.xpReserve = var5.getValue();
-               if (var7 <= 1) {
-                  var5.discard();
-               } else {
-                  var6.putInt("Count", var7 - 1);
-                  var5.load(var6);
-               }
-
-               var0.setChanged();
-               return true;
-            }
-         }
-
-         return false;
-      }
-   }
-
-   record Pair(ManaBloom.Kind a, ManaBloom.Kind b, ManaBloom.Kind child, int perThousand) {
-   }
+            default -> {return Seasons.tick(f,l,p,k,area,room,night);}
+        }
+        return 0;
+    }
+    static boolean fuel(ManaBloom f,ServerLevel l,AABB area,boolean collect){
+        if(f.xpReserve>0)return true;
+        if(!collect)return false;
+        for(var orb:l.getEntitiesOfClass(ExperienceOrb.class,area)){
+            if(!orb.isAlive()||orb.getValue()<1)continue;
+            var t=orb.saveWithoutId(new CompoundTag());
+            int count=t.getInt("Count");
+            f.xpReserve=orb.getValue();
+            if(count<=1)orb.discard();
+            else {t.putInt("Count",count-1);orb.load(t);}
+            f.setChanged();
+            return true;
+        }
+        return false;
+    }
 }
+

@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "bt.event.title",
+  "icons": [
+    "botanic_thaumaturge:aura_compass"
+  ],
+  "parents": [
+    "botanic_thaumaturge:vis_converter"
+  ],
+  "column": -6,
+  "row": -4,
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.event.study",
+      "recipes": []
+    }
+  ]
+}

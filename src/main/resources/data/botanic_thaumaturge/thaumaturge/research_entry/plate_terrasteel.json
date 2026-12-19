@@ -1,0 +1,21 @@
+{
+  "category": "thaumaturge:botanical_golemancy",
+  "name": "item.botanic_thaumaturge.plate_terrasteel",
+  "column": 0,
+  "row": -6,
+  "parents": [
+    "botanic_thaumaturge:plate_manasteel"
+  ],
+  "icons": [
+    "botanic_thaumaturge:plate_terrasteel"
+  ],
+  "stages": [
+    {
+      "text": "bt.furnace.plate_terrasteel",
+      "recipes": [
+        "botanic_thaumaturge:plate_terrasteel"
+      ]
+    }
+  ],
+  "complexity": 2
+}

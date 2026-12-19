@@ -1,0 +1,86 @@
+{
+  "category": "botania:bt_fauna",
+  "name": "bt.herald.name",
+  "icon": "botanic_thaumaturge:portrait_crystal_herald",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:portrait_crystal_herald",
+      "text": "bt.herald.find"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.herald.visits"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.herald.guard"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.herald.guard2"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.herald.bond"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.herald.call"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:solid_luminarium",
+      "text": "bt.herald.sky"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "botanic_thaumaturge:luminarium_smelting",
+      "text": "bt.herald.refine"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:portrait_solar_herald",
+      "text": "bt.herald.byday"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:sun_aster",
+      "item2": "botanic_thaumaturge:sun_poppy",
+      "text": "bt.herald.range"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:portrait_lunar_herald",
+      "text": "bt.herald.bynight"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:moon_bell",
+      "item2": "botanic_thaumaturge:moon_lotus",
+      "text": "bt.herald.range"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:portrait_fractured_herald",
+      "text": "bt.herald.field_fractured"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "bt.lunar.dark",
+      "item": "botanic_thaumaturge:portrait_dark_herald"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.lunar.work"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.dark.affection"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.dark.guard"
+    }
+  ]
+}

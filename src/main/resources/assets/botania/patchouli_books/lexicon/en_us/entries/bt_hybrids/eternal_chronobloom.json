@@ -1,0 +1,12 @@
+{
+  "name": "block.botanic_thaumaturge.eternal_chronobloom",
+  "category": "botania:bt_hybrids",
+  "icon": "botanic_thaumaturge:eternal_chronobloom",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:eternal_chronobloom",
+      "text": "bt.flowers.eternal_chronobloom"
+    }
+  ]
+}

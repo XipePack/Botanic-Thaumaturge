@@ -19,6 +19,10 @@
     {
       "type": "patchouli:text",
       "text": "bt.res.skill"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.lunar.blocks"
     }
   ]
 }

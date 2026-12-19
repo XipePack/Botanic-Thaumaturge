@@ -1,0 +1,12 @@
+{
+  "name": "item.botanic_thaumaturge.astral_apple",
+  "category": "botania:bt_grove",
+  "icon": "botanic_thaumaturge:astral_apple",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:astral_apple",
+      "text": "bt.apple.garden"
+    }
+  ]
+}

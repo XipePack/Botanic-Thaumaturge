@@ -1,0 +1,33 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "botanic_thaumaturge:block/living_alembic"
+      }
+    },
+    {
+      "apply": {
+        "model": "botanic_thaumaturge:block/living_alembic_pane",
+        "y": 0
+      }
+    },
+    {
+      "apply": {
+        "model": "botanic_thaumaturge:block/living_alembic_pane",
+        "y": 90
+      }
+    },
+    {
+      "apply": {
+        "model": "botanic_thaumaturge:block/living_alembic_pane",
+        "y": 180
+      }
+    },
+    {
+      "apply": {
+        "model": "botanic_thaumaturge:block/living_alembic_pane",
+        "y": 270
+      }
+    }
+  ]
+}

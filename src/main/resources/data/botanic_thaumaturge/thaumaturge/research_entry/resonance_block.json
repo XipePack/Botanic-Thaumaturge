@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "block.botanic_thaumaturge.resonance_block",
+  "icons": [
+    "botanic_thaumaturge:resonance_block"
+  ],
+  "parents": [
+    "botanic_thaumaturge:heralds"
+  ],
+  "column": 13,
+  "row": -10,
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.lunar.research.resonance_block",
+      "recipes": []
+    }
+  ]
+}

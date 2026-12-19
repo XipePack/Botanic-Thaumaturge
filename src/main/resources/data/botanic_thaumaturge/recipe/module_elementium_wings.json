@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "MCM",
+    " G "
+  ],
+  "key": {
+    "R": {
+      "item": "botania:rune_air"
+    },
+    "M": {
+      "item": "botania:elementium_ingot"
+    },
+    "C": {
+      "item": "botanic_thaumaturge:astral_feather"
+    },
+    "G": {
+      "item": "thaumaturge:mechanism_complex"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:module_elementium_wings",
+    "count": 1
+  }
+}

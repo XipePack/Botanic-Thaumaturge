@@ -1,0 +1,75 @@
+{
+  "keys": {
+    "A": {
+      "source": {
+        "type": "block",
+        "block": "botanic_thaumaturge:living_alembic"
+      },
+      "target": {
+        "type": "block",
+        "block": "thaumaturge:advanced_alchemical_furnace_alembic_placeholder"
+      }
+    },
+    "C": {
+      "source": {
+        "type": "block",
+        "block": "botanic_thaumaturge:living_construct"
+      },
+      "target": {
+        "type": "block",
+        "block": "thaumaturge:advanced_alchemical_furnace_construct_placeholder"
+      }
+    },
+    "F": {
+      "source": {
+        "type": "block",
+        "block": "botanic_thaumaturge:living_smelter"
+      },
+      "target": {
+        "type": "state",
+        "state": {
+          "Name": "thaumaturge:advanced_alchemical_furnace",
+          "Properties": {
+            "bt_plated": "true",
+            "lit": "false"
+          }
+        }
+      }
+    },
+    "N": {
+      "source": {
+        "type": "block",
+        "block": "botanic_thaumaturge:living_housing"
+      },
+      "target": {
+        "type": "block",
+        "block": "thaumaturge:advanced_alchemical_furnace_nozzle"
+      }
+    },
+    "V": {
+      "source": {
+        "type": "block",
+        "block": "botanic_thaumaturge:living_housing"
+      },
+      "target": {
+        "type": "block",
+        "block": "thaumaturge:advanced_alchemical_furnace_advanced_construct_placeholder"
+      }
+    }
+  },
+  "pattern": [
+    [
+      "ACA",
+      "C C",
+      "ACA"
+    ],
+    [
+      "VNV",
+      "NFN",
+      "VNV"
+    ]
+  ],
+  "x_size": 3,
+  "y_size": 2,
+  "z_size": 3
+}

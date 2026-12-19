@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "entity.botanic_thaumaturge.lunar_herald",
+  "parents": [
+    "botanic_thaumaturge:heralds"
+  ],
+  "column": 17,
+  "row": -2,
+  "icons": [
+    "botanic_thaumaturge:portrait_lunar_herald"
+  ],
+  "stages": [
+    {
+      "text": "bt.herald.field_lunar",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

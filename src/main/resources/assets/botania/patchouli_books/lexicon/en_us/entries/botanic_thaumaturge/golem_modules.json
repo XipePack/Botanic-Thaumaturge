@@ -1,0 +1,41 @@
+{
+  "category": "botania:botanic_thaumaturge",
+  "name": "bt.modules.title",
+  "icon": "botanic_thaumaturge:module_mana_heart",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "bt.modules.intro"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:module_mana_heart",
+      "text": "golem.addon.text.botanic_thaumaturge.module_mana_heart"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:module_elementium_wings",
+      "text": "golem.addon.text.botanic_thaumaturge.module_elementium_wings"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:module_astral_sight",
+      "text": "golem.addon.text.botanic_thaumaturge.module_astral_sight"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:module_noctalium_plating",
+      "text": "golem.addon.text.botanic_thaumaturge.module_noctalium_plating"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:module_magnet",
+      "text": "golem.addon.text.botanic_thaumaturge.module_magnet"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:module_vis_repair",
+      "text": "golem.addon.text.botanic_thaumaturge.module_vis_repair"
+    }
+  ]
+}

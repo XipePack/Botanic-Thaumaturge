@@ -1,0 +1,29 @@
+{
+  "category": "thaumaturge:botanical_golemancy",
+  "name": "bt.golem.frame_manasteel.name",
+  "column": -3,
+  "row": 0,
+  "parents": [
+    "botanic_thaumaturge:living_frames"
+  ],
+  "icons": [
+    "botania:manasteel_ingot"
+  ],
+  "stages": [
+    {
+      "text": "bt.golem.frame_manasteel.study",
+      "obtain": [
+        {
+          "items": [
+            "botania:manasteel_ingot"
+          ],
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "bt.golem.frame_manasteel.text"
+    }
+  ],
+  "complexity": 1
+}

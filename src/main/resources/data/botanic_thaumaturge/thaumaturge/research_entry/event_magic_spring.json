@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "bt.event.magic_spring",
+  "icons": [
+    "botanic_thaumaturge:astral_apple"
+  ],
+  "parents": [
+    "botanic_thaumaturge:world_events"
+  ],
+  "column": -10,
+  "row": -2,
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.event.magic_spring.study",
+      "recipes": []
+    }
+  ]
+}

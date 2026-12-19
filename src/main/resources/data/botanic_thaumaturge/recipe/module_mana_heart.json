@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "MCM",
+    " G "
+  ],
+  "key": {
+    "R": {
+      "item": "botania:rune_mana"
+    },
+    "M": {
+      "item": "botanic_thaumaturge:plate_manasteel"
+    },
+    "C": {
+      "item": "botania:mana_diamond"
+    },
+    "G": {
+      "item": "thaumaturge:mechanism_complex"
+    }
+  },
+  "result": {
+    "id": "botanic_thaumaturge:module_mana_heart",
+    "count": 1
+  }
+}

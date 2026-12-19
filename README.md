@@ -1,16 +1,18 @@
 <img src="src/main/resources/botanic_thaumaturge.png" width="112" alt="Botanic Thaumaturge">
 
-# Botanic Thaumaturge 0.17.0
+# Botanic Thaumaturge 0.18.0
 
 A NeoForge 1.21.1 addon that connects Botania Revived and Thaumaturge. Grow hybrid flowers in glasshouses, encounter magical creatures, channel mana through arcane devices and infuse equipment at the Prismatic Altar.
 
-[Release notes](docs/releases/0.17.0.md) · [Building](BUILDING.md) · [Credits](CREDITS.md)
+[Release notes](docs/releases/0.18.0.md) · [Building](BUILDING.md) · [Credits](CREDITS.md)
+
+## What's new
+
+Meet the three fairy queens and their heralds, build resource mines, and explore botanical golemancy. This release adds lunar boss encounters, legendary artifacts, world events, and new animations. GeckoLib 4.9.6 is now required alongside Botania Revived, Thaumaturge and Curios.
 
 ## Source provenance
 
-This tree was recovered from the distributed 0.17.0 JAR using Vineflower 1.11.1 and Java 21. Local names and comments were lost during compilation. The Java code includes manual corrections. The 1,402 packaged resources were checked byte for byte against the original. The published checksum applies only to the original JAR.
-
-A clean build with Java 21 and Gradle 8.14.3 succeeded. The rebuilt JAR differs from the original in bytecode and manifest. It contains 132 classes instead of 133 because the separate compiler-generated ArcaneRenderer$1 switch map is absent. In-game behavior has not been verified.
+This branch builds on the 0.17.0 sources recovered with Vineflower 1.11.1. It incorporates the development changes through 0.23.3 under the public version 0.18.0. The distributed binary retains the original compiled classes. A source build can differ in bytecode, including a compiler-generated switch map in ArcaneRenderer.
 
 Please report addon bugs here with mod versions and reproduction steps. Include the structure layout for altar or greenhouse issues. The Botania Revived and Thaumaturge teams do not maintain this addon.
 

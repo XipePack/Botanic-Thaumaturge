@@ -1,202 +1,150 @@
 package dev.bt;
 
+/** Joint coordinates in sixteenths of a block, with the ground at y=24. */
 final class SpiritDesign extends FaunaDesign {
-   SpiritDesign(String var1) {
-      switch (var1) {
-         case "flower_fairy":
-            this.fairy();
-            break;
-         case "astral_deer":
-            this.stag();
-            break;
-         case "mana_dragon":
-            this.drake();
-            break;
-         case "flux_parasite":
-            this.mite();
-            break;
-         case "void_watcher":
-            this.watcher();
-            break;
-         default:
-            throw new IllegalArgumentException(var1);
-      }
-   }
-
-   void fairy() {
-      this.joint("head", "root", 0.0F, 15.0F, 0.0F, 0.0F, 0.0F, 0.0F);
-      this.b("head", 7, 0.0F, 0.0F, 0.0F, 5, 4, 4, new float[0]);
-      this.b("head", 1, 0.0F, -2.0F, 0.0F, 6, 2, 5, new float[0]);
-      this.b("head", 5, 0.0F, 0.0F, 2.0F, 5, 5, 1, new float[0]);
-      this.b("root", 5, 0.0F, 18.0F, 0.0F, 3, 4, 3, new float[0]);
-      this.b("root", 8, 0.0F, 17.8F, -1.7F, 1, 1, 1, new float[]{0.0F, 0.0F, 0.78F});
-
-      for (int var1 = 0; var1 < 6; var1++) {
-         float var2 = var1 * 1.0472F;
-         float var3 = (float)Math.sin(var2);
-         float var4 = (float)Math.cos(var2);
-         this.b("root", 2, var3 * 2.0F, 20.0F, var4 * 2.0F, 2, 3, 1, new float[]{0.6F, var2, 0.0F});
-         this.b("head", 2, var3 * 2.0F, -3.0F, var4 * 2.0F, 2, 2, 1, new float[]{-0.65F, var2, 0.0F});
-      }
-
-      this.b("head", 6, 0.0F, -3.6F, 0.0F, 2, 1, 2, new float[0]);
-
-      for (int var9 : new int[]{-1, 1}) {
-         this.b("head", 0, var9 * 1.3F, 0.2F, -2.0F, 1, 2, 1, new float[0]);
-         this.b("head", 4, var9 * 1.3F, 0.6F, -2.1F, 1, 1, 1, new float[0]);
-         this.b("head", 5, var9 * 2.7F, -0.5F, -1.0F, 1, 3, 2, new float[]{0.0F, 0.0F, 0.3F * var9});
-         this.b("root", 7, var9 * 2.4F, 18.0F, 0.0F, 1, 3, 1, new float[]{0.0F, 0.0F, -var9 * 0.5F});
-         this.b("root", 1, var9, 22.0F, 0.0F, 1, 3, 1, new float[]{-0.25F});
-         String var5 = "wing" + var9;
-         this.joint(var5, "root", var9, 17.0F, 1.5F, 0.0F, 0.0F, 0.0F);
-         this.b(var5, 3, 3 * var9, -2.0F, 0.0F, 6, 3, 1, new float[]{0.0F, 0.0F, -0.55F * var9});
-         this.b(var5, 4, 5 * var9, -4.0F, 0.0F, 3, 1, 1, new float[]{0.0F, 0.0F, -0.55F * var9});
-         this.b(var5, 3, 2 * var9, 1.0F, 0.0F, 4, 2, 1, new float[]{0.0F, 0.0F, 0.45F * var9});
-         this.b(var5, 8, 4 * var9, 2.0F, 0.0F, 1, 1, 1, new float[0]);
-      }
-   }
-
-   void stag() {
-      this.b("root", 1, 0.0F, 8.0F, 0.0F, 10, 10, 19, new float[0]);
-      this.b("root", 2, 0.0F, 6.0F, 0.0F, 11, 5, 17, new float[0]);
-      this.b("root", 7, 0.0F, 11.0F, -7.0F, 7, 5, 5, new float[]{0.25F});
-      this.b("root", 1, 0.0F, 2.0F, -9.0F, 7, 13, 7, new float[]{0.38F});
-      this.b("root", 6, 0.0F, 1.0F, -9.6F, 8, 2, 8, new float[]{0.38F});
-      this.b("root", 8, 0.0F, 2.0F, -14.0F, 2, 2, 1, new float[]{0.0F, 0.0F, 0.78F});
-      this.b("root", 7, 0.0F, 6.0F, 10.0F, 3, 6, 3, new float[]{-0.55F});
-      this.joint("head", "root", 0.0F, -5.0F, -11.0F, 0.0F, 0.0F, 0.0F);
-      this.b("head", 2, 0.0F, 0.0F, 0.0F, 7, 7, 8, new float[0]);
-      this.b("head", 7, 0.0F, 2.0F, -5.0F, 5, 4, 5, new float[]{0.23F});
-      this.b("head", 0, 0.0F, 1.0F, -7.0F, 4, 2, 2, new float[0]);
-      this.b("head", 6, 0.0F, -1.0F, -4.0F, 2, 2, 1, new float[]{0.0F, 0.0F, 0.78F});
-
-      for (int var4 : new int[]{-1, 1}) {
-         this.b("head", 4, 3 * var4, 0.2F, -3.8F, 1, 2, 1, new float[0]);
-         this.b("head", 1, 5 * var4, -2.0F, 1.0F, 5, 2, 3, new float[]{0.0F, 0.0F, -var4 * 0.48F});
-         this.b("head", 3, 3 * var4, -5.0F, 0.0F, 2, 6, 2, new float[]{0.22F, 0.0F, var4 * 0.38F});
-         this.b("head", 4, 6 * var4, -8.0F, 1.0F, 2, 7, 2, new float[]{-0.26F, 0.0F, var4 * 0.8F});
-         this.b("head", 8, 8 * var4, -12.0F, 2.0F, 1, 5, 1, new float[]{-0.15F, 0.0F, var4 * 0.12F});
-
-         for (int var5 = 0; var5 < 2; var5++) {
-            this.b("head", 4, (4 + var5 * 2) * var4, -9 - var5, 0.0F, 1, 5, 1, new float[]{0.5F, 0.0F, -var4 * 0.22F});
-            this.b("head", 8, (3.5F + var5 * 2) * var4, -11 - var5, -1.0F, 1, 1, 1, new float[0]);
-         }
-
-         for (int var10 = 0; var10 < 6; var10++) {
-            double var6 = var10 * 1.5;
-            this.b("root", 8, 5.55F * var4, 6.0F + (float)Math.sin(var6), var10 * 2.5F - 6.0F, 1, 1, 1, new float[0]);
-            if (var10 < 5) {
-               this.b(
-                  "root",
-                  4,
-                  5.56F * var4,
-                  6.0F + 0.5F * (float)(Math.sin(var6) + Math.sin(var6 + 1.5)),
-                  var10 * 2.5F - 4.75F,
-                  1,
-                  1,
-                  2,
-                  new float[]{-0.46F * (float)Math.cos(var6 + 0.75)}
-               );
+    SpiritDesign(String id){
+        super();
+        switch(id){
+            case "flower_fairy" -> fairy();
+            case "astral_deer" -> stag();
+            case "mana_dragon" -> drake();
+            case "flux_parasite" -> mite();
+            case "void_watcher" -> watcher();
+            default -> throw new IllegalArgumentException(id);
+        }
+    }
+    void fairy(){
+        joint("head",R,0,15,0,0,0,0);
+        b("head",7,0,0,0,5,4,4);
+        b("head",1,0,-2,0,6,2,5);
+        b("head",5,0,0,2,5,5,1);
+        b(R,5,0,18,0,3,4,3);
+        b(R,8,0,17.8f,-1.7f,1,1,1,0,0,.78f);
+        for(int i=0;i<6;i++){
+            float a=i*1.0472f;
+            float x=(float)Math.sin(a),z=(float)Math.cos(a);
+            b(R,2,x*2,20,z*2,2,3,1,.6f,a,0);
+            b("head",2,x*2,-3,z*2,2,2,1,-.65f,a,0);
+        }
+        b("head",6,0,-3.6f,0,2,1,2);
+        for(int s:new int[]{-1,1}){
+            b("head",0,s*1.3f,.2f,-2,1,2,1);
+            b("head",4,s*1.3f,.6f,-2.1f,1,1,1);
+            b("head",5,s*2.7f,-.5f,-1,1,3,2,0,0,.3f*s);
+            joint("arm"+s,R,s*1.7f,16.7f,0,0,0,-s*.5f);
+            b("arm"+s,7,0,1.5f,0,1,3,1);
+            b(R,1,s,22,0,1,3,1,-.25f);
+            String w="wing"+s;
+            joint(w,R,s,17,1.5f,0,0,0);
+            b(w,3,3*s,-2,0,6,3,1,0,0,-.55f*s);
+            b(w,4,5*s,-4,0,3,1,1,0,0,-.55f*s);
+            b(w,3,2*s,1,0,4,2,1,0,0,.45f*s);
+            b(w,8,4*s,2,0,1,1,1);
+        }
+    }
+    void stag(){
+        b(R,1,0,8,0,10,10,19);
+        b(R,2,0,6,0,11,5,17);
+        b(R,7,0,11,-7,7,5,5,.25f);
+        b(R,1,0,2,-9,7,13,7,.38f);
+        b(R,6,0,1,-9.6f,8,2,8,.38f);
+        b(R,8,0,2,-14,2,2,1,0,0,.78f);
+        b(R,7,0,6,10,3,6,3,-.55f);
+        joint("head",R,0,-5,-11,0,0,0);
+        b("head",2,0,0,0,7,7,8);
+        b("head",7,0,2,-5,5,4,5,.23f);
+        b("head",0,0,1,-7,4,2,2);
+        b("head",6,0,-1,-4,2,2,1,0,0,.78f);
+        for(int s:new int[]{-1,1}){
+            b("head",4,3*s,.2f,-3.8f,1,2,1);
+            b("head",1,5*s,-2,1,5,2,3,0,0,-s*.48f);
+            b("head",3,3*s,-5,0,2,6,2,.22f,0,s*.38f);
+            b("head",4,6*s,-8,1,2,7,2,-.26f,0,s*.8f);
+            b("head",8,8*s,-12,2,1,5,1,-.15f,0,s*.12f);
+            for(int j=0;j<2;j++){
+                b("head",4,(4+j*2)*s,-9-j,0,1,5,1,.5f,0,-s*.22f);
+                b("head",8,(3.5f+j*2)*s,-11-j,-1,1,1,1);
             }
-         }
-
-         for (int var8 : new int[]{-1, 1}) {
-            String var9 = "leg" + var4 + "_" + var8;
-            this.joint(var9, "root", var4 * 3, 10.0F, var8 * 6, 0.0F, 0.0F, 0.0F);
-            this.b(var9, 1, 0.0F, 2.0F, 0.0F, 4, 6, 5, new float[0]);
-            this.b(var9, 2, 0.0F, 8.0F, 0.0F, 2, 9, 2, new float[0]);
-            this.b(var9, 6, 0.0F, 10.0F, 0.0F, 3, 1, 3, new float[0]);
-            this.b(var9, 0, 0.0F, 13.0F, -0.5F, 3, 2, 4, new float[0]);
-         }
-      }
-   }
-
-   void drake() {
-      this.b("root", 1, 0.0F, 17.0F, 0.0F, 7, 7, 10, new float[0]);
-      this.b("root", 7, 0.0F, 19.0F, -1.0F, 6, 4, 9, new float[0]);
-      this.joint("head", "root", 0.0F, 14.0F, -5.0F, 0.0F, 0.0F, 0.0F);
-      this.b("head", 2, 0.0F, 0.0F, 0.0F, 8, 7, 7, new float[0]);
-      this.b("head", 1, 0.0F, 1.0F, -4.0F, 6, 3, 4, new float[0]);
-      this.b("head", 7, 0.0F, 2.7F, -4.0F, 5, 1, 4, new float[0]);
-      this.b("head", 8, 0.0F, -2.0F, -3.6F, 2, 2, 1, new float[]{0.0F, 0.0F, 0.78F});
-
-      for (int var4 : new int[]{-1, 1}) {
-         this.b("head", 0, 3 * var4, 0.0F, -3.5F, 2, 3, 1, new float[0]);
-         this.b("head", 4, 3 * var4, 0.4F, -3.7F, 1, 2, 1, new float[0]);
-         this.b("head", 6, 3 * var4, -4.0F, 2.0F, 2, 5, 2, new float[]{-0.65F, 0.0F, var4 * 0.3F});
-         this.b("head", 3, 4.5F * var4, 0.0F, 1.0F, 1, 3, 5, new float[]{-0.4F, 0.0F, var4 * 0.4F});
-         String var5 = "wing" + var4;
-         this.joint(var5, "root", 3 * var4, 15.0F, 0.0F, 0.0F, 0.0F, 0.0F);
-
-         for (int var6 = 0; var6 < 3; var6++) {
-            this.b(var5, 3, (5 - var6) * var4, -2 + var6, 2 * var6, 9 - var6 * 2, 1, 2, new float[]{0.0F, 0.0F, -var4 * 0.45F});
-            this.b(var5, 4, (9 - 2 * var6) * var4, -4 + 2 * var6, 2 * var6, 2, 1, 2, new float[0]);
-         }
-
-         this.b(var5, 6, 5 * var4, -2.3F, -1.0F, 11, 1, 1, new float[]{0.0F, 0.0F, -var4 * 0.45F});
-
-         for (int var9 : new int[]{-1, 1}) {
-            this.b("root", 2, var4 * 3, 20.0F, 3 * var9, 3, 4, 3, new float[]{-0.3F});
-            this.b("root", 7, var4 * 3, 22.0F, 3 * var9, 2, 1, 3, new float[0]);
-         }
-      }
-
-      for (int var10 = 0; var10 < 4; var10++) {
-         this.joint("tail" + var10, var10 == 0 ? "root" : "tail" + (var10 - 1), 0.0F, var10 == 0 ? 17.0F : 0.0F, var10 == 0 ? 4.0F : 3.0F, -0.13F, 0.0F, 0.0F);
-         this.b("tail" + var10, var10 == 3 ? 4 : 1, 0.0F, 0.0F, 1.5F, 4 - var10, 4 - var10, 4, new float[0]);
-         this.b("tail" + var10, 4, 0.0F, -2.0F + var10 * 0.4F, 1.0F, 1, 2, 2, new float[]{0.45F});
-      }
-   }
-
-   void mite() {
-      this.b("root", 0, 0.0F, 18.0F, -3.0F, 9, 6, 7, new float[0]);
-      this.b("root", 1, 0.0F, 16.0F, 4.0F, 11, 9, 10, new float[0]);
-      this.b("root", 2, 0.0F, 12.0F, 4.0F, 9, 3, 8, new float[0]);
-      this.b("root", 4, 0.0F, 11.0F, 4.0F, 4, 2, 4, new float[]{0.0F, 0.785F, 0.0F});
-
-      for (int var4 : new int[]{-1, 1}) {
-         this.b("root", 6, 2 * var4, 21.0F, -7.0F, 2, 5, 2, new float[]{0.45F, 0.0F, -var4 * 0.28F});
-         this.b("root", 4, 2 * var4, 17.0F, -6.7F, 2, 2, 1, new float[0]);
-
-         for (int var5 = 0; var5 < 3; var5++) {
-            this.b("root", 8, (1 + var5) * var4, 15.5F, -6.6F, 1, 1, 1, new float[0]);
-            this.b("root", 3, (3 + var5) * var4, 13 + var5, 4.0F, 1, 2, 8, new float[]{0.0F, 0.0F, var4 * 0.5F});
-         }
-
-         for (int var7 = 0; var7 < 4; var7++) {
-            String var6 = "leg" + var4 + "_" + var7;
-            this.joint(var6, "root", 4 * var4, 18.0F, -4 + var7 * 3, 0.0F, var4 * (0.8F - var7 * 0.53F), 0.0F);
-            this.b(var6, 1, 3 * var4, -2.0F, 0.0F, 8, 2, 2, new float[]{0.0F, 0.0F, -var4 * 0.55F});
-            this.b(var6, 4, 6 * var4, -4.0F, 0.0F, 2, 2, 2, new float[0]);
-            this.b(var6, 0, 7.5F * var4, 1.0F, 0.0F, 2, 10, 2, new float[]{0.0F, 0.0F, -var4 * 0.29F});
-         }
-      }
-   }
-
-   void watcher() {
-      this.joint("head", "root", 0.0F, 10.0F, 0.0F, 0.0F, 0.0F, 0.0F);
-      this.b("head", 1, 0.0F, 0.0F, 0.0F, 11, 11, 8, new float[]{0.0F, 0.0F, 0.785F});
-      this.b("head", 3, 0.0F, 0.0F, -4.0F, 9, 9, 1, new float[]{0.0F, 0.0F, 0.785F});
-      this.b("head", 7, 0.0F, 0.0F, -4.7F, 10, 5, 1, new float[0]);
-      this.b("head", 4, 0.0F, 0.0F, -5.0F, 5, 6, 1, new float[0]);
-      this.b("head", 0, 0.0F, 0.0F, -5.7F, 2, 5, 1, new float[0]);
-      this.b("head", 8, -1.0F, -1.0F, -6.0F, 1, 1, 1, new float[0]);
-      this.joint("halo", "root", 0.0F, 10.0F, 1.0F, 0.0F, 0.0F, 0.0F);
-
-      for (int var1 = 0; var1 < 8; var1++) {
-         float var2 = var1 * 0.785398F;
-         float var3 = (float)Math.sin(var2);
-         float var4 = -((float)Math.cos(var2));
-         this.b("halo", 6, 10.0F * var3, 10.0F * var4, 0.0F, 7, 1, 2, new float[]{0.0F, 0.0F, var2});
-         this.b("halo", 2, 11.0F * var3, 11.0F * var4, 0.0F, 3, 4, 3, new float[]{0.0F, 0.0F, var2});
-         this.b("halo", 8, 11.0F * var3, 11.0F * var4, -1.7F, 1, 2, 1, new float[]{0.0F, 0.0F, var2});
-      }
-
-      for (int var5 = -2; var5 <= 2; var5++) {
-         String var6 = "veil" + var5;
-         this.joint(var6, "root", var5 * 2.4F, 14.0F, 0.0F, 0.0F, 0.0F, 0.0F);
-         this.b(var6, 1, 0.0F, 4.0F, 0.0F, 2, 10 - Math.abs(var5) * 2, 2, new float[0]);
-         this.b(var6, 4, 0.0F, 9 - Math.abs(var5), 0.0F, 1, 2, 1, new float[0]);
-      }
-   }
+            for(int i=0;i<6;i++){
+                double a=i*1.5;
+                b(R,8,5.55f*s,6+(float)Math.sin(a),i*2.5f-6,1,1,1);
+                if(i<5)b(R,4,5.56f*s,6+.5f*(float)(Math.sin(a)+Math.sin(a+1.5)),i*2.5f-4.75f,1,1,2,-.46f*(float)Math.cos(a+.75));
+            }
+            for(int z:new int[]{-1,1}){
+                String l="leg"+s+"_"+z;
+                joint(l,R,s*3,10,z*6,0,0,0);
+                b(l,1,0,2,0,4,6,5);b(l,2,0,8,0,2,9,2);
+                b(l,6,0,10,0,3,1,3);b(l,0,0,13,-.5f,3,2,4);
+            }
+        }
+    }
+    void drake(){
+        b(R,1,0,17,0,7,7,10);
+        b(R,7,0,19,-1,6,4,9);
+        joint("head",R,0,14,-5,0,0,0);
+        b("head",2,0,0,0,8,7,7);b("head",1,0,1,-4,6,3,4);
+        b("head",7,0,2.7f,-4,5,1,4);
+        b("head",8,0,-2,-3.6f,2,2,1,0,0,.78f);
+        for(int s:new int[]{-1,1}){
+            b("head",0,3*s,0,-3.5f,2,3,1);
+            b("head",4,3*s,.4f,-3.7f,1,2,1);
+            b("head",6,3*s,-4,2,2,5,2,-.65f,0,s*.3f);
+            b("head",3,4.5f*s,0,1,1,3,5,-.4f,0,s*.4f);
+            String w="wing"+s;
+            joint(w,R,3*s,15,0,0,0,0);
+            for(int i=0;i<3;i++){
+                b(w,3,(5-i)*s,-2+i,2*i,9-i*2,1,2,0,0,-s*.45f);
+                b(w,4,(9-2*i)*s,-4+2*i,2*i,2,1,2);
+            }
+            b(w,6,5*s,-2.3f,-1,11,1,1,0,0,-s*.45f);
+            for(int j:new int[]{-1,1}){
+                joint("paw"+s+"_"+j,R,s*3,18,3*j,-.3f,0,0);
+                b("paw"+s+"_"+j,2,0,2,0,3,4,3);
+                b("paw"+s+"_"+j,7,0,4,0,2,1,3);
+            }
+        }
+        for(int i=0;i<4;i++){
+            joint("tail"+i,i==0?R:"tail"+(i-1),0,i==0?17:0,i==0?4:3,-.13f,0,0);
+            b("tail"+i,i==3?4:1,0,0,1.5f,4-i,4-i,4);
+            b("tail"+i,4,0,-2+i*.4f,1,1,2,2,.45f);
+        }
+    }
+    void mite(){
+        b(R,0,0,18,-3,9,6,7);b(R,1,0,16,4,11,9,10);
+        b(R,2,0,12,4,9,3,8);b(R,4,0,11,4,4,2,4,0,.785f,0);
+        for(int s:new int[]{-1,1}){
+            b(R,6,2*s,21,-7,2,5,2,.45f,0,-s*.28f);
+            b(R,4,2*s,17,-6.7f,2,2,1);
+            for(int j=0;j<3;j++){
+                b(R,8,(1+j)*s,15.5f,-6.6f,1,1,1);
+                b(R,3,(3+j)*s,13+j,4,1,2,8,0,0,s*.5f);
+            }
+            for(int j=0;j<4;j++){
+                String leg="leg"+s+"_"+j;
+                joint(leg,R,4*s,18,-4+j*3,0,s*(.8f-j*.53f),0);
+                b(leg,1,3*s,-2,0,8,2,2,0,0,-s*.55f);
+                b(leg,4,6*s,-4,0,2,2,2);
+                b(leg,0,7.5f*s,1,0,2,10,2,0,0,-s*.29f);
+            }
+        }
+    }
+    void watcher(){
+        joint("head",R,0,10,0,0,0,0);
+        b("head",1,0,0,0,11,11,8,0,0,.785f);
+        b("head",3,0,0,-4,9,9,1,0,0,.785f);
+        b("head",7,0,0,-4.7f,10,5,1);
+        b("head",4,0,0,-5,5,6,1);b("head",0,0,0,-5.7f,2,5,1);b("head",8,-1,-1,-6,1,1,1);
+        joint("halo",R,0,10,1,0,0,0);
+        for(int i=0;i<8;i++){
+            float a=i*.785398f,x=(float)Math.sin(a),y=-(float)Math.cos(a);
+            b("halo",6,10*x,10*y,0,7,1,2,0,0,a);
+            b("halo",2,11*x,11*y,0,3,4,3,0,0,a);
+            b("halo",8,11*x,11*y,-1.7f,1,2,1,0,0,a);
+        }
+        for(int j=-2;j<=2;j++){
+            String t="veil"+j;joint(t,R,j*2.4f,14,0,0,0,0);
+            b(t,1,0,4,0,2,10-Math.abs(j)*2,2);
+            b(t,4,0,9-Math.abs(j),0,1,2,1);
+        }
+    }
 }

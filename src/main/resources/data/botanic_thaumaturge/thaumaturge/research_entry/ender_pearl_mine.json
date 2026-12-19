@@ -1,0 +1,22 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "block.botanic_thaumaturge.ender_pearl_mine",
+  "parents": [
+    "botanic_thaumaturge:twilight_herald"
+  ],
+  "column": 20,
+  "row": -6,
+  "icons": [
+    "botanic_thaumaturge:ender_pearl_mine"
+  ],
+  "stages": [
+    {
+      "text": "bt.herald.work_twilight",
+      "recipes": [
+        "botanic_thaumaturge:moon_bricks",
+        "botanic_thaumaturge:ender_pearl_mine"
+      ]
+    }
+  ],
+  "complexity": 1
+}

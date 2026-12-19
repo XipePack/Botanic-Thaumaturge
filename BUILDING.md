@@ -1,10 +1,11 @@
-# Build 0.17.0
+# Build 0.18.0
 
 Use JDK 21. Place the following NeoForge 1.21.1 mod JARs in a local `libs/` folder. These dependencies are excluded from Git and from the output JAR.
 
 - Botania Revived 3.0.3
 - Thaumaturge 1.1.1
 - Curios 9.6.1
+- GeckoLib 4.9.6
 - Jade 15.10.6
 - JEI 19.76.1.482
 

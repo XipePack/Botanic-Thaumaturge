@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "entity.botanic_thaumaturge.fractured_herald",
+  "parents": [
+    "botanic_thaumaturge:heralds"
+  ],
+  "column": 17,
+  "row": -4,
+  "icons": [
+    "botanic_thaumaturge:portrait_fractured_herald"
+  ],
+  "stages": [
+    {
+      "text": "bt.herald.field_fractured",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

@@ -1,0 +1,20 @@
+{
+  "category": "botania:bt_fauna",
+  "name": "entity.botanic_thaumaturge.grove_keeper",
+  "icon": "botanic_thaumaturge:portrait_grove_keeper",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:portrait_grove_keeper",
+      "text": "bt.court.keeperbook"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.court.keeperfield"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.court.orders"
+    }
+  ]
+}

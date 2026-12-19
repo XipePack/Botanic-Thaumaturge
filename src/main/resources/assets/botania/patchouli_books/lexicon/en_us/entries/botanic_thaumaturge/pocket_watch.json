@@ -1,0 +1,20 @@
+{
+  "category": "botania:tools",
+  "name": "item.botanic_thaumaturge.pocket_watch",
+  "icon": "botanic_thaumaturge:pocket_watch",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:pocket_watch",
+      "text": "bt.art.pocket_watch.story"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.art.pocket_watch.use"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.art.pocket_watch.recipe"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "category": "thaumaturge:botanical_golemancy",
+  "name": "bt.golem.verdant_seal_harvest.name",
+  "column": 6,
+  "row": 2,
+  "parents": [
+    "botanic_thaumaturge:verdant_seals",
+    "thaumaturge:seal_harvest"
+  ],
+  "icons": [
+    "botanic_thaumaturge:verdant_seal_harvest"
+  ],
+  "stages": [
+    {
+      "text": "bt.golem.verdant_seal_harvest.text",
+      "recipes": [
+        "botanic_thaumaturge:infusion/verdant_seal_harvest"
+      ]
+    }
+  ],
+  "complexity": 1
+}
