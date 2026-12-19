@@ -1,0 +1,21 @@
+{
+  "category": "thaumaturge:botanical_golemancy",
+  "name": "bt.golem.living_frames.name",
+  "column": 0,
+  "row": 0,
+  "parents": [
+    "thaumaturge:unlock_golemancy"
+  ],
+  "icons": [
+    "thaumaturge:golem_builder"
+  ],
+  "stages": [
+    {
+      "text": "bt.golem.living_frames.text"
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "round"
+  ]
+}

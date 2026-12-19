@@ -31,7 +31,8 @@ final class SpiritDesign extends FaunaDesign {
             b("head",0,s*1.3f,.2f,-2,1,2,1);
             b("head",4,s*1.3f,.6f,-2.1f,1,1,1);
             b("head",5,s*2.7f,-.5f,-1,1,3,2,0,0,.3f*s);
-            b(R,7,s*2.4f,18,0,1,3,1,0,0,-s*.5f);
+            joint("arm"+s,R,s*1.7f,16.7f,0,0,0,-s*.5f);
+            b("arm"+s,7,0,1.5f,0,1,3,1);
             b(R,1,s,22,0,1,3,1,-.25f);
             String w="wing"+s;
             joint(w,R,s,17,1.5f,0,0,0);
@@ -97,8 +98,9 @@ final class SpiritDesign extends FaunaDesign {
             }
             b(w,6,5*s,-2.3f,-1,11,1,1,0,0,-s*.45f);
             for(int j:new int[]{-1,1}){
-                b(R,2,s*3,20,3*j,3,4,3,-.3f);
-                b(R,7,s*3,22,3*j,2,1,3);
+                joint("paw"+s+"_"+j,R,s*3,18,3*j,-.3f,0,0);
+                b("paw"+s+"_"+j,2,0,2,0,3,4,3);
+                b("paw"+s+"_"+j,7,0,4,0,2,1,3);
             }
         }
         for(int i=0;i<4;i++){

@@ -23,7 +23,11 @@ final class Hybrids {
         new Pair(REVIVAL,XP,HEART,10),
         new Pair(MOON,VOID,ECLIPSE,50),
         new Pair(ESSENTIA,VIS,ROSE,10),
-        new Pair(STAR,BOTH,ANCIENT,5));
+        new Pair(STAR,BOTH,ANCIENT,5),
+        new Pair(BLOOD,MOON,SCARLET,40),
+        new Pair(SNOW,XP,WINTER,40),
+        new Pair(LILY,ECLIPSE,ETERNAL,10),
+        new Pair(BOTH,DEVOUR,OBLIVION,10));
 
     static void cross(ManaBloom flower,ServerLevel l,BlockPos p,ManaBloom.Plant plant){
         for(var d:Direction.Plane.HORIZONTAL){
@@ -134,7 +138,7 @@ final class Hybrids {
                 }
                 return Math.min(room,n);
             }
-            default -> {}
+            default -> {return Seasons.tick(f,l,p,k,area,room,night);}
         }
         return 0;
     }

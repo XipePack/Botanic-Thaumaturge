@@ -1,0 +1,21 @@
+{
+  "name": "item.botanic_thaumaturge.module_elementium_wings",
+  "category": "thaumaturge:botanical_golemancy",
+  "column": 0,
+  "row": 6,
+  "parents": [
+    "botanic_thaumaturge:living_frames"
+  ],
+  "icons": [
+    "botanic_thaumaturge:module_elementium_wings"
+  ],
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.module.elementium_wings",
+      "recipes": [
+        "botanic_thaumaturge:module_elementium_wings"
+      ]
+    }
+  ]
+}

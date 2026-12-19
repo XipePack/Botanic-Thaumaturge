@@ -1,0 +1,23 @@
+{
+  "category": "thaumaturge:botanical_golemancy",
+  "name": "bt.golem.verdant_seal_breaker.name",
+  "column": 12,
+  "row": 2,
+  "parents": [
+    "botanic_thaumaturge:verdant_seal_lumber",
+    "thaumaturge:seal_break",
+    "thaumaturge:mind_biothaumic"
+  ],
+  "icons": [
+    "botanic_thaumaturge:verdant_seal_breaker"
+  ],
+  "stages": [
+    {
+      "text": "bt.golem.verdant_seal_breaker.text",
+      "recipes": [
+        "botanic_thaumaturge:infusion/verdant_seal_breaker"
+      ]
+    }
+  ],
+  "complexity": 1
+}

@@ -30,6 +30,12 @@ final class FlowerDust {
             case ROSE -> second?0x65e5ff:0xf16dad;
             case ANCIENT -> second?0x41ffdf:0xa870ff;
             case PREDATOR -> second?0xff385f:0x9b4077;
+            case SCARLET -> second?0xff9496:0xab1544;
+            case WINTER -> second?0xd1ff74:0x69cdfc;
+            case DEVOUR -> second?0xb2fb66:0x714197;
+            case ORCHID -> second?0x39f5ce:0x582d9e;
+            case ETERNAL -> second?0x78edff:0xeea12c;
+            case OBLIVION -> second?0xf960cf:0x321653;
             case SNOW -> second?0xf4ffff:0x82dfff;
         };
     }

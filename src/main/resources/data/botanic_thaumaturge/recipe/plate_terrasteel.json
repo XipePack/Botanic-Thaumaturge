@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III"
+  ],
+  "key": {
+    "I": "botania:terrasteel_ingot"
+  },
+  "result": {
+    "id": "botanic_thaumaturge:plate_terrasteel",
+    "count": 3
+  }
+}

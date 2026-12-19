@@ -1,0 +1,19 @@
+{
+  "name": "entity.botanic_thaumaturge.flower_queen",
+  "category": "thaumaturge:botanic_thaumaturge",
+  "column": 5,
+  "row": -8,
+  "parents": [
+    "botanic_thaumaturge:field_flower_fairy"
+  ],
+  "icons": [
+    "botanic_thaumaturge:portrait_flower_queen"
+  ],
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.court.field",
+      "recipes": []
+    }
+  ]
+}

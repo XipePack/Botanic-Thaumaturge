@@ -1,0 +1,493 @@
+{
+  "crystal_chime": {
+    "sounds": [
+      "botanic_thaumaturge:crystal_chime"
+    ],
+    "subtitle": "subtitles.botanic_thaumaturge.crystal_chime"
+  },
+  "crystal_hurt": {
+    "sounds": [
+      "botanic_thaumaturge:crystal_hurt"
+    ],
+    "subtitle": "subtitles.botanic_thaumaturge.crystal_hurt"
+  },
+  "crystal_fade": {
+    "sounds": [
+      "botanic_thaumaturge:crystal_fade"
+    ],
+    "subtitle": "subtitles.botanic_thaumaturge.crystal_fade"
+  },
+  "solar_chime": {
+    "subtitle": "subtitles.botanic_thaumaturge.solar_chime",
+    "sounds": [
+      "botanic_thaumaturge:solar_chime"
+    ]
+  },
+  "solar_hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.solar_hurt",
+    "sounds": [
+      "botanic_thaumaturge:solar_hurt"
+    ]
+  },
+  "solar_fade": {
+    "subtitle": "subtitles.botanic_thaumaturge.solar_fade",
+    "sounds": [
+      "botanic_thaumaturge:solar_fade"
+    ]
+  },
+  "lunar_chime": {
+    "subtitle": "subtitles.botanic_thaumaturge.lunar_chime",
+    "sounds": [
+      "botanic_thaumaturge:lunar_chime"
+    ]
+  },
+  "lunar_hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.lunar_hurt",
+    "sounds": [
+      "botanic_thaumaturge:lunar_hurt"
+    ]
+  },
+  "lunar_fade": {
+    "subtitle": "subtitles.botanic_thaumaturge.lunar_fade",
+    "sounds": [
+      "botanic_thaumaturge:lunar_fade"
+    ]
+  },
+  "dream_chime": {
+    "subtitle": "subtitles.botanic_thaumaturge.dream_chime",
+    "sounds": [
+      "botanic_thaumaturge:dream_chime"
+    ]
+  },
+  "dream_hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.dream_hurt",
+    "sounds": [
+      "botanic_thaumaturge:dream_hurt"
+    ]
+  },
+  "dream_fade": {
+    "subtitle": "subtitles.botanic_thaumaturge.dream_fade",
+    "sounds": [
+      "botanic_thaumaturge:dream_fade"
+    ]
+  },
+  "twilight_chime": {
+    "subtitle": "subtitles.botanic_thaumaturge.twilight_chime",
+    "sounds": [
+      "botanic_thaumaturge:twilight_chime"
+    ]
+  },
+  "twilight_hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.twilight_hurt",
+    "sounds": [
+      "botanic_thaumaturge:twilight_hurt"
+    ]
+  },
+  "twilight_fade": {
+    "subtitle": "subtitles.botanic_thaumaturge.twilight_fade",
+    "sounds": [
+      "botanic_thaumaturge:twilight_fade"
+    ]
+  },
+  "fractured_chime": {
+    "subtitle": "subtitles.botanic_thaumaturge.fractured_chime",
+    "sounds": [
+      "botanic_thaumaturge:fractured_chime"
+    ]
+  },
+  "fractured_hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.fractured_hurt",
+    "sounds": [
+      "botanic_thaumaturge:fractured_hurt"
+    ]
+  },
+  "fractured_fade": {
+    "subtitle": "subtitles.botanic_thaumaturge.fractured_fade",
+    "sounds": [
+      "botanic_thaumaturge:fractured_fade"
+    ]
+  },
+  "dark_chime": {
+    "subtitle": "subtitles.botanic_thaumaturge.dark_chime",
+    "sounds": [
+      "botanic_thaumaturge:dark_chime"
+    ]
+  },
+  "dark_hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.dark_hurt",
+    "sounds": [
+      "botanic_thaumaturge:dark_hurt"
+    ]
+  },
+  "dark_fade": {
+    "subtitle": "subtitles.botanic_thaumaturge.dark_fade",
+    "sounds": [
+      "botanic_thaumaturge:dark_fade"
+    ]
+  },
+  "entity.flower_fairy.ambient": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.flower_fairy.ambient",
+    "sounds": [
+      "botanic_thaumaturge:creatures/flower_fairy/idle",
+      "botanic_thaumaturge:creatures/flower_fairy/idle2"
+    ]
+  },
+  "entity.flower_fairy.hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.flower_fairy.hurt",
+    "sounds": [
+      "botanic_thaumaturge:creatures/flower_fairy/hurt"
+    ]
+  },
+  "entity.flower_fairy.death": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.flower_fairy.death",
+    "sounds": [
+      "botanic_thaumaturge:creatures/flower_fairy/death"
+    ]
+  },
+  "entity.flower_fairy.power": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.flower_fairy.power",
+    "sounds": [
+      "botanic_thaumaturge:creatures/flower_fairy/power"
+    ]
+  },
+  "entity.astral_deer.ambient": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.astral_deer.ambient",
+    "sounds": [
+      "botanic_thaumaturge:creatures/astral_deer/idle",
+      "botanic_thaumaturge:creatures/astral_deer/idle2"
+    ]
+  },
+  "entity.astral_deer.hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.astral_deer.hurt",
+    "sounds": [
+      "botanic_thaumaturge:creatures/astral_deer/hurt"
+    ]
+  },
+  "entity.astral_deer.death": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.astral_deer.death",
+    "sounds": [
+      "botanic_thaumaturge:creatures/astral_deer/death"
+    ]
+  },
+  "entity.astral_deer.power": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.astral_deer.power",
+    "sounds": [
+      "botanic_thaumaturge:creatures/astral_deer/power"
+    ]
+  },
+  "entity.mana_dragon.ambient": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.mana_dragon.ambient",
+    "sounds": [
+      "botanic_thaumaturge:creatures/mana_dragon/idle",
+      "botanic_thaumaturge:creatures/mana_dragon/idle2"
+    ]
+  },
+  "entity.mana_dragon.hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.mana_dragon.hurt",
+    "sounds": [
+      "botanic_thaumaturge:creatures/mana_dragon/hurt"
+    ]
+  },
+  "entity.mana_dragon.death": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.mana_dragon.death",
+    "sounds": [
+      "botanic_thaumaturge:creatures/mana_dragon/death"
+    ]
+  },
+  "entity.mana_dragon.power": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.mana_dragon.power",
+    "sounds": [
+      "botanic_thaumaturge:creatures/mana_dragon/power"
+    ]
+  },
+  "entity.mana_dragon.strike": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.mana_dragon.strike",
+    "sounds": [
+      "botanic_thaumaturge:creatures/mana_dragon/strike"
+    ]
+  },
+  "entity.flux_parasite.ambient": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.flux_parasite.ambient",
+    "sounds": [
+      "botanic_thaumaturge:creatures/flux_parasite/idle",
+      "botanic_thaumaturge:creatures/flux_parasite/idle2"
+    ]
+  },
+  "entity.flux_parasite.hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.flux_parasite.hurt",
+    "sounds": [
+      "botanic_thaumaturge:creatures/flux_parasite/hurt"
+    ]
+  },
+  "entity.flux_parasite.death": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.flux_parasite.death",
+    "sounds": [
+      "botanic_thaumaturge:creatures/flux_parasite/death"
+    ]
+  },
+  "entity.flux_parasite.strike": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.flux_parasite.strike",
+    "sounds": [
+      "botanic_thaumaturge:creatures/flux_parasite/strike"
+    ]
+  },
+  "entity.flux_parasite.power": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.flux_parasite.power",
+    "sounds": [
+      "botanic_thaumaturge:creatures/flux_parasite/power"
+    ]
+  },
+  "entity.flux_parasite.disable": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.flux_parasite.disable",
+    "sounds": [
+      "botanic_thaumaturge:creatures/flux_parasite/disable"
+    ]
+  },
+  "entity.void_watcher.ambient": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.void_watcher.ambient",
+    "sounds": [
+      "botanic_thaumaturge:creatures/void_watcher/idle",
+      "botanic_thaumaturge:creatures/void_watcher/idle2"
+    ]
+  },
+  "entity.void_watcher.hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.void_watcher.hurt",
+    "sounds": [
+      "botanic_thaumaturge:creatures/void_watcher/hurt"
+    ]
+  },
+  "entity.void_watcher.death": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.void_watcher.death",
+    "sounds": [
+      "botanic_thaumaturge:creatures/void_watcher/death"
+    ]
+  },
+  "entity.void_watcher.strike": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.void_watcher.strike",
+    "sounds": [
+      "botanic_thaumaturge:creatures/void_watcher/strike"
+    ]
+  },
+  "entity.void_watcher.power": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.void_watcher.power",
+    "sounds": [
+      "botanic_thaumaturge:creatures/void_watcher/power"
+    ]
+  },
+  "entity.tainted_ent.ambient": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.tainted_ent.ambient",
+    "sounds": [
+      "botanic_thaumaturge:creatures/tainted_ent/idle",
+      "botanic_thaumaturge:creatures/tainted_ent/idle2"
+    ]
+  },
+  "entity.tainted_ent.hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.tainted_ent.hurt",
+    "sounds": [
+      "botanic_thaumaturge:creatures/tainted_ent/hurt"
+    ]
+  },
+  "entity.tainted_ent.death": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.tainted_ent.death",
+    "sounds": [
+      "botanic_thaumaturge:creatures/tainted_ent/death"
+    ]
+  },
+  "entity.tainted_ent.strike": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.tainted_ent.strike",
+    "sounds": [
+      "botanic_thaumaturge:creatures/tainted_ent/strike"
+    ]
+  },
+  "entity.tainted_ent.power": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.tainted_ent.power",
+    "sounds": [
+      "botanic_thaumaturge:creatures/tainted_ent/power"
+    ]
+  },
+  "entity.mana_eater.ambient": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.mana_eater.ambient",
+    "sounds": [
+      "botanic_thaumaturge:creatures/mana_eater/idle",
+      "botanic_thaumaturge:creatures/mana_eater/idle2"
+    ]
+  },
+  "entity.mana_eater.hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.mana_eater.hurt",
+    "sounds": [
+      "botanic_thaumaturge:creatures/mana_eater/hurt"
+    ]
+  },
+  "entity.mana_eater.death": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.mana_eater.death",
+    "sounds": [
+      "botanic_thaumaturge:creatures/mana_eater/death"
+    ]
+  },
+  "entity.mana_eater.strike": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.mana_eater.strike",
+    "sounds": [
+      "botanic_thaumaturge:creatures/mana_eater/strike"
+    ]
+  },
+  "entity.mana_eater.power": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.mana_eater.power",
+    "sounds": [
+      "botanic_thaumaturge:creatures/mana_eater/power"
+    ]
+  },
+  "entity.astral_guardian.ambient": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.astral_guardian.ambient",
+    "sounds": [
+      "botanic_thaumaturge:creatures/astral_guardian/idle",
+      "botanic_thaumaturge:creatures/astral_guardian/idle2"
+    ]
+  },
+  "entity.astral_guardian.hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.astral_guardian.hurt",
+    "sounds": [
+      "botanic_thaumaturge:creatures/astral_guardian/hurt"
+    ]
+  },
+  "entity.astral_guardian.death": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.astral_guardian.death",
+    "sounds": [
+      "botanic_thaumaturge:creatures/astral_guardian/death"
+    ]
+  },
+  "entity.astral_guardian.strike": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.astral_guardian.strike",
+    "sounds": [
+      "botanic_thaumaturge:creatures/astral_guardian/strike"
+    ]
+  },
+  "entity.astral_guardian.power": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.astral_guardian.power",
+    "sounds": [
+      "botanic_thaumaturge:creatures/astral_guardian/power"
+    ]
+  },
+  "entity.astral_guardian.teleport": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.astral_guardian.teleport",
+    "sounds": [
+      "botanic_thaumaturge:creatures/astral_guardian/teleport"
+    ]
+  },
+  "entity.blood_maw.ambient": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.blood_maw.ambient",
+    "sounds": [
+      "botanic_thaumaturge:creatures/blood_maw/idle",
+      "botanic_thaumaturge:creatures/blood_maw/idle2"
+    ]
+  },
+  "entity.blood_maw.hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.blood_maw.hurt",
+    "sounds": [
+      "botanic_thaumaturge:creatures/blood_maw/hurt"
+    ]
+  },
+  "entity.blood_maw.death": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.blood_maw.death",
+    "sounds": [
+      "botanic_thaumaturge:creatures/blood_maw/death"
+    ]
+  },
+  "entity.blood_maw.strike": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.blood_maw.strike",
+    "sounds": [
+      "botanic_thaumaturge:creatures/blood_maw/strike"
+    ]
+  },
+  "entity.void_wanderer.ambient": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.void_wanderer.ambient",
+    "sounds": [
+      "botanic_thaumaturge:creatures/void_wanderer/idle",
+      "botanic_thaumaturge:creatures/void_wanderer/idle2"
+    ]
+  },
+  "entity.void_wanderer.hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.void_wanderer.hurt",
+    "sounds": [
+      "botanic_thaumaturge:creatures/void_wanderer/hurt"
+    ]
+  },
+  "entity.void_wanderer.death": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.void_wanderer.death",
+    "sounds": [
+      "botanic_thaumaturge:creatures/void_wanderer/death"
+    ]
+  },
+  "entity.void_wanderer.strike": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.void_wanderer.strike",
+    "sounds": [
+      "botanic_thaumaturge:creatures/void_wanderer/strike"
+    ]
+  },
+  "entity.void_wanderer.teleport": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.void_wanderer.teleport",
+    "sounds": [
+      "botanic_thaumaturge:creatures/void_wanderer/teleport"
+    ]
+  },
+  "entity.lunar_guardian.ambient": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.lunar_guardian.ambient",
+    "sounds": [
+      "botanic_thaumaturge:creatures/lunar_guardian/idle",
+      "botanic_thaumaturge:creatures/lunar_guardian/idle2"
+    ]
+  },
+  "entity.lunar_guardian.hurt": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.lunar_guardian.hurt",
+    "sounds": [
+      "botanic_thaumaturge:creatures/lunar_guardian/hurt"
+    ]
+  },
+  "entity.lunar_guardian.death": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.lunar_guardian.death",
+    "sounds": [
+      "botanic_thaumaturge:creatures/lunar_guardian/death"
+    ]
+  },
+  "entity.lunar_guardian.leap": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.lunar_guardian.leap",
+    "sounds": [
+      "botanic_thaumaturge:creatures/lunar_guardian/leap"
+    ]
+  },
+  "entity.lunar_guardian.land": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.lunar_guardian.land",
+    "sounds": [
+      "botanic_thaumaturge:creatures/lunar_guardian/land"
+    ]
+  },
+  "entity.lunar_guardian.fold": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.lunar_guardian.fold",
+    "sounds": [
+      "botanic_thaumaturge:creatures/lunar_guardian/fold"
+    ]
+  },
+  "entity.lunar_guardian.roll": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.lunar_guardian.roll",
+    "sounds": [
+      "botanic_thaumaturge:creatures/lunar_guardian/roll"
+    ]
+  },
+  "entity.lunar_guardian.stun": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.lunar_guardian.stun",
+    "sounds": [
+      "botanic_thaumaturge:creatures/lunar_guardian/stun"
+    ]
+  },
+  "entity.lunar_guardian.bolt": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.lunar_guardian.bolt",
+    "sounds": [
+      "botanic_thaumaturge:creatures/lunar_guardian/bolt"
+    ]
+  },
+  "entity.lunar_guardian.stone": {
+    "subtitle": "subtitles.botanic_thaumaturge.entity.lunar_guardian.stone",
+    "sounds": [
+      "botanic_thaumaturge:creatures/lunar_guardian/stone"
+    ]
+  }
+}

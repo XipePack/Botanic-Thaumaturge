@@ -28,9 +28,13 @@ final class Greenhouse {
     }
     static boolean roll(Level l,BlockPos p,BlockPos q,int base){
         if(Spirits.blessing(l,p))base=SpiritRules.boosted(base);
+        if(l instanceof net.minecraft.server.level.ServerLevel world && world.dimension()==Level.OVERWORLD)
+            base=WorldEvents.current(world).chance(base);
+        if(Court.aura(l,p)||Court.aura(l,q))base=Math.min(1000,base+(base+1)/2);
         int n=l.getRandom().nextInt(1000);
         // Only the bonus slice needs a structure scan.
         return n<base || n<GlassRules.chance(base,4)&&n<GlassRules.chance(base,multiplier(l,p,q));
     }
 }
+
 

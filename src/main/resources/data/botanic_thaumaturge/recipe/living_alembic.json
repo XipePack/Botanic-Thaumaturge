@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumaturge:alembic",
+    "botanic_thaumaturge:plate_manasteel"
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:living_alembic",
+    "count": 1
+  }
+}

@@ -17,6 +17,12 @@ final class ResonanceRules {
         }
     }
     static final List<Rite> RITES=List.of(
+        new Rite("minecraft:clock",NS+"pocket_watch",List.of(NS+"luminarium",NS+"luminarium",NS+"chrono_lily",NS+"chrono_lily",
+            NS+"astral_antler",NS+"noctalium_ingot","minecraft:nether_star","botania:dragonstone")),
+        new Rite("minecraft:ender_eye",NS+"between_umbrella",List.of(NS+"void_fabric",NS+"void_fabric",NS+"void_fabric",
+            NS+"ancient_ender_pearl",NS+"ancient_ender_pearl",NS+"void_eye",NS+"noctalium_ingot","minecraft:nether_star")),
+        new Rite(NS+"terrasteel_gauntlet",NS+"strength_gloves",List.of(NS+"noctalium_ingot",NS+"noctalium_ingot",
+            NS+"devourer_core",NS+"blood_petal",NS+"blood_petal","botania:terrasteel_ingot","botania:terrasteel_ingot","minecraft:nether_star")),
         new Rite("minecraft:elytra",NS+"prismatic_wings",PARTS),
         new Rite(BASE_SWORD,NS+"long_sword",List.of(NS+"noctalium_ingot",NS+"noctalium_ingot",NS+"astral_antler",NS+"astral_antler",
             NS+"void_eye",NS+"devourer_core","botania:terrasteel_ingot","minecraft:nether_star")),

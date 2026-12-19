@@ -42,7 +42,7 @@ class SpiritTests {
         var research=root.resolve("data/botanic_thaumaturge/thaumaturge/research_entry");
         for(String id:List.of("mana_eater","tainted_ent","astral_guardian","blood_maw","void_wanderer","flower_fairy","astral_deer","mana_dragon","flux_parasite","void_watcher")){
             var png=ImageIO.read(b.resolve("textures/item/portrait_"+id+".png").toFile());
-            check(png.getWidth()==32&&png.getHeight()==32&&png.getRGB(0,0)==0,id);
+            check(png.getWidth()==48&&png.getHeight()==48&&png.getRGB(0,0)==0,id);
             var p=JsonParser.parseString(Files.readString(lex.resolve(id+".json"))).getAsJsonObject();
             var q=JsonParser.parseString(Files.readString(research.resolve("field_"+id+".json"))).getAsJsonObject();
             var item="botanic_thaumaturge:portrait_"+id;

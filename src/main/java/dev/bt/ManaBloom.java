@@ -20,7 +20,7 @@ import net.neoforged.neoforge.registries.*;
 import velrondevs.botania.api.mana.*;
 
 final class ManaBloom extends BlockEntity {
-    enum Kind { BLOOD, XP, BOTH, VIS, ESSENTIA, FLUX, CHRONO, MOON, VOID, REVIVAL, STAR, SNOW, ICE, PURE, RED, LILY, HEART, ECLIPSE, ROSE, ANCIENT, PREDATOR;
+    enum Kind { BLOOD, XP, BOTH, VIS, ESSENTIA, FLUX, CHRONO, MOON, VOID, REVIVAL, STAR, SNOW, ICE, PURE, RED, LILY, HEART, ECLIPSE, ROSE, ANCIENT, PREDATOR, SCARLET, WINTER, DEVOUR, ORCHID, ETERNAL, OBLIVION;
         boolean magic() { return this!=BLOOD && this!=XP && this!=BOTH; }
     }
     static final List<DeferredBlock<Plant>> plants = new ArrayList<>();
@@ -53,6 +53,12 @@ final class ManaBloom extends BlockEntity {
                 case ROSE -> "alchemy_rose";
                 case ANCIENT -> "ancient_starbloom";
                 case PREDATOR -> "predatory_lily";
+                case SCARLET -> "blood_moon";
+                case WINTER -> "winter_soul";
+                case DEVOUR -> "blight_devourer";
+                case ORCHID -> "void_orchid";
+                case ETERNAL -> "eternal_chronobloom";
+                case OBLIVION -> "oblivion_bloom";
                 case SNOW -> "frostbell";
             };
             var props = Block.Properties.ofFullCopy(Blocks.POPPY).offsetType(net.minecraft.world.level.block.state.BlockBehaviour.OffsetType.NONE)
@@ -64,6 +70,7 @@ final class ManaBloom extends BlockEntity {
         }
         TYPES.register(bus);
         MagicFlowers.register();
+        Eternity.register();
     }
 
     static final class Plant extends Block implements EntityBlock {
@@ -80,7 +87,7 @@ final class ManaBloom extends BlockEntity {
         }
         @Override protected boolean canSurvive(BlockState s,LevelReader l,BlockPos p) {
             var ground=l.getBlockState(p.below());
-            if(kind==Kind.SNOW && (ground.is(Blocks.SNOW_BLOCK) || ground.is(Blocks.PACKED_ICE)
+            if((kind==Kind.SNOW || kind==Kind.WINTER) && (ground.is(Blocks.SNOW_BLOCK) || ground.is(Blocks.PACKED_ICE)
                 || ground.is(Blocks.ICE) || ground.is(Blocks.BLUE_ICE))) return true;
             return kind==Kind.BOTH ? !ground.isAir() && !(ground.getBlock() instanceof LiquidBlock)
                 : ground.is(net.minecraft.tags.BlockTags.SUBSTRATE_OVERWORLD) || ground.is(Blocks.FARMLAND);
@@ -98,7 +105,7 @@ final class ManaBloom extends BlockEntity {
         }
     }
 
-    long born=-1;
+    long lastBoost=-100, born=-1;
     int mana,moonlight,xpReserve;
     long infectedUntil, balanceUntil;
 
@@ -127,11 +134,15 @@ final class ManaBloom extends BlockEntity {
         long now=l.getGameTime();
         if(born<0) {born=now;setChanged();}
         long age=now-born;
+        if(plant.kind==Kind.ORCHID && age%2==0 && !l.hasNeighborSignal(p)) Seasons.shield(this,l,p);
+        if(plant.kind==Kind.BOTH && age>0 && age%1200==0 && !l.hasNeighborSignal(p))
+            Seasons.special(l,p,"ancient_lotus",Kind.ORCHID,20);
         if(age>0 && age%1200==0 && !l.hasNeighborSignal(p)) Spirits.garden(l,p);
         if(age>0 && age%1200==0 && !l.hasNeighborSignal(p))Hybrids.cross(this,l,p,plant);
         if(plant.kind.magic()) {
             if(age>0 && age%20==0 && !l.hasNeighborSignal(p))
                 MagicFlowers.tick(this,l,p,plant.kind,age);
+            if(age%40==10 && !l.hasNeighborSignal(p))SkyFlowers.extra(this,l,p,plant.kind,age);
             return;
         }
         if(plant.kind!=Kind.BOTH && BloomRules.breedingTime(age,now<balanceUntil)) breed(l,p,plant);

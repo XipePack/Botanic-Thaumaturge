@@ -4,12 +4,21 @@
   "package": "dev.bt.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "ManaPaymentMixin","OrbCount"
+    "ManaPaymentMixin",
+    "VerdantSealMixin",
+    "LivingFurnaceBlockMixin",
+    "LivingFurnaceCycleMixin",
+    "CourtManaMixin",
+    "OrbCount"
   ],
-  "client": ["MysticalFlowersMixin", "ResearchArtMixin", "CreativeSectionsMixin"],
+  "client": [
+    "MysticalFlowersMixin",
+    "ResearchArtMixin",
+    "CreativeSectionsMixin",
+    "GolemWingsMixin",
+    "AlloyRendererMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
 }
-
-

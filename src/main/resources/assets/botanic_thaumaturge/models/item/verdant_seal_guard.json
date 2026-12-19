@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "botanic_thaumaturge:item/verdant_seal_guard"
+  }
+}

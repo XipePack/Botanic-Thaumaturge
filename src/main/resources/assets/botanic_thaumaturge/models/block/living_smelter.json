@@ -1,0 +1,11 @@
+{
+  "parent": "thaumaturge:block/smelter_basic_off",
+  "textures": {
+    "south": "botanic_thaumaturge:block/living_smelter_basic_side",
+    "west": "botanic_thaumaturge:block/living_smelter_basic_side",
+    "east": "botanic_thaumaturge:block/living_smelter_basic_side",
+    "particle": "botanic_thaumaturge:block/living_smelter_basic_side",
+    "up": "botanic_thaumaturge:block/living_smelter_top",
+    "north": "botanic_thaumaturge:block/living_smelter_basic_front_off"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "block.botanic_thaumaturge.blood_moon",
+  "category": "botania:bt_hybrids",
+  "icon": "botanic_thaumaturge:blood_moon",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:blood_moon",
+      "text": "bt.flowers.blood_moon"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.store"
+    }
+  ]
+}

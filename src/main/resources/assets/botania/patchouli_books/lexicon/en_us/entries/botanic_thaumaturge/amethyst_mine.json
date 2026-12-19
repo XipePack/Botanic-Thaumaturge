@@ -1,0 +1,56 @@
+{
+  "category": "botania:botanic_thaumaturge",
+  "name": "bt.herald.mines",
+  "icon": "botanic_thaumaturge:amethyst_mine",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:amethyst_mine",
+      "text": "bt.herald.mine"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:amethyst_mine"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:moon_bricks"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:luminarium_mine",
+      "text": "bt.herald.dream"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:luminarium_mine"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:ender_pearl_mine",
+      "text": "bt.herald.twilight"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:ender_pearl_mine"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:gold_mine",
+      "text": "bt.herald.gold"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:gold_mine"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:thaumium_mine",
+      "text": "bt.herald.thaumium"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "botanic_thaumaturge:thaumium_mine"
+    }
+  ]
+}

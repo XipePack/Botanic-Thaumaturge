@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.strength_gloves",
+  "icons": [
+    "botanic_thaumaturge:strength_gloves"
+  ],
+  "parents": [
+    "botanic_thaumaturge:long_sword"
+  ],
+  "column": 14,
+  "row": 8,
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.art.strength_gloves.research",
+      "recipes": []
+    }
+  ]
+}

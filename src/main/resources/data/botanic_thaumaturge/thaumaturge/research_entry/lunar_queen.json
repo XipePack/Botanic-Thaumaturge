@@ -1,0 +1,19 @@
+{
+  "name": "entity.botanic_thaumaturge.lunar_queen",
+  "category": "thaumaturge:botanic_thaumaturge",
+  "column": 2,
+  "row": -10,
+  "parents": [
+    "botanic_thaumaturge:flower_queen"
+  ],
+  "icons": [
+    "botanic_thaumaturge:portrait_lunar_queen"
+  ],
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.court.moonfield",
+      "recipes": []
+    }
+  ]
+}

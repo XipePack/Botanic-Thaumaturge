@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumaturge:alchemical_construct",
+    "botanic_thaumaturge:plate_manasteel"
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:living_construct",
+    "count": 1
+  }
+}

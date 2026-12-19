@@ -7,8 +7,9 @@ class CompilePort {
    StandardJavaFileManager files=compiler.getStandardFileManager(null,Locale.ENGLISH,java.nio.charset.StandardCharsets.UTF_8);
    var sources=Files.walk(Path.of("src/main/java")).filter(p->p.toString().endsWith(".java")).toList();
    var units=files.getJavaFileObjectsFromPaths(sources);
-   boolean ok=compiler.getTask(null,files,null,List.of("-proc:none","-d","compiled","-classpath",args[0]),null,units).call();
+   boolean ok=compiler.getTask(null,files,null,List.of("-Xmaxerrs","1000","-proc:none","-d","compiled","-classpath",args[0]),null,units).call();
    System.out.println("Compiled "+sources.size()+" Java sources: "+ok);
    if(!ok)System.exit(1);
  }
 }
+

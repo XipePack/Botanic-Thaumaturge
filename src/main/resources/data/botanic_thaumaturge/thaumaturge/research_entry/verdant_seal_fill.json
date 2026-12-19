@@ -1,0 +1,23 @@
+{
+  "category": "thaumaturge:botanical_golemancy",
+  "name": "bt.golem.verdant_seal_fill.name",
+  "column": 9,
+  "row": -4,
+  "parents": [
+    "botanic_thaumaturge:verdant_seal_pickup",
+    "thaumaturge:seal_store",
+    "thaumaturge:mind_biothaumic"
+  ],
+  "icons": [
+    "botanic_thaumaturge:verdant_seal_fill"
+  ],
+  "stages": [
+    {
+      "text": "bt.golem.verdant_seal_fill.text",
+      "recipes": [
+        "botanic_thaumaturge:infusion/verdant_seal_fill"
+      ]
+    }
+  ],
+  "complexity": 1
+}

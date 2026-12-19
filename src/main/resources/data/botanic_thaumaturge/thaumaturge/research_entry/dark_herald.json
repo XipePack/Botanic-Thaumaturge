@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "entity.botanic_thaumaturge.dark_herald",
+  "icons": [
+    "botanic_thaumaturge:portrait_dark_herald"
+  ],
+  "parents": [
+    "botanic_thaumaturge:lunar_guardian"
+  ],
+  "column": 13,
+  "row": -16,
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.lunar.research.dark_herald",
+      "recipes": []
+    }
+  ]
+}

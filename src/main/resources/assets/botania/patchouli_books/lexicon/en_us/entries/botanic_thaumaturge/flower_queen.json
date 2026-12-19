@@ -1,0 +1,17 @@
+{
+  "category": "botania:bt_fauna",
+  "name": "entity.botanic_thaumaturge.flower_queen",
+  "icon": "botanic_thaumaturge:portrait_flower_queen",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:portrait_flower_queen",
+      "text": "bt.court.book"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:bloom_crown",
+      "text": "bt.court.crown"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "category": "botania:botanic_thaumaturge",
+  "icon": "botanic_thaumaturge:aura_compass",
+  "name": "bt.event.title",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "bt.event.field"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:moon_orchid",
+      "title": "bt.event.flower_moon",
+      "text": "bt.event.flower_moon.garden"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:astral_antler",
+      "title": "bt.event.astral_aurora",
+      "text": "bt.event.astral_aurora.garden"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:blood_moon",
+      "title": "bt.event.crimson_eclipse",
+      "text": "bt.event.crimson_eclipse.garden"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:astral_apple",
+      "title": "bt.event.magic_spring",
+      "text": "bt.event.magic_spring.garden"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:void_eye",
+      "title": "bt.event.void_rift",
+      "text": "bt.event.void_rift.garden"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "bt.eternity.title",
+  "category": "botania:bt_grove",
+  "icon": "botanic_thaumaturge:balance_tree_sapling",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:balance_tree_sapling",
+      "text": "bt.eternity.garden"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.eternity.size"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.eternity.power"
+    }
+  ]
+}

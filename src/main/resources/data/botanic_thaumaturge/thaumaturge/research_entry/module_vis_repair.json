@@ -1,0 +1,21 @@
+{
+  "name": "item.botanic_thaumaturge.module_vis_repair",
+  "category": "thaumaturge:botanical_golemancy",
+  "column": 3,
+  "row": 9,
+  "parents": [
+    "botanic_thaumaturge:module_astral_sight"
+  ],
+  "icons": [
+    "botanic_thaumaturge:module_vis_repair"
+  ],
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.module.vis_repair",
+      "recipes": [
+        "botanic_thaumaturge:module_vis_repair"
+      ]
+    }
+  ]
+}

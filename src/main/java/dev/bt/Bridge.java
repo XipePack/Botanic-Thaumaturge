@@ -86,6 +86,7 @@ public final class Bridge {
         ITEMS.registerItem("vis_seed", pr -> new AuraTool(pr,true));
 
     public Bridge(IEventBus bus) {
+        Meteor.register(bus);
         Nexus.register(bus);
         Resonator.register();
         Machines.register(bus);
@@ -251,6 +252,8 @@ public final class Bridge {
             l.scheduleTick(p,this,20);
             if (l.hasNeighborSignal(p)) return;
             boolean generate = this == BuiltIn.BLOOM.get();
+            if(generate && Math.floorMod(l.getGameTime()/20 + p.asLong(),60)==0)
+                Seasons.special(l,p,"taintthistle",ManaBloom.Kind.DEVOUR,30);
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 BlockPos q = p.relative(d);
                 if (!l.hasChunkAt(q) || !(l.getBlockEntity(q) instanceof ManaPool pool)) continue;

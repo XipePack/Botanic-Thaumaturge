@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "entity.botanic_thaumaturge.twilight_herald",
+  "parents": [
+    "botanic_thaumaturge:heralds"
+  ],
+  "column": 17,
+  "row": -6,
+  "icons": [
+    "botanic_thaumaturge:portrait_twilight_herald"
+  ],
+  "stages": [
+    {
+      "text": "bt.herald.field_twilight",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

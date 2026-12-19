@@ -1,0 +1,41 @@
+{
+  "background": "thaumaturge:textures/gui/gui_research_back_1_smooth.png",
+  "formula": [
+    {
+      "amount": 20,
+      "aspect": "thaumaturge:humanus"
+    },
+    {
+      "amount": 10,
+      "aspect": "thaumaturge:motus"
+    },
+    {
+      "amount": 10,
+      "aspect": "thaumaturge:cognitio"
+    },
+    {
+      "amount": 10,
+      "aspect": "thaumaturge:machina"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:permutatio"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:sensus"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:bestia"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:ordo"
+    }
+  ],
+  "icon": "botanic_thaumaturge:textures/research/verdant.png",
+  "index": 8,
+  "overlay_background": "thaumaturge:textures/gui/gui_research_back_over.png",
+  "required_research": "thaumaturge:unlock_golemancy"
+}

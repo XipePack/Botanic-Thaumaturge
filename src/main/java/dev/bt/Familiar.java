@@ -21,10 +21,20 @@ import velrondevs.botania.api.BotaniaCapabilities;
 import velrondevs.botania.api.mana.ManaPool;
 import static dev.bt.Spirits.*;
 
-final class Familiar extends TamableAnimal {
+final class Familiar extends TamableAnimal implements CreatureMotion {
+    private final Motion motion=new Motion(this);
+    public Motion motion(){return motion;}
+    public void handleEntityEvent(byte id){
+        if(!motion.receive(this,id)) super.handleEntityEvent(id);
+    }
     static final EntityDataAccessor<Integer> SKIN=SynchedEntityData.defineId(Familiar.class,EntityDataSerializers.INT);
     final Spirits kind;
     int mana, shed=24000;
+    @Override protected void dropCustomDeathLoot(ServerLevel level,DamageSource cause,boolean hitByPlayer){
+        super.dropCustomDeathLoot(level,cause,hitByPlayer);
+        if(kind==STAG && !isBaby() && level.getGameRules().get(GameRules.MOB_DROPS))
+            spawnAtLocation((net.minecraft.server.level.ServerLevel)level(),ANTLER.get());
+    }
     Vec3 perch,anchor;
     void energy(int n){
         mana=Math.clamp(n,0,10000);
@@ -82,7 +92,7 @@ final class Familiar extends TamableAnimal {
         var stack=p.getItemInHand(hand);
         var key=BuiltInRegistries.ITEM.getKey(stack.getItem());
         if(kind==STAG && stack.isEmpty()&&!isVehicle()){
-            if(!level().isClientSide()){getNavigation().stop();p.startRiding(this);}
+            if(!level().isClientSide()){getNavigation().stop();p.startRiding(this);cue(2);voice("power",.5f);}
             return InteractionResult.SUCCESS;
         }
         if(kind==DRAKE&&isOwnedBy(p)&&stack.getItem() instanceof ManaTabletItem){
@@ -94,7 +104,7 @@ final class Familiar extends TamableAnimal {
                 else{
                     int moved=SpiritRules.draw(mana,item::getMana,item::addMana);
                     if(moved>0){
-                        energy(mana+moved);
+                        energy(mana+moved); cue(2);voice("power",.5f);
                         p.getInventory().setChanged();
                         ((ServerLevel)level()).sendParticles(ParticleTypes.END_ROD,getX(),getY()+.5,getZ(),10,.22,.15,.22,.03);
                     }
@@ -110,7 +120,7 @@ final class Familiar extends TamableAnimal {
                 if(p.isShiftKeyDown()){
                     anchor=anchor==null?position():null;perch=null;setTarget(null);
                     report(p,anchor==null?"bt.pet.follow":"bt.pet.orbit");
-                }else report(p,kind==DRAKE?"bt.pet.energy":anchor==null?"bt.pet.follow":"bt.pet.orbit");
+                }else {cue(3);voice("ambient",.45f);report(p,kind==DRAKE?"bt.pet.energy":anchor==null?"bt.pet.follow":"bt.pet.orbit");}
             }
             return InteractionResult.SUCCESS;
         }
@@ -122,7 +132,7 @@ final class Familiar extends TamableAnimal {
                     if(!p.isCreative())stack.shrink(1);
                     if(!isTame()){tame(p);if(kind==DRAKE)energy(Math.max(mana,2000));}
                     if(kind==FAIRY)entityData.set(SKIN,dye);
-                    level().broadcastEntityEvent(this,(byte)7);
+                    cue(2);voice("power",.5f); level().broadcastEntityEvent(this,(byte)7);
                 }
                 return InteractionResult.SUCCESS;
             }
@@ -134,7 +144,7 @@ final class Familiar extends TamableAnimal {
         if(pool!=null&&isTame()&&mana<10000&&l.getBlockEntity(pool) instanceof ManaPool tank
             &&(!(tank instanceof Machines m)||m.disabledUntil<=l.getGameTime())){
             int before=tank.getCurrentMana(),take=Math.min(250,Math.min(before,10000-mana));
-            tank.receiveMana(-take);mana+=Math.clamp(before-tank.getCurrentMana(),0,take);
+            tank.receiveMana(-take); if(before>tank.getCurrentMana()){cue(2);voice("power",.38f);}mana+=Math.clamp(before-tank.getCurrentMana(),0,take);
             l.getBlockEntity(pool).setChanged();
         }
         if(mana>0 && isTame())mana--;
@@ -166,6 +176,79 @@ final class Familiar extends TamableAnimal {
         }
     }
     private float flightLook;
+    private Vec3 wildHome, destination;
+    private int changeAt, restUntil, interestAt;
+    private boolean clearFlight(ServerLevel l,Vec3 target){
+        var delta=target.subtract(position());
+        int steps=Math.max(1,(int)Math.ceil(delta.length()*2));
+        for(int i=1;i<=steps;i++){
+            var shift=delta.scale((double)i/steps);
+            var box=getBoundingBox().move(shift);
+            if(!l.hasChunksAt(net.minecraft.core.BlockPos.containing(box.minX,box.minY,box.minZ),
+                    net.minecraft.core.BlockPos.containing(box.maxX,box.maxY,box.maxZ))||
+                    !l.getWorldBorder().isWithinBounds(box)||!l.noCollision(this,box)||l.containsAnyLiquid(box))return false;
+        }
+        return true;
+    }
+    private Vec3 interest(ServerLevel l){
+        if(tickCount<interestAt)return null;
+        interestAt=tickCount+140+random.nextInt(160);
+        if(kind==DRAKE){
+            var pool=Fauna.pool(l,blockPosition(),9,false);
+            if(pool!=null)return pool.getCenter().add(0,1.1,0);
+        }else{
+            int n=0;
+            Vec3 pick=null;
+            for(var q:net.minecraft.core.BlockPos.withinManhattan(blockPosition(),5,3,5)){
+                if(!l.hasChunkAt(q))continue;
+                var state=l.getBlockState(q);
+                if((state.is(net.minecraft.tags.BlockTags.FLOWERS)||state.getBlock() instanceof ManaBloom.Plant||
+                    state.getBlock() instanceof Bridge.Bloom) && random.nextInt(++n)==0)
+                    pick=q.getCenter().add(0,.52,0);
+            }
+            return pick;
+        }
+        return null;
+    }
+    private Vec3 explore(ServerLevel l){
+        if(wildHome==null||position().distanceToSqr(wildHome)>1024)wildHome=position();
+        if(destination!=null && tickCount<changeAt && !horizontalCollision && !verticalCollision){
+            if(tickCount<restUntil)return destination;
+            if(restUntil==0 && destination.distanceToSqr(position())<.35){
+                cue(3);restUntil=tickCount+12+random.nextInt(26);
+                return destination;
+            }
+            if(restUntil==0 && (tickCount%8!=0||clearFlight(l,destination)))return destination;
+        }
+        restUntil=0;
+        changeAt=tickCount+100;
+        Vec3 point=interest(l);
+        if(point!=null && point.distanceToSqr(position())>2 && point.distanceToSqr(wildHome)<324 && clearFlight(l,point))
+            return destination=point;
+        for(int i=0;i<14;i++){
+            double angle=random.nextDouble()*Math.PI*2;
+            double radius=i<8?(kind==FAIRY?2.5:4)+random.nextDouble()*(kind==FAIRY?4:6):1.6;
+            Vec3 target=position().add(radius*Math.cos(angle),random.nextDouble()*3-1.5,radius*Math.sin(angle));
+            if(i<8){
+                var q=net.minecraft.core.BlockPos.containing(target);
+                if(!l.hasChunkAt(q))continue;
+                for(int dy=2;dy>=-6;dy--){
+                    var ground=q.offset(0,dy,0);
+                    if(!l.getBlockState(ground).isSolidRender())continue;
+                    if(i==0 && random.nextInt(4)==0){
+                        var spot=new Vec3(target.x,ground.getY()+1.01,target.z);
+                        if(clearFlight(l,spot))return destination=spot;
+                    }
+                    target=new Vec3(target.x,ground.getY()+1.35+random.nextDouble()*(kind==FAIRY?1.6:3.8),target.z);
+                    break;
+                }
+            }
+            if(target.distanceToSqr(wildHome)>324 && target.distanceToSqr(wildHome)>=position().distanceToSqr(wildHome))continue;
+            if(clearFlight(l,target))return destination=target;
+        }
+        changeAt=tickCount+12;
+        return destination=position();
+    }
     protected void customServerAiStep(net.minecraft.server.level.ServerLevel serverLevel){
         super.customServerAiStep(serverLevel);
         var l=(ServerLevel)level();
@@ -180,7 +263,9 @@ final class Familiar extends TamableAnimal {
 
         var owner=getOwner();
         Vec3 aim=null;
-        if(anchor!=null){
+        if(!isTame()){
+            aim=explore(l);
+        }else if(anchor!=null){
             double angle=tickCount*.044+getId();
             aim=anchor;
             for(double radius:new double[]{2.3,1.4,.65}){
@@ -199,7 +284,7 @@ final class Familiar extends TamableAnimal {
                 var m=getTarget();
                 if(m!=null&&m.isAlive()&&m.distanceToSqr(owner)<100){
                     aim=m.getEyePosition();
-                    if(distanceToSqr(aim)<4&&tickCount%20==0&&hasLineOfSight(m)&&doHurtTarget(l,m))energy(mana-25);
+                    if(distanceToSqr(aim)<4&&tickCount%20==0&&hasLineOfSight(m)&&doHurtTarget(l,m)){cue(1);voice("strike",.63f);energy(mana-25);}
                 }
             }
         }else{
@@ -207,7 +292,7 @@ final class Familiar extends TamableAnimal {
             aim=perch.add(1.6*Math.cos(tickCount*.038),0,1.6*Math.sin(tickCount*.038));
         }
         var dir=aim.add(0,.15*Math.sin(tickCount*.12),0).subtract(position());
-        setDeltaMovement(getDeltaMovement().scale(.45).add(dir.normalize().scale(Math.min(.27,dir.length()*.15))));
+        setDeltaMovement(getDeltaMovement().scale(.45).add(dir.normalize().scale(Math.min(isTame()?.27:kind==FAIRY?.104:.155,dir.length()*.15))));
         var velocity=getDeltaMovement();
         float course=SpiritRules.heading(velocity.x,velocity.z,getYRot());
         setYRot(SpiritRules.steering(getYRot(),course,30));
@@ -218,4 +303,21 @@ final class Familiar extends TamableAnimal {
         getLookControl().setLookAt(getX()+dir.x,getEyeY()+dir.y,getZ()+dir.z,32,28);
         if(tickCount%14==0)l.sendParticles(kind==FAIRY?ParticleTypes.CHERRY_LEAVES:ParticleTypes.END_ROD,getX(),getY()+.25,getZ(),1,.12,.08,.12,.01);
     }
+
+    private int nextVoice;
+    private net.minecraft.sounds.SoundEvent voiceOf(String action){
+        return CreatureSounds.sound(kind.id,action);
+    }
+    private void voice(String action,float gain){
+        if(level().isClientSide() || tickCount<nextVoice && !action.equals("strike") && !action.equals("disable"))return;
+        nextVoice=tickCount+34;
+        playSound(voiceOf(action),gain,.97f+random.nextFloat()*.06f);
+    }
+    @Override protected net.minecraft.sounds.SoundEvent getAmbientSound(){
+        return tickCount<nextVoice || hurtTime>0 ? null:voiceOf("ambient");
+    }
+    @Override public int getAmbientSoundInterval(){return 215;}
+    @Override protected float getSoundVolume(){return .44f;}
+    @Override protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource source){return voiceOf("hurt");}
+    @Override protected net.minecraft.sounds.SoundEvent getDeathSound(){return voiceOf("death");}
 }

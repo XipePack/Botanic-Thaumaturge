@@ -1,0 +1,29 @@
+{
+  "category": "thaumaturge:botanical_golemancy",
+  "name": "bt.golem.frame_thalassite.name",
+  "column": -5,
+  "row": 3,
+  "parents": [
+    "botanic_thaumaturge:frame_manasteel"
+  ],
+  "icons": [
+    "botanic_thaumaturge:thalassite_ingot"
+  ],
+  "stages": [
+    {
+      "text": "bt.golem.frame_thalassite.study",
+      "obtain": [
+        {
+          "items": [
+            "botanic_thaumaturge:thalassite_ingot"
+          ],
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "bt.golem.frame_thalassite.text"
+    }
+  ],
+  "complexity": 1
+}

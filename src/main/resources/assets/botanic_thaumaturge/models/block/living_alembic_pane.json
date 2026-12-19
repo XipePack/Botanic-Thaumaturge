@@ -1,0 +1,7 @@
+{
+  "parent": "thaumaturge:block/alembic_pane",
+  "textures": {
+    "metal": "botanic_thaumaturge:block/living_base_metal",
+    "brass": "botanic_thaumaturge:block/living_metal_brass"
+  }
+}

@@ -26,6 +26,19 @@
     "botanic_thaumaturge:prism_altar",
     "botanic_thaumaturge:prism_pedestal",
     "botanic_thaumaturge:prism_link",
-    "botanic_thaumaturge:awakened_vis_crystal"
+    "botanic_thaumaturge:awakened_vis_crystal",
+    "botanic_thaumaturge:moonstone",
+    "botanic_thaumaturge:moon_bricks",
+    "botanic_thaumaturge:solid_luminarium",
+    "botanic_thaumaturge:amethyst_mine",
+    "botanic_thaumaturge:luminarium_mine",
+    "botanic_thaumaturge:ender_pearl_mine",
+    "botanic_thaumaturge:gold_mine",
+    "botanic_thaumaturge:thaumium_mine",
+    "botanic_thaumaturge:resonance_block",
+    "botanic_thaumaturge:living_alembic",
+    "botanic_thaumaturge:living_construct",
+    "botanic_thaumaturge:living_housing",
+    "botanic_thaumaturge:living_smelter"
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "type": "thaumaturge:infusion",
+  "research": {
+    "entry": "botanic_thaumaturge:verdant_seal_use"
+  },
+  "catalyst": "thaumaturge:seal_use",
+  "components": [
+    "botania:rune_mana",
+    "thaumaturge:plate_thaumium",
+    "botanic_thaumaturge:thalassite_ingot",
+    "botania:manasteel_ingot"
+  ],
+  "instability": 1,
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 10
+    }
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:verdant_seal_use",
+    "count": 1
+  }
+}

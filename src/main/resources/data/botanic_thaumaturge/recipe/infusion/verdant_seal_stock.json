@@ -1,0 +1,32 @@
+{
+  "type": "thaumaturge:infusion",
+  "research": {
+    "entry": "botanic_thaumaturge:verdant_seal_stock"
+  },
+  "catalyst": "thaumaturge:seal_stock",
+  "components": [
+    "botania:rune_earth",
+    "thaumaturge:plate_thaumium",
+    "botanic_thaumaturge:aurite_ingot",
+    "botania:manasteel_ingot"
+  ],
+  "instability": 1,
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 10
+    }
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:verdant_seal_stock",
+    "count": 1
+  }
+}

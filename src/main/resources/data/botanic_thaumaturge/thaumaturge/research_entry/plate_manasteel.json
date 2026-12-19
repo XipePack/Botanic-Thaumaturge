@@ -1,0 +1,21 @@
+{
+  "category": "thaumaturge:botanical_golemancy",
+  "name": "item.botanic_thaumaturge.plate_manasteel",
+  "column": 0,
+  "row": -3,
+  "parents": [
+    "botanic_thaumaturge:living_frames"
+  ],
+  "icons": [
+    "botanic_thaumaturge:plate_manasteel"
+  ],
+  "stages": [
+    {
+      "text": "bt.furnace.plate_manasteel",
+      "recipes": [
+        "botanic_thaumaturge:plate_manasteel"
+      ]
+    }
+  ],
+  "complexity": 2
+}

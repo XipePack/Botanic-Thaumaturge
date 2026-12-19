@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "item.botanic_thaumaturge.between_umbrella",
+  "icons": [
+    "botanic_thaumaturge:between_umbrella"
+  ],
+  "parents": [
+    "botanic_thaumaturge:prism_altar"
+  ],
+  "column": 7,
+  "row": 12,
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.art.between_umbrella.research",
+      "recipes": []
+    }
+  ]
+}

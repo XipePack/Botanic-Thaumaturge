@@ -1,0 +1,19 @@
+{
+  "name": "entity.botanic_thaumaturge.grove_keeper",
+  "category": "thaumaturge:botanic_thaumaturge",
+  "column": 4,
+  "row": -12,
+  "parents": [
+    "botanic_thaumaturge:flower_queen"
+  ],
+  "icons": [
+    "botanic_thaumaturge:portrait_grove_keeper"
+  ],
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.court.keeperfield",
+      "recipes": []
+    }
+  ]
+}

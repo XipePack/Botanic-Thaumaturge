@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "botanic_thaumaturge:moonstone"
+  },
+  "result": {
+    "id": "botanic_thaumaturge:moon_bricks",
+    "count": 4
+  }
+}

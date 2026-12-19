@@ -19,7 +19,12 @@ import net.minecraft.world.phys.Vec3;
 import velrondevs.botania.api.mana.ManaPool;
 import static dev.bt.Fauna.*;
 
-final class WildMob extends Monster {
+final class WildMob extends Monster implements CreatureMotion {
+    private final Motion motion=new Motion(this);
+    public Motion motion(){return motion;}
+    public void handleEntityEvent(byte id){
+        if(!motion.receive(this,id)) super.handleEntityEvent(id);
+    }
     BlockPos home;
     int stolen;
     WildMob(EntityType<? extends WildMob> type,Level level){
@@ -59,8 +64,9 @@ final class WildMob extends Monster {
         if(kind()==ENT && source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE))hit*=2;
         return super.hurtServer(serverLevel,source,hit);
     }
-    @Override public boolean doHurtTarget(ServerLevel serverLevel,Entity other){
+    @Override public boolean doHurtTarget(net.minecraft.server.level.ServerLevel serverLevel,Entity other){
         boolean ok=super.doHurtTarget(serverLevel,other);
+        if(ok){cue(1);voice("strike",.77f);}
         if(ok && other instanceof LivingEntity victim){
             if(kind()==FLOWER)heal(2);
             if(kind()==VOID)victim.addEffect(new MobEffectInstance(DRAIN,120));
@@ -72,8 +78,8 @@ final class WildMob extends Monster {
         var to=victim.position().add(offset);
         if(level().hasChunkAt(BlockPos.containing(to))&&level().getWorldBorder().isWithinBounds(BlockPos.containing(to))
             &&randomTeleport(to.x,to.y+1,to.z,true)){
-            getNavigation().stop();
-            playSound(SoundEvents.ENDERMAN_TELEPORT,.8f,1.15f);
+            cue(3); getNavigation().stop();
+            voice("teleport",.68f);
         }
     }
     @Override protected void customServerAiStep(net.minecraft.server.level.ServerLevel serverLevel){
@@ -105,7 +111,7 @@ final class WildMob extends Monster {
             }
             case ENT -> {
                 if(tickCount%100==0&&d<144&&hasLineOfSight(target)){
-                    target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,55,2));
+                    cue(2);voice("power",.64f); target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,55,2));
                     for(int i=0;i<8;i++){
                         double a=i*Math.PI/4;
                         l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,Grove.VOID.log.get().defaultBlockState()),
@@ -115,10 +121,11 @@ final class WildMob extends Monster {
             }
             case GUARD -> {
                 if(tickCount%100==0 && d>9 && hasLineOfSight(target))
-                    l.addFreshEntity(new net.minecraft.world.entity.projectile.ShulkerBullet(l,this,target,Direction.Axis.Y));
+                    {cue(2);voice("power",.64f);l.addFreshEntity(new net.minecraft.world.entity.projectile.ShulkerBullet(l,this,target,Direction.Axis.Y));}
                 if(tickCount%160==0 && d>36)blink(target,4);
             }
             case VOID -> {
+                if(tickCount%160==119)cue(3);
                 if(tickCount%160==120)addEffect(new MobEffectInstance(MobEffects.INVISIBILITY,35,0,false,false));
                 if(tickCount%160==0&&d>4)blink(target,1.8);
             }
@@ -138,7 +145,7 @@ final class WildMob extends Monster {
                 int draw=HabitatRules.siphon(before,stolen);
                 pool.receiveMana(-draw);
                 int taken=Math.clamp(before-pool.getCurrentMana(),0,draw);
-                if(taken>0){
+                if(taken>0){cue(2);voice("power",.64f);
                     stolen+=taken;heal(2);l.getBlockEntity(home).setChanged();
                     l.sendParticles(FlowerDust.dust(0x5bfcff,.9f),getX(),getY(),getZ(),6,.2,.4,.2,.03);
                 }
@@ -175,8 +182,21 @@ final class WildMob extends Monster {
         var id=name.contains(":")?Identifier.parse(name):Identifier.fromNamespaceAndPath(Bridge.ID,name);
         BuiltInRegistries.ITEM.getOptional(id).ifPresent(item->spawnAtLocation((ServerLevel)level(),new ItemStack(item,1+random.nextInt(max))));
     }
-    protected SoundEvent getHurtSound(DamageSource source){return kind()==ENT?SoundEvents.WOOD_BREAK:SoundEvents.VEX_HURT;}
-    protected SoundEvent getDeathSound(){return kind()==ENT?SoundEvents.IRON_GOLEM_DEATH:SoundEvents.VEX_DEATH;}
+
+    private int nextVoice;
+    private net.minecraft.sounds.SoundEvent voiceOf(String action){
+        return CreatureSounds.sound(kind().id,action);
+    }
+    private void voice(String action,float gain){
+        if(level().isClientSide() || tickCount<nextVoice && !action.equals("strike") && !action.equals("disable"))return;
+        nextVoice=tickCount+12;
+        playSound(voiceOf(action),gain,.97f+random.nextFloat()*.06f);
+    }
+    @Override protected net.minecraft.sounds.SoundEvent getAmbientSound(){
+        return tickCount<nextVoice || hurtTime>0 ? null:voiceOf("ambient");
+    }
+    @Override public int getAmbientSoundInterval(){return 164;}
+    @Override protected float getSoundVolume(){return .75f;}
+    @Override protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource source){return voiceOf("hurt");}
+    @Override protected net.minecraft.sounds.SoundEvent getDeathSound(){return voiceOf("death");}
 }
-
-

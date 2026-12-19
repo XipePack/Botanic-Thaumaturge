@@ -1,0 +1,66 @@
+{
+  "category": "botania:botanic_thaumaturge",
+  "name": "bt.golem.verdant_seals.name",
+  "icon": "botanic_thaumaturge:verdant_seal_harvest",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "bt.golem.verdant_seals.text"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:verdant_seal_pickup",
+      "text": "bt.golem.verdant_seal_pickup.text"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:verdant_seal_fill",
+      "text": "bt.golem.verdant_seal_fill.text"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:verdant_seal_empty",
+      "text": "bt.golem.verdant_seal_empty.text"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:verdant_seal_provider",
+      "text": "bt.golem.verdant_seal_provider.text"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:verdant_seal_stock",
+      "text": "bt.golem.verdant_seal_stock.text"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:verdant_seal_use",
+      "text": "bt.golem.verdant_seal_use.text"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:verdant_seal_harvest",
+      "text": "bt.golem.verdant_seal_harvest.text"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:verdant_seal_lumber",
+      "text": "bt.golem.verdant_seal_lumber.text"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:verdant_seal_guard",
+      "text": "bt.golem.verdant_seal_guard.text"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:verdant_seal_butcher",
+      "text": "bt.golem.verdant_seal_butcher.text"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:verdant_seal_breaker",
+      "text": "bt.golem.verdant_seal_breaker.text"
+    }
+  ]
+}

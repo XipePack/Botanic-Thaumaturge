@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BAB",
+    "ACA",
+    "BAB"
+  ],
+  "key": {
+    "B": "botanic_thaumaturge:moon_bricks",
+    "A": "botanic_thaumaturge:luminarium",
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "id": "botanic_thaumaturge:luminarium_mine",
+    "count": 1
+  }
+}

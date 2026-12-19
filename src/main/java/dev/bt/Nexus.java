@@ -84,6 +84,7 @@ final class Nexus extends BlockEntity implements ManaReceiver {
     }
     private static List<Rite> rites() {
         var list=new ArrayList<Rite>();
+        list.add(new Rite(MOD+"resonance_block",12000,10,"botania:livingrock",MOD+"moonstone",MOD+"luminarium","thaumaturge:ingot_thaumium"));
         for(var ingredients:NoctaliumRules.RECIPES)
             list.add(new Rite(MOD+"noctalium_ingot",NoctaliumRules.MANA,NoctaliumRules.VIS,ingredients));
         list.add(new Rite("botania:manasteel_ingot",1000,1,"minecraft:iron_ingot","thaumaturge:salis_mundus"));

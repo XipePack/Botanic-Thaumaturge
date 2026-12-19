@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "bt.event.astral_aurora",
+  "icons": [
+    "botanic_thaumaturge:astral_antler"
+  ],
+  "parents": [
+    "botanic_thaumaturge:world_events"
+  ],
+  "column": -10,
+  "row": -6,
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.event.astral_aurora.study",
+      "recipes": []
+    }
+  ]
+}

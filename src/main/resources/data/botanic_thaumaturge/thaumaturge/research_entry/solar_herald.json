@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "entity.botanic_thaumaturge.solar_herald",
+  "parents": [
+    "botanic_thaumaturge:heralds"
+  ],
+  "column": 17,
+  "row": -12,
+  "icons": [
+    "botanic_thaumaturge:portrait_solar_herald"
+  ],
+  "stages": [
+    {
+      "text": "bt.herald.field_solar",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

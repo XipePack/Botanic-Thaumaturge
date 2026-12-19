@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumaturge:smelter_basic",
+    "botanic_thaumaturge:plate_manasteel",
+    "botanic_thaumaturge:plate_terrasteel"
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:living_smelter",
+    "count": 1
+  }
+}

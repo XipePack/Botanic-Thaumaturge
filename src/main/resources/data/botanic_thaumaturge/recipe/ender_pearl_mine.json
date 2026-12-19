@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BAB",
+    "ACA",
+    "BAB"
+  ],
+  "key": {
+    "B": "botanic_thaumaturge:moon_bricks",
+    "A": "minecraft:ender_pearl",
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "id": "botanic_thaumaturge:ender_pearl_mine",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "item.botanic_thaumaturge.module_noctalium_plating",
+  "category": "thaumaturge:botanical_golemancy",
+  "column": -3,
+  "row": 9,
+  "parents": [
+    "botanic_thaumaturge:module_mana_heart"
+  ],
+  "icons": [
+    "botanic_thaumaturge:module_noctalium_plating"
+  ],
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.module.noctalium_plating",
+      "recipes": [
+        "botanic_thaumaturge:module_noctalium_plating"
+      ]
+    }
+  ]
+}

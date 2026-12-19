@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturge:botanic_thaumaturge",
+  "name": "entity.botanic_thaumaturge.crystal_herald",
+  "parents": [
+    "botanic_thaumaturge:heralds"
+  ],
+  "column": 17,
+  "row": -10,
+  "icons": [
+    "botanic_thaumaturge:portrait_crystal_herald"
+  ],
+  "stages": [
+    {
+      "text": "bt.herald.field_crystal",
+      "recipes": []
+    }
+  ],
+  "complexity": 1
+}

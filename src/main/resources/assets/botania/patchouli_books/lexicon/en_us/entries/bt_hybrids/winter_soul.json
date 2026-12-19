@@ -1,0 +1,16 @@
+{
+  "name": "block.botanic_thaumaturge.winter_soul",
+  "category": "botania:bt_hybrids",
+  "icon": "botanic_thaumaturge:winter_soul",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:winter_soul",
+      "text": "bt.flowers.winter_soul"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.store"
+    }
+  ]
+}

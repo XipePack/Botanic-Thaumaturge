@@ -1,0 +1,31 @@
+{
+  "category": "botania:botanic_thaumaturge",
+  "name": "bt.golem.living_frames.name",
+  "icon": "thaumaturge:golem_builder",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "bt.golem.diary"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botania:manasteel_ingot",
+      "text": "bt.golem.frame_manasteel.text"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botania:terrasteel_ingot",
+      "text": "bt.golem.frame_terrasteel.text"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:aurite_ingot",
+      "text": "bt.golem.frame_aurite.text"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:thalassite_ingot",
+      "text": "bt.golem.frame_thalassite.text"
+    }
+  ]
+}

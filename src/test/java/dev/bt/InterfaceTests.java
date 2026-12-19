@@ -29,8 +29,8 @@ public final class InterfaceTests {
             check(entry.getAsJsonArray("icons").get(0).getAsString().equals("thaumaturge:wand"),id);
             counts.merge(group("wand"),1,Integer::sum);
         }
-        check(counts.remove(ARCHITECTURE)==45,counts);
-        check(counts.equals(Map.of(WANDS,7,FLOWERS,27,HYBRIDS,11,TREES,12,DOORS,19,MACHINES,13,GEAR,21,ACCESSORIES,4,MATERIALS,22,EGGS,10)),counts);
+        check(counts.remove(ARCHITECTURE)==46,counts);
+        check(counts.equals(Map.of(WANDS,7,FLOWERS,31,HYBRIDS,17,TREES,12,DOORS,19,MACHINES,40,GEAR,25,ACCESSORIES,5,MATERIALS,28,EGGS,20)),counts);
         for(String lang:List.of("ru_ru","en_us")){
             var dict=json(assets.resolve("lang/"+lang+".json"));
             for(var group:values()){

@@ -1,0 +1,29 @@
+{
+  "category": "thaumaturge:botanical_golemancy",
+  "name": "bt.golem.frame_terrasteel.name",
+  "column": -6,
+  "row": 0,
+  "parents": [
+    "botanic_thaumaturge:frame_manasteel"
+  ],
+  "icons": [
+    "botania:terrasteel_ingot"
+  ],
+  "stages": [
+    {
+      "text": "bt.golem.frame_terrasteel.study",
+      "obtain": [
+        {
+          "items": [
+            "botania:terrasteel_ingot"
+          ],
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "bt.golem.frame_terrasteel.text"
+    }
+  ],
+  "complexity": 1
+}

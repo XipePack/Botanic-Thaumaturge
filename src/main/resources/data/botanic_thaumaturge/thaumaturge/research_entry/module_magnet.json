@@ -1,0 +1,21 @@
+{
+  "name": "item.botanic_thaumaturge.module_magnet",
+  "category": "thaumaturge:botanical_golemancy",
+  "column": 0,
+  "row": 9,
+  "parents": [
+    "botanic_thaumaturge:module_elementium_wings"
+  ],
+  "icons": [
+    "botanic_thaumaturge:module_magnet"
+  ],
+  "complexity": 1,
+  "stages": [
+    {
+      "text": "bt.module.magnet",
+      "recipes": [
+        "botanic_thaumaturge:module_magnet"
+      ]
+    }
+  ]
+}

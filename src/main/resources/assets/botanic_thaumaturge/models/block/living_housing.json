@@ -1,0 +1,6 @@
+{
+  "parent": "thaumaturge:block/advanced_alchemical_construct",
+  "textures": {
+    "all": "botanic_thaumaturge:block/living_advanced_alchemical_construct"
+  }
+}

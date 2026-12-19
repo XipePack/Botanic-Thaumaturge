@@ -1,0 +1,16 @@
+{
+  "name": "block.botanic_thaumaturge.void_orchid",
+  "category": "botania:bt_hybrids",
+  "icon": "botanic_thaumaturge:void_orchid",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:void_orchid",
+      "text": "bt.flowers.void_orchid"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.store"
+    }
+  ]
+}

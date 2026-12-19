@@ -20,7 +20,7 @@ public class ProgressionTests {
                     check(value.isNumber() && value.getAsString().matches("-?[0-9]+"),key+" "+axis+" "+value);
                     value.getAsBigDecimal().intValueExact();
                 }
-                check(coords.add(obj.get("column")+","+obj.get("row")),key);
+                check(coords.add(obj.get("category")+":"+obj.get("column")+","+obj.get("row")),key);
                 var parents=new HashSet<String>();
                 for(var p:obj.getAsJsonArray("parents")) parents.add(p.getAsString());
                 check(parents.isEmpty()==key.equals("botanic_thaumaturge:essentia"),key);
@@ -30,10 +30,10 @@ public class ProgressionTests {
         var done=new HashSet<String>();
         while(done.size()<nodes.size()){
             int before=done.size();
-            nodes.forEach((id,parents)->{if(done.containsAll(parents))done.add(id);});
+            nodes.forEach((id,parents)->{if(parents.stream().allMatch(parent->parent.startsWith("thaumaturge:")||done.contains(parent)))done.add(id);});
             check(before<done.size(),"Unreachable research");
         }
-        check(done.size()==60,"Research count");
+        check(done.size()==113,"Research count");
         var original=JsonParser.parseString(args.length>0 ? Files.readString(Path.of(args[0])) :
             "{'name':'botania.entry.flowers','category':'botania:basics','pages':[{'type':'text'}]}").getAsJsonObject();
         var result=MysticalPages.extend(original);

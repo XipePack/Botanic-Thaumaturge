@@ -48,6 +48,7 @@ final class SpiritBlade extends Item {
         this.heavy=heavy;
     }
     static void register(IEventBus bus){
+        Artifacts.register();
         bus.addListener(SpiritBlade::payload);
         NeoForge.EVENT_BUS.addListener(SpiritBlade::attack);
         NeoForge.EVENT_BUS.addListener(SpiritBlade::pause);
@@ -109,6 +110,7 @@ final class SpiritBlade extends Item {
     static void dash(ServerPlayer p){
         if(!p.isAlive()||p.isSpectator()||p.isPassenger()||p.isSleeping()||p.containerMenu!=p.inventoryMenu||
             !p.getMainHandItem().is(LONG.get()))return;
+        if(p.isShiftKeyDown()&&Artifacts.equipped(p)){Artifacts.cleave(p);return;}
         if(p.getCooldowns().isOnCooldown(LONG.get().getDefaultInstance())){warn(p,"wait",0);return;}
         if(VisWings.charge(VisWings.worn(p))<2500){warn(p,"low",2500);return;}
         var l=p.level();

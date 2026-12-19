@@ -1,1 +1,12 @@
-{"entities":["minecraft:player"],"slots":["necklace","back","body"]}
+{
+  "entities": [
+    "minecraft:player"
+  ],
+  "slots": [
+    "necklace",
+    "back",
+    "body",
+    "hands",
+    "head"
+  ]
+}

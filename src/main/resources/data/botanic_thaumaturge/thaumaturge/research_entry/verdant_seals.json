@@ -1,0 +1,22 @@
+{
+  "category": "thaumaturge:botanical_golemancy",
+  "name": "bt.golem.verdant_seals.name",
+  "column": 3,
+  "row": 0,
+  "parents": [
+    "botanic_thaumaturge:living_frames",
+    "thaumaturge:control_seals"
+  ],
+  "icons": [
+    "botanic_thaumaturge:verdant_seal_pickup"
+  ],
+  "stages": [
+    {
+      "text": "bt.golem.verdant_seals.text"
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "round"
+  ]
+}

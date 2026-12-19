@@ -1,14 +1,15 @@
-# Botanic Thaumaturge 0.17.2 for Minecraft 26.1.2
+# Botanic Thaumaturge 0.18.0 for Minecraft 26.1.2
 
 Experimental NeoForge port, Java 25. This build has not been tested inside Minecraft.
-The 0.17.2 update was reconstructed from the 0.17.0 port and the supplied 0.17.2 JAR. The earlier port already included reconstructed renderer and relay code.
+The 0.18.0 port builds on the 0.17.2 branch and includes reconstructed sources.
 
 ## Local build on Windows
 Use Prism Launcher with Minecraft 26.1.2 and NeoForge 26.1.2.130 already installed and launched. The scripts use the Prism java-runtime-epsilon JDK 25 and the library cache under %APPDATA%/PrismLauncher. Python 3.11 or newer is required.
-Place the following five NeoForge JARs in libs/ (not redistributed):
+Place the following six NeoForge JARs in libs/ (not redistributed):
 - Botania Revived 3.0.6
 - Thaumaturge 1.1.0
 - Curios 15.0.1
+- GeckoLib 5.5.3 for 26.1.2
 - Jade 26.1.12
 - JEI 29.54.0.123
 

@@ -1,0 +1,20 @@
+{
+  "category": "botania:tools",
+  "name": "item.botanic_thaumaturge.between_umbrella",
+  "icon": "botanic_thaumaturge:between_umbrella",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:between_umbrella",
+      "text": "bt.art.between_umbrella.story"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.art.between_umbrella.use"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.art.between_umbrella.recipe"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "MCM",
+    " G "
+  ],
+  "key": {
+    "R": "thaumaturge:plate_thaumium",
+    "M": "botanic_thaumaturge:noctalium_ingot",
+    "C": "botanic_thaumaturge:plate_terrasteel",
+    "G": "thaumaturge:mechanism_complex"
+  },
+  "result": {
+    "id": "botanic_thaumaturge:module_noctalium_plating",
+    "count": 1
+  }
+}

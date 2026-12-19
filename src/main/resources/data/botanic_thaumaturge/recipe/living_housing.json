@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumaturge:advanced_alchemical_construct",
+    "botanic_thaumaturge:plate_terrasteel"
+  ],
+  "result": {
+    "id": "botanic_thaumaturge:living_housing",
+    "count": 1
+  }
+}

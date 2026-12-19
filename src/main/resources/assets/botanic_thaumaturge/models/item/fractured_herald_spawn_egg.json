@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "botanic_thaumaturge:item/fractured_herald_spawn_egg"
+  }
+}

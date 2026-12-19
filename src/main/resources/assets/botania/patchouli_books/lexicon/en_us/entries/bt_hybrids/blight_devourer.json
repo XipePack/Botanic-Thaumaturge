@@ -1,0 +1,16 @@
+{
+  "name": "block.botanic_thaumaturge.blight_devourer",
+  "category": "botania:bt_hybrids",
+  "icon": "botanic_thaumaturge:blight_devourer",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "botanic_thaumaturge:blight_devourer",
+      "text": "bt.flowers.blight_devourer"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "bt.flowers.store"
+    }
+  ]
+}
